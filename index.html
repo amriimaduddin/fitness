@@ -2,8 +2,8 @@
 <html lang="id" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>VYRKORA // Home & Kos Calisthenics Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FITTBOYZ // Home & Kos Calisthenics Tracker</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -20,12 +20,6 @@
               DEFAULT: '#CEFF00',
               dark: '#A8D400',
               ink: '#09090B'
-            },
-            carbon: {
-              950: '#070709',
-              900: '#0D0D10',
-              850: '#131317',
-              800: '#1B1B21'
             }
           }
         }
@@ -37,10 +31,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --grid-dark: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-                   linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      --grid-dark: linear-gradient(to right, rgba(255,255,255,0.028) 1px, transparent 1px),
+                   linear-gradient(to bottom, rgba(255,255,255,0.028) 1px, transparent 1px);
       --grid-light: linear-gradient(to right, rgba(10,10,12,0.04) 1px, transparent 1px),
                     linear-gradient(to bottom, rgba(10,10,12,0.04) 1px, transparent 1px);
+    }
+
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
     }
 
     body {
@@ -52,13 +51,13 @@
 
     html.dark body {
       background-color: #070709;
-      background-image: radial-gradient(circle at 80% 0%, rgba(206, 255, 0, 0.08), transparent 36%), var(--grid-dark);
+      background-image: radial-gradient(circle at 82% 0%, rgba(206, 255, 0, 0.08), transparent 38%), var(--grid-dark);
       color: #F4F4F5;
     }
 
     html:not(.dark) body {
       background-color: #F3F3EF;
-      background-image: radial-gradient(circle at 80% 0%, rgba(168, 212, 0, 0.16), transparent 36%), var(--grid-light);
+      background-image: radial-gradient(circle at 82% 0%, rgba(168, 212, 0, 0.16), transparent 38%), var(--grid-light);
       color: #09090B;
     }
 
@@ -72,25 +71,25 @@
     }
 
     html.dark .v-card {
-      background: rgba(15, 15, 19, 0.84);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      background: rgba(15, 15, 19, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.085);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.42);
     }
 
     html:not(.dark) .v-card {
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(9, 9, 11, 0.11);
-      box-shadow: 0 10px 30px rgba(9, 9, 11, 0.05);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(9, 9, 11, 0.1);
+      box-shadow: 0 10px 28px rgba(9, 9, 11, 0.05);
     }
 
     html.dark .v-subcard {
-      background: rgba(24, 24, 30, 0.72);
+      background: rgba(24, 24, 30, 0.76);
       border: 1px solid rgba(255, 255, 255, 0.07);
     }
 
     html:not(.dark) .v-subcard {
-      background: rgba(244, 244, 240, 0.85);
-      border: 1px solid rgba(9, 9, 11, 0.09);
+      background: rgba(244, 244, 240, 0.88);
+      border: 1px solid rgba(9, 9, 11, 0.085);
     }
 
     .v-btn-primary {
@@ -123,7 +122,7 @@
     .v-accent-badge {
       background: rgba(206, 255, 0, 0.14);
       color: #CEFF00;
-      border: 1px solid rgba(206, 255, 0, 0.3);
+      border: 1px solid rgba(206, 255, 0, 0.32);
     }
     html:not(.dark) .v-accent-badge {
       background: #09090B;
@@ -133,7 +132,13 @@
 
     .tabular-nums { font-variant-numeric: tabular-nums; }
 
-    /* Kinetic Marquee (Framer Editorial Touch) */
+    .safe-pb-main {
+      padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+    }
+    .safe-pb-nav {
+      padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
     @keyframes marqueeScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -141,7 +146,7 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marqueeScroll 28s linear infinite;
+      animation: marqueeScroll 30s linear infinite;
     }
     .marquee-track:hover { animation-play-state: paused; }
 
@@ -227,9 +232,9 @@
       50% { transform: rotate(14deg); }
     }
     @keyframes pulseRing {
-      0% { transform: scale(0.97); opacity: 0.75; }
-      50% { transform: scale(1.02); opacity: 1; }
-      100% { transform: scale(0.97); opacity: 0.75; }
+      0% { transform: scale(0.98); opacity: 0.8; }
+      50% { transform: scale(1.015); opacity: 1; }
+      100% { transform: scale(0.98); opacity: 0.8; }
     }
 
     .k-pushup { animation: animPushup 2.2s ease-in-out infinite; transform-origin: 175px 128px; }
@@ -256,15 +261,14 @@
 <body class="min-h-screen antialiased selection:bg-[#CEFF00] selection:text-[#09090B]">
 
   <!-- =======================================================================
-       AUTH GATE (VYRKORA EDITORIAL LOGIN & REGISTER PER-ID)
+       AUTH GATE (FITTBOYZ EDITORIAL LOGIN & REGISTER PER-ID)
        ======================================================================= -->
-  <div id="auth-screen" class="hidden min-h-screen flex flex-col justify-between p-4 sm:p-8">
-    <!-- Top Bar -->
-    <div class="max-w-6xl w-full mx-auto flex items-center justify-between">
+  <div id="auth-screen" class="hidden min-h-screen flex flex-col justify-between px-4 py-5 sm:px-8 sm:py-7">
+    <div class="max-w-6xl w-full mx-auto flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-full bg-[#CEFF00] text-[#09090B] flex items-center justify-center font-display font-bold text-sm tracking-tighter">VY</div>
+        <div class="w-9 h-9 rounded-full bg-[#CEFF00] text-[#09090B] flex items-center justify-center font-display font-bold text-sm tracking-tighter shrink-0">FB</div>
         <div>
-          <span class="font-display font-bold tracking-[0.18em] text-xs uppercase block">VYRKORA // KOS</span>
+          <span class="font-display font-bold tracking-[0.18em] text-xs uppercase block">FITTBOYZ // KOS</span>
           <span class="font-mono text-[10px] text-zinc-500 uppercase">CALISTHENICS PERFORMANCE SYSTEM</span>
         </div>
       </div>
@@ -274,24 +278,22 @@
       </button>
     </div>
 
-    <!-- Center Editorial Split -->
     <div class="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center my-8">
-      <!-- Left Editorial Manifesto -->
-      <div class="lg:col-span-6 space-y-6">
+      <div class="lg:col-span-6 space-y-5">
         <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full v-accent-badge font-mono text-[11px] font-bold uppercase tracking-widest">
           <span class="w-2 h-2 rounded-full bg-current animate-pulse"></span>
-          100% BODYWEIGHT • MULTI-ID ISOLATED
+          100% BODYWEIGHT · MULTI-ID ISOLATED
         </div>
-        <h1 class="font-display text-4xl sm:text-6xl font-bold uppercase tracking-tight leading-[0.95]">
+        <h1 class="font-display text-4xl sm:text-5xl xl:text-6xl font-bold uppercase tracking-tight leading-[0.95]">
           DISCIPLINE.<br />
           <span class="v-accent-text">BUILT IN</span><br />
           YOUR ROOM.
         </h1>
         <p class="text-sm sm:text-base text-zinc-500 dark:text-zinc-400 max-w-md leading-relaxed">
-          Buat <strong class="text-zinc-900 dark:text-zinc-100">ID & Password</strong> pribadimu sendiri. Setiap ID menyimpan kalender absensi, level, hutang konsekuensi, nutrisi kos, dan log tidur secara terpisah.
+          Buat <strong class="text-zinc-900 dark:text-zinc-100">ID & Password</strong> pribadimu sendiri di <strong class="text-zinc-900 dark:text-zinc-100">FITTBOYZ</strong>. Setiap ID menyimpan kalender absensi, level, hutang konsekuensi, nutrisi kos, dan log tidur secara terpisah.
         </p>
 
-        <div class="grid grid-cols-3 gap-3 pt-2 max-w-md">
+        <div class="grid grid-cols-3 gap-3 pt-1 max-w-md">
           <div class="p-3.5 rounded-2xl v-card">
             <p class="font-mono text-xl font-extrabold v-accent-text">04</p>
             <p class="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mt-1">Level Progresi</p>
@@ -307,10 +309,8 @@
         </div>
       </div>
 
-      <!-- Right Auth Card -->
       <div class="lg:col-span-6">
-        <div class="v-surface v-card rounded-3xl p-6 sm:p-8 space-y-6">
-          <!-- Mode Switcher -->
+        <div class="v-surface v-card rounded-3xl p-5 sm:p-8 space-y-6">
           <div class="grid grid-cols-2 p-1 rounded-full v-subcard">
             <button id="auth-tab-login" onclick="switchAuthMode('login')" class="py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition">
               Masuk (Login)
@@ -320,37 +320,34 @@
             </button>
           </div>
 
-          <!-- Login Form -->
           <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
             <div class="space-y-1.5">
               <label class="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500">User ID</label>
-              <input id="login-id" type="text" required autocomplete="username" placeholder="contoh: amri_01" class="w-full px-4 py-3 rounded-2xl v-subcard text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#CEFF00]" />
+              <input id="login-id" type="text" required autocomplete="username" placeholder="contoh: amriboyz" class="w-full px-4 py-3 rounded-2xl v-subcard text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#CEFF00]" />
             </div>
             <div class="space-y-1.5">
               <label class="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500">Password</label>
               <div class="relative">
-                <input id="login-pass" type="password" required autocomplete="current-password" placeholder="Masukkan password" class="w-full px-4 py-3 pr-12 rounded-2xl v-subcard text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#CEFF00]" />
-                <button type="button" onclick="togglePassVis('login-pass', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-zinc-500 hover:text-zinc-300 px-1.5 py-1">SHOW</button>
+                <input id="login-pass" type="password" required autocomplete="current-password" placeholder="Masukkan password" class="w-full px-4 py-3 pr-14 rounded-2xl v-subcard text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#CEFF00]" />
+                <button type="button" onclick="togglePassVis('login-pass', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono text-zinc-500 hover:text-zinc-200 px-1.5 py-1">SHOW</button>
               </div>
             </div>
             <button type="submit" class="w-full py-3.5 px-6 rounded-full v-btn-primary font-display font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2">
-              <span>Masuk ke Ruang Latihan</span>
+              <span>Masuk ke FITTBOYZ</span>
               <span>→</span>
             </button>
 
-            <!-- Registered Accounts Quick Picker -->
             <div id="saved-accounts-wrap" class="pt-3 border-t border-zinc-200/70 dark:border-zinc-800/80 space-y-2 hidden">
               <p class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">ID Terdaftar di Perangkat Ini (Klik untuk isi ID):</p>
               <div id="saved-accounts-list" class="flex flex-wrap gap-2"></div>
             </div>
           </form>
 
-          <!-- Register Form -->
           <form id="register-form" onsubmit="handleRegister(event)" class="space-y-3.5 hidden">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div class="space-y-1">
                 <label class="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500">Buat User ID Unik</label>
-                <input id="reg-id" type="text" required minlength="3" maxlength="24" placeholder="huruf/angka (tanpa spasi)" class="w-full px-3.5 py-2.5 rounded-2xl v-subcard text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#CEFF00]" />
+                <input id="reg-id" type="text" required minlength="3" maxlength="24" placeholder="tanpa spasi" class="w-full px-3.5 py-2.5 rounded-2xl v-subcard text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#CEFF00]" />
               </div>
               <div class="space-y-1">
                 <label class="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500">Nama Panggilan</label>
@@ -386,39 +383,34 @@
               <span>Buat Akun & Mulai Day 1</span>
               <span>→</span>
             </button>
-            <p class="text-[11px] text-zinc-500 text-center">
-              Data tersimpan privat di perangkat ini berdasarkan ID kamu (bisa di-export ke JSON kapan saja).
-            </p>
           </form>
         </div>
       </div>
     </div>
 
-    <!-- Bottom Editorial Strip -->
     <div class="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-widest text-zinc-500 border-t border-zinc-200/70 dark:border-zinc-800/80 pt-4">
-      <span>VYRKORA EDITORIAL EDITION</span>
-      <span>NO EQUIPMENT • NO EXCUSES • PROGRESS TRACKED PER ID</span>
+      <span>FITTBOYZ PERFORMANCE EDITION</span>
+      <span>NO EQUIPMENT · NO EXCUSES · ISOLATED PER ID</span>
     </div>
   </div>
 
   <!-- =======================================================================
-       MAIN APP SHELL (VISIBLE AFTER LOGIN)
+       MAIN APP SHELL (RESPONSIVE: MOBILE / IPAD PORTRAIT / IPAD LANDSCAPE / WEB)
        ======================================================================= -->
-  <div id="app-shell" class="hidden">
-    <!-- Desktop Sidebar -->
-    <aside class="hidden md:flex fixed inset-y-0 left-0 w-64 flex-col v-surface v-card border-r z-30 p-5 justify-between">
+  <div id="app-shell" class="hidden min-h-screen w-full">
+    <!-- Desktop & iPad Landscape Fixed Sidebar (lg: >= 1024px) -->
+    <aside class="hidden lg:flex fixed inset-y-0 left-0 w-60 xl:w-64 flex-col v-surface v-card border-r z-30 p-4 xl:p-5 justify-between">
       <div>
-        <div class="flex items-center gap-3 mb-6">
+        <div class="flex items-center gap-3 mb-5">
           <div class="w-9 h-9 rounded-full bg-[#CEFF00] text-[#09090B] flex items-center justify-center font-display font-bold text-sm tracking-tighter shrink-0">
-            VY
+            FB
           </div>
           <div class="min-w-0">
-            <h1 class="font-display font-bold text-sm tracking-[0.14em] uppercase leading-tight">VYRKORA</h1>
+            <h1 class="font-display font-bold text-sm tracking-[0.16em] uppercase leading-tight">FITTBOYZ</h1>
             <p class="font-mono text-[10px] text-zinc-500 uppercase tracking-wider truncate">HOME & KOS TRACKER</p>
           </div>
         </div>
 
-        <!-- Active User Pill -->
         <div id="sidebar-user-badge" class="mb-5 p-3 rounded-2xl v-subcard space-y-1"></div>
 
         <nav class="space-y-1" id="desktop-nav">
@@ -459,61 +451,67 @@
       </div>
     </aside>
 
-    <!-- Mobile Top Header -->
-    <header class="md:hidden sticky top-0 z-30 v-surface v-card border-b px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-full bg-[#CEFF00] text-[#09090B] flex items-center justify-center font-display font-bold text-xs shrink-0">VY</div>
-        <div class="min-w-0">
-          <h1 class="font-display font-bold text-xs tracking-[0.14em] uppercase leading-none">VYRKORA // KOS</h1>
-          <p id="mobile-header-sub" class="font-mono text-[10px] text-zinc-500 mt-0.5 truncate">@id • DAY 1</p>
+    <!-- Content Area Wrapper (Properly offset ONLY on lg+, centered cleanly inside remaining width!) -->
+    <div class="lg:pl-60 xl:pl-64 min-h-screen w-full flex flex-col">
+      <!-- Mobile & iPad Portrait Top Header (< 1024px) -->
+      <header class="lg:hidden sticky top-0 z-30 v-surface v-card border-b px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-full bg-[#CEFF00] text-[#09090B] flex items-center justify-center font-display font-bold text-xs shrink-0">FB</div>
+          <div class="min-w-0">
+            <h1 class="font-display font-bold text-xs sm:text-sm tracking-[0.14em] uppercase leading-none">FITTBOYZ // KOS</h1>
+            <p id="mobile-header-sub" class="font-mono text-[10px] sm:text-[11px] text-zinc-500 mt-0.5 truncate">@id · DAY 1</p>
+          </div>
         </div>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <button onclick="toggleTheme()" aria-label="Ganti Tema" class="w-8 h-8 rounded-full v-subcard flex items-center justify-center text-sm">
-          <span class="theme-icon">☀️</span>
-        </button>
-        <button onclick="handleLogout()" aria-label="Keluar Akun" class="px-2.5 h-8 rounded-full border border-rose-500/40 text-rose-500 font-mono text-[10px] font-bold uppercase">
-          OUT
-        </button>
-      </div>
-    </header>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleTheme()" aria-label="Ganti Tema" class="h-8 px-2.5 rounded-full v-subcard flex items-center justify-center gap-1.5 text-xs font-mono">
+            <span class="theme-icon">☀️</span>
+            <span class="theme-label hidden sm:inline text-[10px] uppercase font-bold">Light</span>
+          </button>
+          <button onclick="handleLogout()" aria-label="Keluar Akun" class="px-3 h-8 rounded-full border border-rose-500/40 text-rose-500 font-mono text-[10px] font-bold uppercase hover:bg-rose-500 hover:text-white transition">
+            Keluar
+          </button>
+        </div>
+      </header>
 
-    <!-- Kinetic Editorial Marquee Strip -->
-    <div class="md:ml-64 overflow-hidden border-b border-zinc-200/70 dark:border-zinc-800/80 py-2 bg-zinc-950/5 dark:bg-white/[0.02]">
-      <div id="editorial-marquee" class="marquee-track font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500 gap-8 px-4"></div>
+      <!-- Kinetic Editorial Marquee Strip -->
+      <div class="w-full overflow-hidden border-b border-zinc-200/70 dark:border-zinc-800/80 py-2 bg-zinc-950/5 dark:bg-white/[0.02]">
+        <div id="editorial-marquee" class="marquee-track font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500 gap-8 px-4"></div>
+      </div>
+
+      <!-- Main Centered Fluid Container (Fills iPad, Laptop, Desktop & Ultrawide Proportionally) -->
+      <main class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-5 lg:py-8 safe-pb-main lg:pb-10">
+        <section id="tab-workout" class="tab-panel space-y-5"></section>
+        <section id="tab-calendar" class="tab-panel hidden space-y-5"></section>
+        <section id="tab-nutrition" class="tab-panel hidden space-y-5"></section>
+        <section id="tab-sleep" class="tab-panel hidden space-y-5"></section>
+        <section id="tab-settings" class="tab-panel hidden space-y-5"></section>
+      </main>
     </div>
 
-    <!-- Main Content -->
-    <main class="md:ml-64 max-w-5xl mx-auto px-4 pt-5 pb-28 md:py-8">
-      <section id="tab-workout" class="tab-panel space-y-5"></section>
-      <section id="tab-calendar" class="tab-panel hidden space-y-5"></section>
-      <section id="tab-nutrition" class="tab-panel hidden space-y-5"></section>
-      <section id="tab-sleep" class="tab-panel hidden space-y-5"></section>
-      <section id="tab-settings" class="tab-panel hidden space-y-5"></section>
-    </main>
-
-    <!-- Mobile Bottom Navigation -->
-    <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 z-30 v-surface v-card border-t px-2 py-2 grid grid-cols-5 gap-1">
-      <button data-tab="workout" class="nav-btn-m flex flex-col items-center justify-center py-1.5 rounded-xl font-mono text-[9px] uppercase font-bold transition">
-        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-        <span>Latihan</span>
-      </button>
-      <button data-tab="calendar" class="nav-btn-m flex flex-col items-center justify-center py-1.5 rounded-xl font-mono text-[9px] uppercase font-bold transition">
-        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        <span>Kalender</span>
-      </button>
-      <button data-tab="nutrition" class="nav-btn-m flex flex-col items-center justify-center py-1.5 rounded-xl font-mono text-[9px] uppercase font-bold transition">
-        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>
-        <span>Nutrisi</span>
-      </button>
-      <button data-tab="sleep" class="nav-btn-m flex flex-col items-center justify-center py-1.5 rounded-xl font-mono text-[9px] uppercase font-bold transition">
-        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-        <span>Tidur</span>
-      </button>
-      <button data-tab="settings" class="nav-btn-m flex flex-col items-center justify-center py-1.5 rounded-xl font-mono text-[9px] uppercase font-bold transition">
-        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-        <span>Akun</span>
-      </button>
+    <!-- Mobile & iPad Portrait Bottom Navigation (< 1024px) -->
+    <nav id="mobile-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 v-surface v-card border-t px-2 sm:px-6 pt-2 safe-pb-nav">
+      <div class="max-w-xl mx-auto grid grid-cols-5 gap-1 sm:gap-2">
+        <button data-tab="workout" class="nav-btn-m flex flex-col items-center justify-center py-1.5 rounded-xl font-mono text-[9px] sm:text-[10px] uppercase font-bold transition">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <span>Latihan</span>
+        </button>
+        <button data-tab="calendar" class="nav-btn-m flex flex-col items-center justify-center py-1.5 rounded-xl font-mono text-[9px] sm:text-[10px] uppercase font-bold transition">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span>Kalender</span>
+        </button>
+        <button data-tab="nutrition" class="nav-btn-m flex flex-col items-center justify-center py-1.5 rounded-xl font-mono text-[9px] sm:text-[10px] uppercase font-bold transition">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>
+          <span>Nutrisi</span>
+        </button>
+        <button data-tab="sleep" class="nav-btn-m flex flex-col items-center justify-center py-1.5 rounded-xl font-mono text-[9px] sm:text-[10px] uppercase font-bold transition">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <span>Recovery</span>
+        </button>
+        <button data-tab="settings" class="nav-btn-m flex flex-col items-center justify-center py-1.5 rounded-xl font-mono text-[9px] sm:text-[10px] uppercase font-bold transition">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          <span>Akun</span>
+        </button>
+      </div>
     </nav>
   </div>
 
@@ -534,7 +532,7 @@
   </div>
 
   <!-- Toast Container -->
-  <div id="toast-container" class="fixed top-4 right-4 z-[60] space-y-2 max-w-xs w-full pointer-events-none"></div>
+  <div id="toast-container" class="fixed top-4 right-4 z-[60] space-y-2 max-w-xs w-[calc(100%-2rem)] pointer-events-none"></div>
 
   <script>
     /* =========================================================================
@@ -637,8 +635,6 @@
         mistakes: 'Memantul-mantulkan badan (bouncing) saat peregangan statis.',
         ytQuery: 'hamstring and quad stretch cooldown'
       },
-
-      // --- LEVEL 1: BEGINNER ---
       wall_pushup: {
         name: 'Wall / Incline Push-up',
         level: 1,
@@ -723,8 +719,6 @@
         mistakes: 'Punggung bawah terangkat dari lantai saat kaki diturunkan.',
         ytQuery: 'dead bug exercise proper form core'
       },
-
-      // --- LEVEL 2: INTERMEDIATE ---
       std_pushup: {
         name: 'Standard Push-up',
         level: 2,
@@ -823,8 +817,6 @@
         mistakes: 'Mendongakkan leher melihat ke depan atau menyentak punggung terlalu ekstrem.',
         ytQuery: 'superman exercise lower back proper form'
       },
-
-      // --- LEVEL 3: ADVANCED ---
       diamond_pushup: {
         name: 'Diamond Push-up',
         level: 3,
@@ -923,8 +915,6 @@
         mistakes: 'Membiarkan pinggul jatuh keras saat melompat ke plank sehingga mencederai punggung bawah.',
         ytQuery: 'burpees proper form calisthenics tutorial'
       },
-
-      // --- LEVEL 4: MASTER / HEBAT ---
       archer_pushup: {
         name: 'Archer Push-up',
         level: 4,
@@ -1269,14 +1259,14 @@
     };
 
     /* =========================================================================
-       2. MULTI-ID AUTHENTICATION & ISOLATED STORAGE PER ID
+       2. MULTI-ID AUTHENTICATION & ISOLATED STORAGE (KOMPATIBEL AKUN LAMA)
        ========================================================================= */
     const ACCOUNTS_KEY = 'vyrkora_hk_accounts_v2';
     const SESSION_KEY = 'vyrkora_hk_session_v2';
     const THEME_GLOBAL_KEY = 'vyrkora_hk_theme_global';
     const USER_DATA_PREFIX = 'vyrkora_hk_data_';
 
-    let activeAccount = null; // { id, displayName, passHash, createdAt }
+    let activeAccount = null;
     let state = null;
     let currentTab = 'workout';
     let calViewYear = new Date().getFullYear();
@@ -1285,7 +1275,6 @@
     let foodSearch = '';
     let foodCatFilter = 'Semua';
 
-    // Runtime Timers
     let workoutSec = 0;
     let workoutRunning = false;
     let workoutInterval = null;
@@ -1316,7 +1305,7 @@
           const digest = await window.crypto.subtle.digest('SHA-256', buf);
           return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
         }
-      } catch (e) { /* Fallback below for non-HTTPS file:// */ }
+      } catch (e) {}
       let h1 = 0x811c9dc5;
       let h2 = 0x01000193;
       for (let i = 0; i < text.length; i++) {
@@ -1436,13 +1425,11 @@
       }
     }
 
-    // Auth UI Handlers
     function switchAuthMode(mode) {
       const loginForm = document.getElementById('login-form');
       const regForm = document.getElementById('register-form');
       const btnLogin = document.getElementById('auth-tab-login');
       const btnReg = document.getElementById('auth-tab-register');
-
       const activeCls = 'bg-[#CEFF00] text-[#09090B] shadow';
       const inactiveCls = 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200';
 
@@ -1492,8 +1479,7 @@
 
     async function handleRegister(e) {
       e.preventDefault();
-      const rawId = document.getElementById('reg-id').value;
-      const cleanId = normalizeUserId(rawId);
+      const cleanId = normalizeUserId(document.getElementById('reg-id').value);
       const displayName = document.getElementById('reg-name').value.trim();
       const pass = document.getElementById('reg-pass').value;
       const pass2 = document.getElementById('reg-pass2').value;
@@ -1533,7 +1519,7 @@
 
       document.getElementById('register-form').reset();
       enterSession(newAcc);
-      showToast(`Akun @${cleanId} berhasil dibuat! Selamat datang, ${newAcc.displayName}.`, 'success');
+      showToast(`Akun @${cleanId} berhasil dibuat! Selamat datang di FITTBOYZ.`, 'success');
     }
 
     async function handleLogin(e) {
@@ -1776,7 +1762,7 @@
     }
 
     /* =========================================================================
-       5. SVG ANIMATED STICKMAN (VYRKORA VOLT EDITION)
+       5. SVG ANIMATED STICKMAN (FITTBOYZ VOLT EDITION)
        ========================================================================= */
     function getExerciseSVG(animType) {
       const floor = `<line x1="20" y1="142" x2="220" y2="142" stroke="currentColor" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round"/>`;
@@ -1819,7 +1805,7 @@
     }
 
     /* =========================================================================
-       6. TAB 1: WORKOUT PROTOCOL (VYRKORA EDITORIAL LAYOUT)
+       6. TAB 1: WORKOUT PROTOCOL (BALANCED 12-COL BENTO FOR WEB / IPAD / MOBILE)
        ========================================================================= */
     function formatMMSS(sec) {
       const m = String(Math.floor(sec / 60)).padStart(2, '0');
@@ -1844,44 +1830,51 @@
       const penTotalCount = penaltyItems.length;
       const canFinishToday = (mainDoneCount >= mainTotalCount) && (penDoneCount >= penTotalCount);
 
+      // Quick overview of today's nutrition & sleep for the Desktop/iPad Right Sticky Panel
+      const nutLog = ensureNutritionLog(today);
+      const targets = calcMacroTargets();
+      const consumed = nutLog.items.filter(i => i.done).reduce((acc, i) => {
+        acc.cal += i.cal; acc.pro += i.pro; return acc;
+      }, { cal: 0, pro: 0 });
+
       document.getElementById('tab-workout').innerHTML = `
         <!-- Editorial Header -->
-        <div class="flex flex-wrap items-end justify-between gap-4 pb-2 border-b border-zinc-200/70 dark:border-zinc-800/80">
+        <div class="flex flex-wrap items-end justify-between gap-4 pb-3 border-b border-zinc-200/70 dark:border-zinc-800/80">
           <div>
-            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">01 / DAILY PROTOCOL • @${escapeHtml(activeAccount.id)}</p>
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">01 / DAILY PROTOCOL · @${escapeHtml(activeAccount.id)}</p>
             <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight mt-1">
               HELLO, <span class="v-accent-text">${escapeHtml(activeAccount.displayName)}</span>
             </h2>
           </div>
           <div class="text-left sm:text-right">
             <p class="font-mono text-xs uppercase text-zinc-500">${formatIndoDate(today)}</p>
-            <span class="inline-flex items-center gap-1.5 mt-1 px-3 py-1 rounded-full font-mono text-[11px] font-bold uppercase ${isTodayDone ? 'v-accent-badge' : (split.isRest ? 'bg-sky-500/15 text-sky-400 border border-sky-500/30' : 'bg-rose-500/15 text-rose-400 border border-rose-500/30')}">
+            <span class="inline-flex items-center gap-1.5 mt-1.5 px-3 py-1 rounded-full font-mono text-[11px] font-bold uppercase ${isTodayDone ? 'v-accent-badge' : (split.isRest ? 'bg-sky-500/15 text-sky-400 border border-sky-500/30' : 'bg-rose-500/15 text-rose-400 border border-rose-500/30')}">
               <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
               ${isTodayDone ? (todayRec.status === 'completed_debt' ? '100% LUNAS + HUTANG' : 'SESSION COMPLETED') : (split.isRest ? 'REST DAY PROTOCOL' : 'PENDING CHECK-IN')}
             </span>
           </div>
         </div>
 
-        <!-- Bento KPI Grid -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="v-surface v-card rounded-2xl p-4">
+        <!-- Bento KPI Grid (2 cols mobile, 4 cols tablet/desktop) -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+          <div class="v-surface v-card rounded-2xl p-4 sm:p-5">
             <p class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">PROGRAM DAY</p>
             <p class="font-mono text-3xl sm:text-4xl font-extrabold v-accent-text tabular-nums mt-1.5">D-${String(stats.dayNumber).padStart(2, '0')}</p>
             <p class="font-mono text-[10px] text-zinc-500 mt-1">TOTAL DONE: ${stats.totalDone} HARI</p>
           </div>
 
-          <div class="v-surface v-card rounded-2xl p-4">
+          <div class="v-surface v-card rounded-2xl p-4 sm:p-5">
             <p class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">CURRENT STREAK</p>
             <p class="font-mono text-3xl sm:text-4xl font-extrabold tabular-nums mt-1.5">${stats.currentStreak}<span class="text-sm text-amber-400 ml-1">🔥</span></p>
             <p class="font-mono text-[10px] text-zinc-500 mt-1">BEST STREAK: ${stats.bestStreak} HARI</p>
           </div>
 
-          <div class="v-surface v-card rounded-2xl p-4">
-            <div class="flex items-center justify-between">
+          <div class="v-surface v-card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2">
               <p class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">ACTIVE TIER</p>
               <span class="px-2 py-0.5 rounded-full v-accent-badge font-mono text-[10px] font-bold">${lvl.badge}</span>
             </div>
-            <p class="font-display font-bold text-base uppercase mt-1.5 truncate">${lvl.name.split(' ')[0]}</p>
+            <p class="font-display font-bold text-base sm:text-lg uppercase mt-1.5 truncate">${lvl.name.split(' ')[0]}</p>
             <div class="mt-2">
               <div class="flex justify-between font-mono text-[10px] text-zinc-500 mb-1">
                 <span>${state.daysCompletedAtLevel}/${lvl.minDays}D</span>
@@ -1893,14 +1886,14 @@
             </div>
           </div>
 
-          <div class="v-surface v-card rounded-2xl p-4">
+          <div class="v-surface v-card rounded-2xl p-4 sm:p-5">
             <p class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">TODAY SPLIT</p>
-            <p class="font-display font-bold text-sm uppercase mt-2 leading-snug line-clamp-2">${split.title}</p>
+            <p class="font-display font-bold text-sm sm:text-base uppercase mt-2 leading-snug line-clamp-2">${split.title}</p>
             <p class="font-mono text-[10px] text-zinc-500 mt-1.5">${mainDoneCount}/${mainTotalCount} MENU UTAMA</p>
           </div>
         </div>
 
-        <!-- Panel Hutang Konsekuensi -->
+        <!-- Panel Hutang Konsekuensi (Full width jika aktif) -->
         ${penaltyItems.length > 0 ? `
           <div class="rounded-3xl border-2 border-amber-400/80 bg-amber-400/10 p-5 space-y-3.5">
             <div class="flex flex-wrap items-start justify-between gap-3">
@@ -1920,15 +1913,15 @@
               ` : ''}
             </div>
 
-            <div class="space-y-2">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
               ${penaltyItems.map(p => {
                 const checked = prog.penalty.includes(p.key);
                 return `
                   <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl v-subcard border-amber-400/30">
-                    <label class="flex items-center gap-3 cursor-pointer flex-1">
-                      <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('penalty', '${p.key}')" class="w-5 h-5 rounded accent-amber-400 cursor-pointer" />
-                      <div>
-                        <p class="text-sm font-bold ${checked ? 'line-through opacity-50' : ''}">${p.label}</p>
+                    <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-0">
+                      <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('penalty', '${p.key}')" class="w-5 h-5 rounded accent-amber-400 cursor-pointer shrink-0" />
+                      <div class="min-w-0">
+                        <p class="text-sm font-bold truncate ${checked ? 'line-through opacity-50' : ''}">${p.label}</p>
                         <p class="font-mono text-[10px] uppercase text-zinc-500">${p.note}</p>
                       </div>
                     </label>
@@ -1942,172 +1935,206 @@
           </div>
         ` : ''}
 
-        <!-- Workout & Rest Timer -->
-        <div class="v-surface v-card rounded-3xl p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">PRECISION TIMING</p>
-              <h3 class="font-display font-bold text-lg uppercase">Workout & Rest Timer</h3>
-            </div>
-            <button onclick="playBeep(880,0.12,1); showToast('Audio Beep aktif!','info')" class="px-3 py-1.5 rounded-full v-subcard font-mono text-[10px] uppercase font-bold hover:border-[#CEFF00] transition">
-              🔊 TES BEEP
-            </button>
-          </div>
+        <!-- 12-Column Responsive Workspace: Left = Menu Latihan, Right (Sticky on XL) = Timer & Daily Pulse -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="p-4 rounded-2xl v-subcard flex flex-col justify-between">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">SESSION STOPWATCH</span>
-                <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${workoutRunning ? 'v-accent-badge' : 'bg-zinc-500/15 text-zinc-500'}">${workoutRunning ? 'RUNNING' : 'STANDBY'}</span>
-              </div>
-              <div id="wt-display" class="font-mono text-4xl sm:text-5xl font-extrabold tracking-tight my-3 tabular-nums v-accent-text">${formatMMSS(workoutSec)}</div>
-              <div class="flex gap-2">
-                <button onclick="toggleWorkoutTimer()" class="flex-1 py-2.5 px-4 rounded-full v-btn-primary font-mono text-xs font-bold uppercase">
-                  ${workoutRunning ? '⏸ JEDA' : (workoutSec > 0 ? '▶ LANJUT' : '▶ MULAI LATIHAN')}
-                </button>
-                <button onclick="resetWorkoutTimer()" class="py-2.5 px-4 rounded-full border border-zinc-300 dark:border-zinc-700 font-mono text-xs font-bold uppercase hover:border-[#CEFF00] transition">RESET</button>
-              </div>
-            </div>
-
-            <div id="rt-card" class="p-4 rounded-2xl v-subcard flex flex-col justify-between">
+          <!-- RIGHT COLUMN ON DESKTOP (Shown First on Mobile/iPad via order-1 xl:order-2 so Timer is easy to reach!) -->
+          <div class="xl:col-span-5 xl:sticky xl:top-6 space-y-4 order-1 xl:order-2">
+            <!-- Workout & Rest Timer -->
+            <div class="v-surface v-card rounded-3xl p-5 space-y-4">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">REST COUNTDOWN</span>
-                <div class="flex gap-1">
-                  ${[30, 45, 60, 90].map(sec => `
-                    <button onclick="setRestPreset(${sec})" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold transition ${restTotal === sec ? 'bg-[#CEFF00] text-[#09090B]' : 'bg-zinc-500/15 text-zinc-500 hover:text-zinc-200'}">${sec}s</button>
-                  `).join('')}
+                <div>
+                  <p class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">PRECISION TIMING</p>
+                  <h3 class="font-display font-bold text-lg uppercase">Workout & Rest Timer</h3>
                 </div>
-              </div>
-              <div class="my-3">
-                <div id="rt-display" class="font-mono text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums">${formatMMSS(restSec)}</div>
-                <div class="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800 mt-2.5 overflow-hidden">
-                  <div id="rt-bar" class="h-full bg-[#CEFF00] transition-all duration-300" style="width:${Math.round((restSec / Math.max(1, restTotal)) * 100)}%"></div>
-                </div>
-              </div>
-              <div class="flex gap-2">
-                <button onclick="toggleRestTimer()" id="rt-btn" class="flex-1 py-2.5 px-4 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-mono text-xs font-bold uppercase hover:opacity-90 transition">
-                  ${restRunning ? '⏸ JEDA REST' : '▶ MULAI REST'}
+                <button onclick="playBeep(880,0.12,1); showToast('Audio Beep aktif!','info')" class="px-3 py-1.5 rounded-full v-subcard font-mono text-[10px] uppercase font-bold hover:border-[#CEFF00] transition">
+                  🔊 TES BEEP
                 </button>
-                <button onclick="resetRestTimer()" class="py-2.5 px-4 rounded-full border border-zinc-300 dark:border-zinc-700 font-mono text-xs font-bold uppercase hover:border-[#CEFF00] transition">RESET</button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-1 gap-3.5">
+                <!-- Session Stopwatch -->
+                <div class="p-4 rounded-2xl v-subcard flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">SESSION STOPWATCH</span>
+                    <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${workoutRunning ? 'v-accent-badge' : 'bg-zinc-500/15 text-zinc-500'}">${workoutRunning ? 'RUNNING' : 'STANDBY'}</span>
+                  </div>
+                  <div id="wt-display" class="font-mono text-4xl sm:text-5xl font-extrabold tracking-tight my-3 tabular-nums v-accent-text">${formatMMSS(workoutSec)}</div>
+                  <div class="flex gap-2">
+                    <button onclick="toggleWorkoutTimer()" class="flex-1 py-2.5 px-4 rounded-full v-btn-primary font-mono text-xs font-bold uppercase">
+                      ${workoutRunning ? '⏸ JEDA' : (workoutSec > 0 ? '▶ LANJUT' : '▶ MULAI LATIHAN')}
+                    </button>
+                    <button onclick="resetWorkoutTimer()" class="py-2.5 px-4 rounded-full border border-zinc-300 dark:border-zinc-700 font-mono text-xs font-bold uppercase hover:border-[#CEFF00] transition">RESET</button>
+                  </div>
+                </div>
+
+                <!-- Rest Countdown -->
+                <div id="rt-card" class="p-4 rounded-2xl v-subcard flex flex-col justify-between">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">REST COUNTDOWN</span>
+                    <div class="flex gap-1">
+                      ${[30, 45, 60, 90].map(sec => `
+                        <button onclick="setRestPreset(${sec})" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold transition ${restTotal === sec ? 'bg-[#CEFF00] text-[#09090B]' : 'bg-zinc-500/15 text-zinc-500 hover:text-zinc-200'}">${sec}s</button>
+                      `).join('')}
+                    </div>
+                  </div>
+                  <div class="my-3">
+                    <div id="rt-display" class="font-mono text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums">${formatMMSS(restSec)}</div>
+                    <div class="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800 mt-2.5 overflow-hidden">
+                      <div id="rt-bar" class="h-full bg-[#CEFF00] transition-all duration-300" style="width:${Math.round((restSec / Math.max(1, restTotal)) * 100)}%"></div>
+                    </div>
+                  </div>
+                  <div class="flex gap-2">
+                    <button onclick="toggleRestTimer()" id="rt-btn" class="flex-1 py-2.5 px-4 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-mono text-xs font-bold uppercase hover:opacity-90 transition">
+                      ${restRunning ? '⏸ JEDA REST' : '▶ MULAI REST'}
+                    </button>
+                    <button onclick="resetRestTimer()" class="py-2.5 px-4 rounded-full border border-zinc-300 dark:border-zinc-700 font-mono text-xs font-bold uppercase hover:border-[#CEFF00] transition">RESET</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Daily Readiness Pulse Card (Fills Desktop Right Panel cleanly) -->
+            <div class="v-surface v-card rounded-3xl p-5 space-y-3.5">
+              <div class="flex items-center justify-between">
+                <p class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">DAILY READINESS PULSE</p>
+                <span class="font-mono text-[10px] v-accent-text uppercase">LIVE SYNC</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5">
+                <button onclick="switchTab('nutrition')" class="p-3 rounded-2xl v-subcard text-left hover:border-[#CEFF00]/50 transition">
+                  <p class="font-mono text-[9px] uppercase text-zinc-500">KALORI</p>
+                  <p class="font-mono text-sm font-extrabold mt-1">${Math.round(consumed.cal)}<span class="text-[10px] text-zinc-500">/${targets.cal}</span></p>
+                </button>
+                <button onclick="switchTab('nutrition')" class="p-3 rounded-2xl v-subcard text-left hover:border-sky-400/50 transition">
+                  <p class="font-mono text-[9px] uppercase text-zinc-500">AIR MINUM</p>
+                  <p class="font-mono text-sm font-extrabold text-sky-400 mt-1">${nutLog.water}/8 <span class="text-[10px] font-normal">GLS</span></p>
+                </button>
+                <button onclick="switchTab('sleep')" class="p-3 rounded-2xl v-subcard text-left hover:border-violet-400/50 transition">
+                  <p class="font-mono text-[9px] uppercase text-zinc-500">BANGUN</p>
+                  <p class="font-mono text-sm font-extrabold text-violet-400 mt-1">${state.sleepPrefs.wakeTime || '05:30'}</p>
+                </button>
+              </div>
+              <div class="flex items-center justify-between pt-1 text-[11px] font-mono text-zinc-500">
+                <span>PROTEIN HARI INI: <strong class="text-sky-400">${Math.round(consumed.pro)}g / ${targets.pro}g</strong></span>
+                <button onclick="setWaterCount(Math.min(12, ${nutLog.water} + 1)); renderWorkoutTab();" class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-400 font-bold hover:bg-sky-500 hover:text-white transition">+1 💧</button>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Menu Latihan Harian -->
-        <div class="v-surface v-card rounded-3xl p-5 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200/70 dark:border-zinc-800 pb-3.5">
-            <div>
-              <span class="font-mono text-[10px] uppercase tracking-widest v-accent-text">${lvl.badge} // ${lvl.name}</span>
-              <h3 class="font-display text-xl font-bold uppercase mt-0.5">${split.title}</h3>
+          <!-- LEFT COLUMN ON DESKTOP: Menu Latihan Harian -->
+          <div class="xl:col-span-7 order-2 xl:order-1 v-surface v-card rounded-3xl p-5 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200/70 dark:border-zinc-800 pb-3.5">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-widest v-accent-text">${lvl.badge} // ${lvl.name}</span>
+                <h3 class="font-display text-xl font-bold uppercase mt-0.5">${split.title}</h3>
+              </div>
+              <span class="font-mono text-[10px] uppercase text-zinc-500">KLIK GERAKAN → ANIMASI & YOUTUBE</span>
             </div>
-            <span class="font-mono text-[10px] uppercase text-zinc-500">KLIK GERAKAN → ANIMASI & YOUTUBE</span>
-          </div>
 
-          ${!split.isRest ? `
+            ${!split.isRest ? `
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider">
+                  <span class="text-amber-400 font-bold">PHASE 01 // PEMANASAN DINAMIS (5 MIN)</span>
+                  <span class="text-zinc-500">${prog.warmups.length}/${WARMUP_PLAN.length}</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${WARMUP_PLAN.map((w, idx) => {
+                    const ex = EXERCISES[w.id];
+                    const key = `w_${idx}`;
+                    const checked = prog.warmups.includes(key);
+                    return `
+                      <div class="flex items-center justify-between gap-2 p-3 rounded-2xl v-subcard">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('warmups', '${key}')" class="w-4 h-4 rounded accent-[#CEFF00] cursor-pointer shrink-0" />
+                          <button onclick="openExerciseModal('${w.id}')" class="text-left min-w-0 group">
+                            <p class="text-xs font-bold truncate group-hover:underline ${checked ? 'line-through opacity-50' : ''}">${ex.name}</p>
+                            <p class="font-mono text-[10px] text-zinc-500">${w.target}</p>
+                          </button>
+                        </div>
+                        <button onclick="openExerciseModal('${w.id}')" class="font-mono text-[10px] text-zinc-500 hover:v-accent-text px-1.5 shrink-0">INFO</button>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+
             <div class="space-y-2.5">
               <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider">
-                <span class="text-amber-400 font-bold">PHASE 01 // PEMANASAN DINAMIS (5 MIN)</span>
-                <span class="text-zinc-500">${prog.warmups.length}/${WARMUP_PLAN.length}</span>
+                <span class="v-accent-text font-bold">${split.isRest ? 'ACTIVE RECOVERY // MOBILITAS & STRETCHING' : 'PHASE 02 // MAIN BODYWEIGHT SET (WAJIB)'}</span>
+                <span class="text-zinc-500">${mainDoneCount}/${mainTotalCount}</span>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                ${WARMUP_PLAN.map((w, idx) => {
-                  const ex = EXERCISES[w.id];
-                  const key = `w_${idx}`;
-                  const checked = prog.warmups.includes(key);
+              <div class="space-y-2.5">
+                ${split.items.map((item, idx) => {
+                  const ex = EXERCISES[item.id];
+                  const key = `m_${idx}`;
+                  const checked = prog.main.includes(key);
                   return `
-                    <div class="flex items-center justify-between gap-2 p-3 rounded-2xl v-subcard">
-                      <div class="flex items-center gap-2.5 min-w-0">
-                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('warmups', '${key}')" class="w-4 h-4 rounded accent-[#CEFF00] cursor-pointer shrink-0" />
-                        <button onclick="openExerciseModal('${w.id}')" class="text-left min-w-0 group">
-                          <p class="text-xs font-bold truncate group-hover:underline ${checked ? 'line-through opacity-50' : ''}">${ex.name}</p>
-                          <p class="font-mono text-[10px] text-zinc-500">${w.target}</p>
+                    <div class="flex items-center justify-between gap-3 p-4 rounded-2xl border transition ${checked ? 'bg-[#CEFF00]/10 border-[#CEFF00]/50' : 'v-subcard hover:border-[#CEFF00]/40'}">
+                      <div class="flex items-center gap-3.5 min-w-0">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('main', '${key}')" class="w-5 h-5 rounded accent-[#CEFF00] cursor-pointer shrink-0" />
+                        <button onclick="openExerciseModal('${item.id}')" class="text-left min-w-0 group">
+                          <p class="font-display text-sm sm:text-base font-bold uppercase tracking-tight group-hover:underline ${checked ? 'line-through opacity-55' : ''}">${ex.name}</p>
+                          <div class="flex flex-wrap items-center gap-2 mt-1">
+                            <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full v-accent-badge">${item.target}</span>
+                            <span class="font-mono text-[10px] uppercase text-zinc-500 truncate">${ex.muscles.slice(0,2).join(' · ')}</span>
+                          </div>
                         </button>
                       </div>
-                      <button onclick="openExerciseModal('${w.id}')" class="font-mono text-[10px] text-zinc-500 hover:v-accent-text px-1.5">INFO</button>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-          ` : ''}
-
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider">
-              <span class="v-accent-text font-bold">${split.isRest ? 'ACTIVE RECOVERY // MOBILITAS & STRETCHING' : 'PHASE 02 // MAIN BODYWEIGHT SET (WAJIB)'}</span>
-              <span class="text-zinc-500">${mainDoneCount}/${mainTotalCount}</span>
-            </div>
-            <div class="space-y-2.5">
-              ${split.items.map((item, idx) => {
-                const ex = EXERCISES[item.id];
-                const key = `m_${idx}`;
-                const checked = prog.main.includes(key);
-                return `
-                  <div class="flex items-center justify-between gap-3 p-4 rounded-2xl border transition ${checked ? 'bg-[#CEFF00]/10 border-[#CEFF00]/50' : 'v-subcard hover:border-[#CEFF00]/40'}">
-                    <div class="flex items-center gap-3.5 min-w-0">
-                      <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('main', '${key}')" class="w-5 h-5 rounded accent-[#CEFF00] cursor-pointer shrink-0" />
-                      <button onclick="openExerciseModal('${item.id}')" class="text-left min-w-0 group">
-                        <p class="font-display text-sm sm:text-base font-bold uppercase tracking-tight group-hover:underline ${checked ? 'line-through opacity-55' : ''}">${ex.name}</p>
-                        <div class="flex flex-wrap items-center gap-2 mt-1">
-                          <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full v-accent-badge">${item.target}</span>
-                          <span class="font-mono text-[10px] uppercase text-zinc-500 truncate">${ex.muscles.slice(0,2).join(' · ')}</span>
-                        </div>
-                      </button>
-                    </div>
-                    <button onclick="openExerciseModal('${item.id}')" class="px-3.5 py-2 rounded-full border border-zinc-300 dark:border-zinc-700 font-mono text-[10px] font-bold uppercase hover:bg-[#CEFF00] hover:text-[#09090B] hover:border-[#CEFF00] transition shrink-0">
-                      VISUAL ↗
-                    </button>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-
-          ${!split.isRest ? `
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider">
-                <span class="text-sky-400 font-bold">PHASE 03 // PENDINGINAN (5 MIN)</span>
-                <span class="text-zinc-500">${prog.cooldowns.length}/${COOLDOWN_PLAN.length}</span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                ${COOLDOWN_PLAN.map((c, idx) => {
-                  const ex = EXERCISES[c.id];
-                  const key = `c_${idx}`;
-                  const checked = prog.cooldowns.includes(key);
-                  return `
-                    <div class="flex items-center gap-2 p-3 rounded-2xl v-subcard">
-                      <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('cooldowns', '${key}')" class="w-4 h-4 rounded accent-sky-400 cursor-pointer shrink-0" />
-                      <button onclick="openExerciseModal('${c.id}')" class="text-left min-w-0">
-                        <p class="text-xs font-bold truncate ${checked ? 'line-through opacity-50' : ''}">${ex.name}</p>
-                        <p class="font-mono text-[10px] text-zinc-500">${c.target}</p>
+                      <button onclick="openExerciseModal('${item.id}')" class="px-3.5 py-2 rounded-full border border-zinc-300 dark:border-zinc-700 font-mono text-[10px] font-bold uppercase hover:bg-[#CEFF00] hover:text-[#09090B] hover:border-[#CEFF00] transition shrink-0">
+                        VISUAL ↗
                       </button>
                     </div>
                   `;
                 }).join('')}
               </div>
             </div>
-          ` : ''}
 
-          <!-- CTA Selesaikan Absen -->
-          <div class="pt-2">
-            ${isTodayDone ? `
-              <div class="p-4 rounded-2xl bg-[#CEFF00]/12 border border-[#CEFF00]/40 flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <p class="font-display font-bold text-sm uppercase v-accent-text">✓ ABSEN HARI INI TERKUNCI UNTUK @${escapeHtml(activeAccount.id)}</p>
-                  <p class="font-mono text-[11px] text-zinc-500 dark:text-zinc-300 mt-0.5">
-                    DURASI: ${formatMMSS(todayRec.durationSec || 0)} • LANJUT CEK NUTRISI & RECOVERY
-                  </p>
+            ${!split.isRest ? `
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider">
+                  <span class="text-sky-400 font-bold">PHASE 03 // PENDINGINAN (5 MIN)</span>
+                  <span class="text-zinc-500">${prog.cooldowns.length}/${COOLDOWN_PLAN.length}</span>
                 </div>
-                <button onclick="undoTodayCheckin()" class="px-3.5 py-1.5 rounded-full border border-zinc-400/50 font-mono text-[10px] font-bold uppercase hover:border-rose-500 hover:text-rose-500 transition">BATALKAN</button>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  ${COOLDOWN_PLAN.map((c, idx) => {
+                    const ex = EXERCISES[c.id];
+                    const key = `c_${idx}`;
+                    const checked = prog.cooldowns.includes(key);
+                    return `
+                      <div class="flex items-center gap-2 p-3 rounded-2xl v-subcard">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('cooldowns', '${key}')" class="w-4 h-4 rounded accent-sky-400 cursor-pointer shrink-0" />
+                        <button onclick="openExerciseModal('${c.id}')" class="text-left min-w-0">
+                          <p class="text-xs font-bold truncate ${checked ? 'line-through opacity-50' : ''}">${ex.name}</p>
+                          <p class="font-mono text-[10px] text-zinc-500">${c.target}</p>
+                        </button>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
               </div>
-            ` : `
-              <button onclick="completeTodayWorkout()" ${!canFinishToday ? 'disabled' : ''} class="w-full py-4 px-6 rounded-full v-btn-primary font-display font-bold text-sm uppercase tracking-wider">
-                ${canFinishToday
-                  ? (penTotalCount > 0 ? '✓ SELESAIKAN LATIHAN + LUNASI HUTANG KONSEKUENSI (100%)' : (split.isRest ? '✓ CATAT ABSEN REST DAY / RECOVERY' : `✓ KUNCI ABSEN HARI INI (+${lvl.xpPerDay} XP)`))
-                  : `CENTANG SEMUA MENU UTAMA (${mainDoneCount}/${mainTotalCount})${penTotalCount > 0 ? ` & HUTANG (${penDoneCount}/${penTotalCount})` : ''}`
-                }
-              </button>
-            `}
+            ` : ''}
+
+            <div class="pt-2">
+              ${isTodayDone ? `
+                <div class="p-4 rounded-2xl bg-[#CEFF00]/12 border border-[#CEFF00]/40 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p class="font-display font-bold text-sm uppercase v-accent-text">✓ ABSEN HARI INI TERKUNCI UNTUK @${escapeHtml(activeAccount.id)}</p>
+                    <p class="font-mono text-[11px] text-zinc-500 dark:text-zinc-300 mt-0.5">
+                      DURASI: ${formatMMSS(todayRec.durationSec || 0)} · LANJUT CEK NUTRISI & RECOVERY
+                    </p>
+                  </div>
+                  <button onclick="undoTodayCheckin()" class="px-3.5 py-1.5 rounded-full border border-zinc-400/50 font-mono text-[10px] font-bold uppercase hover:border-rose-500 hover:text-rose-500 transition">BATALKAN</button>
+                </div>
+              ` : `
+                <button onclick="completeTodayWorkout()" ${!canFinishToday ? 'disabled' : ''} class="w-full py-4 px-6 rounded-full v-btn-primary font-display font-bold text-sm uppercase tracking-wider">
+                  ${canFinishToday
+                    ? (penTotalCount > 0 ? '✓ SELESAIKAN LATIHAN + LUNASI HUTANG KONSEKUENSI (100%)' : (split.isRest ? '✓ CATAT ABSEN REST DAY / RECOVERY' : `✓ KUNCI ABSEN HARI INI (+${lvl.xpPerDay} XP)`))
+                    : `CENTANG SEMUA MENU UTAMA (${mainDoneCount}/${mainTotalCount})${penTotalCount > 0 ? ` & HUTANG (${penDoneCount}/${penTotalCount})` : ''}`
+                  }
+                </button>
+              `}
+            </div>
           </div>
         </div>
       `;
@@ -2264,7 +2291,7 @@
     }
 
     /* =========================================================================
-       7. TAB 2: KALENDER & LEVEL PROGRESSION
+       7. TAB 2: KALENDER & LEVEL PROGRESSION (12-COL BALANCED BENTO)
        ========================================================================= */
     function renderCalendarTab() {
       const today = getLocalDateStr();
@@ -2324,46 +2351,99 @@
       const canAutoUpgrade = nextLvl && meetsDays && meetsTest;
 
       document.getElementById('tab-calendar').innerHTML = `
-        <div class="pb-2 border-b border-zinc-200/70 dark:border-zinc-800/80">
-          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">02 / CONSISTENCY & RANK • @${escapeHtml(activeAccount.id)}</p>
-          <h2 class="font-display text-3xl font-bold uppercase tracking-tight mt-1">CALENDAR & <span class="v-accent-text">PROGRESSION</span></h2>
+        <div class="pb-3 border-b border-zinc-200/70 dark:border-zinc-800/80 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">02 / CONSISTENCY & RANK · @${escapeHtml(activeAccount.id)}</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight mt-1">CALENDAR & <span class="v-accent-text">PROGRESSION</span></h2>
+          </div>
+          <span class="font-mono text-xs font-extrabold px-4 py-1.5 rounded-full v-accent-badge">${state.xp} TOTAL XP</span>
         </div>
 
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+          <!-- Calendar Card -->
+          <div class="xl:col-span-7 v-surface v-card rounded-3xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-display font-bold text-lg uppercase">Absensi Real-Time</h3>
+                <p class="font-mono text-xs text-zinc-500">DAY ${stats.dayNumber} · STREAK ${stats.currentStreak} · BEST ${stats.bestStreak}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="changeCalMonth(-1)" class="w-9 h-9 rounded-full v-subcard flex items-center justify-center hover:border-[#CEFF00] transition">‹</button>
+                <span class="font-mono font-bold text-xs tracking-wider min-w-[136px] text-center">${monthNames[calViewMonth]} ${calViewYear}</span>
+                <button onclick="changeCalMonth(1)" class="w-9 h-9 rounded-full v-subcard flex items-center justify-center hover:border-[#CEFF00] transition">›</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-7 gap-1.5 sm:gap-2 text-center font-mono text-[10px] font-bold text-zinc-500 uppercase">
+              <span>SEN</span><span>SEL</span><span>RAB</span><span>KAM</span><span>JUM</span><span>SAB</span><span>MIN</span>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5 sm:gap-2">${cellsHtml}</div>
+
+            <div class="flex flex-wrap gap-3 pt-3 border-t border-zinc-200/70 dark:border-zinc-800 font-mono text-[10px] uppercase">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> SELESAI</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> SELESAI + HUTANG</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> BOLOS / LUPA</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> REST DAY</span>
+            </div>
+          </div>
+
+          <!-- Upgrade Panel -->
+          <div class="xl:col-span-5 v-surface v-card rounded-3xl p-5 space-y-4">
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">LEVEL ADVANCEMENT</p>
+              <h3 class="font-display font-bold text-lg uppercase mt-0.5">${nextLvl ? `Target: ${nextLvl.badge} — ${nextLvl.name}` : 'Master / Hebat (Elite)'}</h3>
+            </div>
+
+            ${nextLvl ? `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl v-subcard space-y-2.5">
+                  <div class="flex items-center justify-between font-mono text-xs">
+                    <span class="text-zinc-500">SYARAT HARI DI ${lvl.badge}</span>
+                    <span class="font-bold ${meetsDays ? 'v-accent-text' : 'text-amber-400'}">${state.daysCompletedAtLevel}/${lvl.minDays} HARI</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+                    <div class="h-full bg-[#CEFF00] rounded-full" style="width:${Math.min(100, Math.round((state.daysCompletedAtLevel / lvl.minDays) * 100))}%"></div>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <p class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">TES KENAIKAN LEVEL (CENTANG MANDIRI)</p>
+                  ${lvl.testCriteria.map((crit, i) => {
+                    const key = `L${state.level}_${i}`;
+                    const checked = !!state.levelTestChecks[key];
+                    return `
+                      <label class="flex items-start gap-2.5 p-3 rounded-2xl v-subcard cursor-pointer">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleLevelTest('${key}')" class="mt-0.5 w-4 h-4 rounded accent-[#CEFF00] shrink-0" />
+                        <span class="text-xs leading-relaxed ${checked ? 'line-through opacity-55' : ''}">${crit}</span>
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
+
+                <div class="flex flex-col sm:flex-row xl:flex-col gap-2.5 pt-1">
+                  <button onclick="upgradeLevel(false)" ${!canAutoUpgrade ? 'disabled' : ''} class="w-full py-3 px-5 rounded-full v-btn-primary font-mono text-xs font-bold uppercase">
+                    🚀 NAIK KE ${nextLvl.badge}
+                  </button>
+                  <button onclick="upgradeLevel(true)" class="w-full py-2.5 px-5 rounded-full border border-zinc-400/50 font-mono text-xs font-bold uppercase hover:border-[#CEFF00] hover:v-accent-text transition">
+                    ⚡ UPGRADE MANUAL (MENU RINGAN)
+                  </button>
+                </div>
+              </div>
+            ` : `
+              <div class="p-5 rounded-2xl bg-[#CEFF00]/10 border border-[#CEFF00]/40 text-center space-y-1.5">
+                <p class="font-display font-bold text-base uppercase v-accent-text">👑 ELITE MASTER TIER REACHED</p>
+                <p class="text-xs text-zinc-500 dark:text-zinc-300">Pertahankan streak harian, tingkatkan tempo kontrol, dan kuasai penuh Handstand & L-Sit.</p>
+              </div>
+            `}
+          </div>
+        </div>
+
+        <!-- 4 Level Roadmap Cards -->
         <div class="v-surface v-card rounded-3xl p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 class="font-display font-bold text-lg uppercase">Absensi Real-Time</h3>
-              <p class="font-mono text-xs text-zinc-500">DAY ${stats.dayNumber} • STREAK ${stats.currentStreak} • BEST ${stats.bestStreak}</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="changeCalMonth(-1)" class="w-9 h-9 rounded-full v-subcard flex items-center justify-center hover:border-[#CEFF00] transition">‹</button>
-              <span class="font-mono font-bold text-xs tracking-wider min-w-[140px] text-center">${monthNames[calViewMonth]} ${calViewYear}</span>
-              <button onclick="changeCalMonth(1)" class="w-9 h-9 rounded-full v-subcard flex items-center justify-center hover:border-[#CEFF00] transition">›</button>
-            </div>
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-lg uppercase">Roadmap 4 Level FITTBOYZ</h3>
+            <span class="font-mono text-[10px] uppercase text-zinc-500">BEGINNER → ELITE</span>
           </div>
-
-          <div class="grid grid-cols-7 gap-1.5 text-center font-mono text-[10px] font-bold text-zinc-500 uppercase">
-            <span>SEN</span><span>SEL</span><span>RAB</span><span>KAM</span><span>JUM</span><span>SAB</span><span>MIN</span>
-          </div>
-          <div class="grid grid-cols-7 gap-1.5">${cellsHtml}</div>
-
-          <div class="flex flex-wrap gap-3 pt-3 border-t border-zinc-200/70 dark:border-zinc-800 font-mono text-[10px] uppercase">
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> SELESAI</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> SELESAI + LUNAS HUTANG</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> BOLOS / LUPA</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> REST DAY</span>
-          </div>
-        </div>
-
-        <div class="v-surface v-card rounded-3xl p-5 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="font-display font-bold text-lg uppercase">Sistem Kenaikan Level</h3>
-              <p class="text-xs text-zinc-500">Beginner → Intermediate → Advanced → Master / Hebat</p>
-            </div>
-            <span class="font-mono text-xs font-extrabold px-3.5 py-1.5 rounded-full v-accent-badge">${state.xp} TOTAL XP</span>
-          </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             ${Object.values(LEVELS).map(item => {
               const active = item.id === state.level;
@@ -2371,7 +2451,7 @@
               return `
                 <div class="p-4 rounded-2xl border transition ${active ? 'border-[#CEFF00] bg-[#CEFF00]/10' : 'v-subcard'}">
                   <div class="flex items-center justify-between mb-2">
-                    <span class="font-mono text-[10px] font-extrabold px-2 py-0.5 rounded-full ${active ? 'bg-[#CEFF00] text-[#09090B]' : 'bg-zinc-500/20 text-zinc-500'}">${item.badge}</span>
+                    <span class="font-mono text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${active ? 'bg-[#CEFF00] text-[#09090B]' : 'bg-zinc-500/20 text-zinc-500'}">${item.badge}</span>
                     <span class="font-mono text-[10px] uppercase">${active ? '● AKTIF' : (unlocked ? '✓ LULUS' : 'LOCKED')}</span>
                   </div>
                   <p class="font-display font-bold text-sm uppercase">${item.name}</p>
@@ -2380,50 +2460,6 @@
               `;
             }).join('')}
           </div>
-
-          ${nextLvl ? `
-            <div class="p-4 sm:p-5 rounded-2xl v-subcard space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h4 class="font-display font-bold text-base uppercase">Syarat Naik ke ${nextLvl.badge} — ${nextLvl.name}</h4>
-                  <p class="text-xs text-zinc-500">Minimal ${lvl.minDays} hari di level saat ini + lolos Tes Kenaikan Level.</p>
-                </div>
-                <span class="font-mono text-xs font-bold ${meetsDays ? 'v-accent-text' : 'text-amber-400'}">${state.daysCompletedAtLevel}/${lvl.minDays} HARI</span>
-              </div>
-
-              <div class="w-full h-2 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
-                <div class="h-full bg-[#CEFF00] rounded-full" style="width:${Math.min(100, Math.round((state.daysCompletedAtLevel / lvl.minDays) * 100))}%"></div>
-              </div>
-
-              <div class="space-y-2">
-                <p class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">TES KENAIKAN LEVEL (CENTANG MANDIRI)</p>
-                ${lvl.testCriteria.map((crit, i) => {
-                  const key = `L${state.level}_${i}`;
-                  const checked = !!state.levelTestChecks[key];
-                  return `
-                    <label class="flex items-start gap-2.5 p-3 rounded-xl v-card cursor-pointer">
-                      <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleLevelTest('${key}')" class="mt-0.5 w-4 h-4 rounded accent-[#CEFF00] shrink-0" />
-                      <span class="text-xs ${checked ? 'line-through opacity-55' : ''}">${crit}</span>
-                    </label>
-                  `;
-                }).join('')}
-              </div>
-
-              <div class="flex flex-wrap gap-2.5 pt-1">
-                <button onclick="upgradeLevel(false)" ${!canAutoUpgrade ? 'disabled' : ''} class="px-5 py-2.5 rounded-full v-btn-primary font-mono text-xs font-bold uppercase">
-                  🚀 NAIK KE ${nextLvl.badge}
-                </button>
-                <button onclick="upgradeLevel(true)" class="px-5 py-2.5 rounded-full border border-zinc-400/50 font-mono text-xs font-bold uppercase hover:border-[#CEFF00] hover:v-accent-text transition">
-                  ⚡ UPGRADE MANUAL
-                </button>
-              </div>
-            </div>
-          ` : `
-            <div class="p-5 rounded-2xl bg-[#CEFF00]/10 border border-[#CEFF00]/40 text-center space-y-1">
-              <p class="font-display font-bold text-base uppercase v-accent-text">👑 ELITE MASTER TIER REACHED</p>
-              <p class="text-xs text-zinc-500 dark:text-zinc-300">Pertahankan streak harian, tingkatkan tempo kontrol, dan kuasai penuh Handstand & L-Sit.</p>
-            </div>
-          `}
         </div>
       `;
     }
@@ -2542,15 +2578,14 @@
       }, { price: 0, cal: 0, pro: 0 });
 
       document.getElementById('tab-nutrition').innerHTML = `
-        <div class="pb-2 border-b border-zinc-200/70 dark:border-zinc-800/80">
-          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">03 / FUEL & BUDGET • @${escapeHtml(activeAccount.id)}</p>
-          <h2 class="font-display text-3xl font-bold uppercase tracking-tight mt-1">KOS <span class="v-accent-text">NUTRITION</span></h2>
+        <div class="pb-3 border-b border-zinc-200/70 dark:border-zinc-800/80">
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">03 / FUEL & BUDGET · @${escapeHtml(activeAccount.id)}</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight mt-1">KOS <span class="v-accent-text">NUTRITION</span></h2>
         </div>
 
-        <!-- Kalkulator Makro -->
         <div class="v-surface v-card rounded-3xl p-5 space-y-4">
           <h3 class="font-display font-bold text-lg uppercase">Kalkulator Kalori & Protein</h3>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 text-xs">
             <label class="space-y-1">
               <span class="font-mono text-[10px] uppercase text-zinc-500">Gender</span>
               <select onchange="updateProfileField('gender', this.value)" class="w-full px-3 py-2.5 rounded-2xl v-subcard font-semibold">
@@ -2570,7 +2605,7 @@
               <span class="font-mono text-[10px] uppercase text-zinc-500">Tinggi (cm)</span>
               <input type="number" min="130" max="220" value="${state.profile.height}" onchange="updateProfileField('height', Number(this.value))" class="w-full px-3 py-2.5 rounded-2xl v-subcard font-mono font-bold" />
             </label>
-            <label class="space-y-1 col-span-2 sm:col-span-1">
+            <label class="space-y-1 col-span-2 sm:col-span-2 md:col-span-1">
               <span class="font-mono text-[10px] uppercase text-zinc-500">Target</span>
               <select onchange="updateProfileField('goal', this.value)" class="w-full px-3 py-2.5 rounded-2xl v-subcard font-semibold">
                 <option value="cut" ${state.profile.goal === 'cut' ? 'selected' : ''}>Turun BB (Cut)</option>
@@ -2580,33 +2615,32 @@
             </label>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div class="p-3.5 rounded-2xl v-subcard">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="p-4 rounded-2xl v-subcard">
               <p class="font-mono text-[10px] uppercase text-zinc-500">KALORI / HARI</p>
               <p class="font-mono text-2xl font-extrabold v-accent-text mt-1">${targets.cal} <span class="text-xs font-normal">kkal</span></p>
             </div>
-            <div class="p-3.5 rounded-2xl v-subcard">
+            <div class="p-4 rounded-2xl v-subcard">
               <p class="font-mono text-[10px] uppercase text-zinc-500">PROTEIN</p>
               <p class="font-mono text-2xl font-extrabold text-sky-400 mt-1">${targets.pro}<span class="text-xs font-normal">g</span></p>
             </div>
-            <div class="p-3.5 rounded-2xl v-subcard">
+            <div class="p-4 rounded-2xl v-subcard">
               <p class="font-mono text-[10px] uppercase text-zinc-500">KARBOHIDRAT</p>
               <p class="font-mono text-2xl font-extrabold text-amber-400 mt-1">${targets.carb}<span class="text-xs font-normal">g</span></p>
             </div>
-            <div class="p-3.5 rounded-2xl v-subcard">
+            <div class="p-4 rounded-2xl v-subcard">
               <p class="font-mono text-[10px] uppercase text-zinc-500">LEMAK SEHAT</p>
               <p class="font-mono text-2xl font-extrabold text-violet-400 mt-1">${targets.fat}<span class="text-xs font-normal">g</span></p>
             </div>
           </div>
         </div>
 
-        <!-- Checklist & Air Minum -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div class="lg:col-span-2 v-surface v-card rounded-3xl p-5 space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-8 v-surface v-card rounded-3xl p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 class="font-display font-bold text-base uppercase">Checklist Asupan Hari Ini</h3>
-                <p class="font-mono text-xs text-zinc-500">${Math.round(consumed.cal)}/${targets.cal} KKAL • PROTEIN ${Math.round(consumed.pro)}/${targets.pro}G</p>
+                <p class="font-mono text-xs text-zinc-500">${Math.round(consumed.cal)}/${targets.cal} KKAL · PROTEIN ${Math.round(consumed.pro)}/${targets.pro}G</p>
               </div>
               <span class="font-mono text-xs font-bold px-3 py-1 rounded-full v-accent-badge">EST. ${formatRupiah(plannedTotalPrice)}</span>
             </div>
@@ -2647,7 +2681,7 @@
             `}
           </div>
 
-          <div class="v-surface v-card rounded-3xl p-5 flex flex-col justify-between space-y-4">
+          <div class="lg:col-span-4 v-surface v-card rounded-3xl p-5 flex flex-col justify-between space-y-4">
             <div>
               <h3 class="font-display font-bold text-base uppercase">Hydration Tracker</h3>
               <p class="text-xs text-zinc-500 mt-0.5">Target 8 gelas (~2.4–3 Liter/hari).</p>
@@ -2672,7 +2706,6 @@
           </div>
         </div>
 
-        <!-- Paket Menu Harian -->
         <div class="v-surface v-card rounded-3xl p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -2719,14 +2752,13 @@
           </div>
         </div>
 
-        <!-- Database Makanan -->
         <div class="v-surface v-card rounded-3xl p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="font-display font-bold text-lg uppercase">Database Makanan Praktis</h3>
               <p class="text-xs text-zinc-500">Harga estimasi Rupiah, lokasi beli (Warteg/Minimarket/Pasar), & rincian makro.</p>
             </div>
-            <input type="text" value="${escapeHtml(foodSearch)}" oninput="foodSearch = this.value; renderNutritionTab()" placeholder="Cari telur, warteg, indomaret..." class="w-full sm:w-64 px-4 py-2 rounded-full v-subcard text-xs focus:outline-none focus:ring-2 focus:ring-[#CEFF00]" />
+            <input type="text" value="${escapeHtml(foodSearch)}" oninput="foodSearch = this.value; renderNutritionTab()" placeholder="Cari telur, warteg, indomaret..." class="w-full sm:w-72 px-4 py-2 rounded-full v-subcard text-xs focus:outline-none focus:ring-2 focus:ring-[#CEFF00]" />
           </div>
 
           <div class="flex flex-wrap gap-1.5">
@@ -2735,18 +2767,18 @@
             `).join('')}
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
             ${filteredFoods.map(f => `
               <div class="p-4 rounded-2xl v-subcard flex flex-col justify-between gap-3">
                 <div class="flex items-start justify-between gap-2">
                   <div>
-                    <p class="font-bold text-sm">${f.name}</p>
-                    <p class="text-[11px] text-zinc-500 mt-0.5">📍 ${f.place}</p>
+                    <p class="font-bold text-sm leading-snug">${f.name}</p>
+                    <p class="text-[11px] text-zinc-500 mt-1">📍 ${f.place}</p>
                   </div>
                   <span class="font-mono text-xs font-extrabold v-accent-badge px-2.5 py-1 rounded-full shrink-0">${formatRupiah(f.price)}</span>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-zinc-200/60 dark:border-zinc-800">
-                  <div class="flex flex-wrap gap-1.5 font-mono text-[10px] font-bold">
+                  <div class="flex flex-wrap gap-1 font-mono text-[10px] font-bold">
                     <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">${f.cal} kkal</span>
                     <span class="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400">P ${f.pro}g</span>
                     <span class="px-2 py-0.5 rounded-full bg-zinc-500/15 text-zinc-500">K ${f.carb}g</span>
@@ -2806,7 +2838,7 @@
       const log = ensureNutritionLog(getLocalDateStr());
       log.water = Math.max(0, Math.min(12, count));
       saveState();
-      renderNutritionTab();
+      if (currentTab === 'nutrition') renderNutritionTab();
       if (log.water === 8) showToast('💧 Target 8 gelas air minum tercapai!', 'success');
     }
 
@@ -2875,9 +2907,9 @@
       const avgQual = recentLogs.length ? (recentLogs.reduce((s, l) => s + l.quality, 0) / recentLogs.length).toFixed(1) : '0.0';
 
       document.getElementById('tab-sleep').innerHTML = `
-        <div class="pb-2 border-b border-zinc-200/70 dark:border-zinc-800/80">
-          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">04 / RECOVERY ARCHITECTURE • @${escapeHtml(activeAccount.id)}</p>
-          <h2 class="font-display text-3xl font-bold uppercase tracking-tight mt-1">SLEEP & <span class="v-accent-text">RECOVERY</span></h2>
+        <div class="pb-3 border-b border-zinc-200/70 dark:border-zinc-800/80">
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">04 / RECOVERY ARCHITECTURE · @${escapeHtml(activeAccount.id)}</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight mt-1">SLEEP & <span class="v-accent-text">RECOVERY</span></h2>
         </div>
 
         <div class="v-surface v-card rounded-3xl p-5 border-l-4 border-l-[#CEFF00]">
@@ -2886,7 +2918,6 @@
           </p>
         </div>
 
-        <!-- Kalkulator 90 Menit -->
         <div class="v-surface v-card rounded-3xl p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -2899,7 +2930,7 @@
             </label>
           </div>
 
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
             ${options.map(o => `
               <div class="p-4 rounded-2xl border ${o.best ? 'bg-[#CEFF00]/10 border-[#CEFF00]' : 'v-subcard'}">
                 <span class="inline-block font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full ${o.badge}">${o.label}</span>
@@ -2910,8 +2941,7 @@
           </div>
         </div>
 
-        <!-- Wind-down & Kos Tips -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div class="v-surface v-card rounded-3xl p-5 space-y-3.5">
             <h3 class="font-display font-bold text-base uppercase">Wind-Down Timeline (Target ${minsToHHMM(idealBedMins)} WIB)</h3>
             <div class="space-y-2.5">
@@ -2930,15 +2960,14 @@
           <div class="v-surface v-card rounded-3xl p-5 space-y-3">
             <h3 class="font-display font-bold text-base uppercase">Protokol Kamar Kos Nyenyak</h3>
             <div class="space-y-2.5 text-xs">
-              <div class="p-3 rounded-2xl v-subcard"><strong class="v-accent-text">01 · SUHU SEJUK (22–25°C)</strong><p class="text-zinc-500 mt-0.5">Arahkan kipas memantul dinding atau buka ventilasi sore agar sirkulasi segar.</p></div>
-              <div class="p-3 rounded-2xl v-subcard"><strong class="text-sky-400">02 · GELAP TOTAL</strong><p class="text-zinc-500 mt-0.5">Matikan lampu kamar, tutup LED charger, gunakan sleep mask bila jendela tembus cahaya.</p></div>
-              <div class="p-3 rounded-2xl v-subcard"><strong class="text-amber-400">03 · POSISI TULANG BELAKANG</strong><p class="text-zinc-500 mt-0.5">Selipkan guling di bawah lutut (telentang) atau di antara lutut (miring) pasca-latihan kaki/core.</p></div>
+              <div class="p-3.5 rounded-2xl v-subcard"><strong class="v-accent-text">01 · SUHU SEJUK (22–25°C)</strong><p class="text-zinc-500 mt-0.5">Arahkan kipas memantul dinding atau buka ventilasi sore agar sirkulasi segar.</p></div>
+              <div class="p-3.5 rounded-2xl v-subcard"><strong class="text-sky-400">02 · GELAP TOTAL</strong><p class="text-zinc-500 mt-0.5">Matikan lampu kamar, tutup LED charger, gunakan sleep mask bila jendela tembus cahaya.</p></div>
+              <div class="p-3.5 rounded-2xl v-subcard"><strong class="text-amber-400">03 · POSISI TULANG BELAKANG</strong><p class="text-zinc-500 mt-0.5">Selipkan guling di bawah lutut (telentang) atau di antara lutut (miring) pasca-latihan kaki/core.</p></div>
             </div>
           </div>
         </div>
 
-        <!-- Log Tidur & Statistik -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div class="v-surface v-card rounded-3xl p-5 space-y-3.5">
             <h3 class="font-display font-bold text-base uppercase">Catat Log Tidur Semalam</h3>
             <form onsubmit="saveSleepLog(event)" class="space-y-3 text-xs">
@@ -2981,7 +3010,7 @@
             </div>
 
             ${recentLogs.length === 0 ? `
-              <div class="h-40 flex items-center justify-center rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 text-xs text-zinc-500">
+              <div class="h-44 flex items-center justify-center rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 text-xs text-zinc-500">
                 Belum ada catatan tidur untuk @${escapeHtml(activeAccount.id)}.
               </div>
             ` : `
@@ -3058,15 +3087,14 @@
     function renderSettingsTab() {
       const accounts = loadAccounts();
       document.getElementById('tab-settings').innerHTML = `
-        <div class="pb-2 border-b border-zinc-200/70 dark:border-zinc-800/80">
+        <div class="pb-3 border-b border-zinc-200/70 dark:border-zinc-800/80">
           <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">05 / IDENTITY & DATA VAULT</p>
-          <h2 class="font-display text-3xl font-bold uppercase tracking-tight mt-1">AKUN <span class="v-accent-text">@${escapeHtml(activeAccount.id)}</span></h2>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight mt-1">AKUN <span class="v-accent-text">@${escapeHtml(activeAccount.id)}</span></h2>
         </div>
 
-        <!-- Identitas Akun & Keamanan -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div class="v-surface v-card rounded-3xl p-5 space-y-4">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span class="font-mono text-[10px] uppercase tracking-widest v-accent-text">ACTIVE SESSION</span>
                 <h3 class="font-display font-bold text-lg uppercase mt-0.5">${escapeHtml(activeAccount.displayName)}</h3>
@@ -3077,7 +3105,7 @@
               </button>
             </div>
 
-            <form onsubmit="handleUpdateDisplayName(event)" class="flex gap-2 pt-2 border-t border-zinc-200/70 dark:border-zinc-800">
+            <form onsubmit="handleUpdateDisplayName(event)" class="flex gap-2 pt-3 border-t border-zinc-200/70 dark:border-zinc-800">
               <input id="set-display-name" type="text" value="${escapeHtml(activeAccount.displayName)}" required maxlength="32" placeholder="Ubah nama panggilan" class="flex-1 px-3.5 py-2 rounded-full v-subcard text-xs" />
               <button type="submit" class="px-4 py-2 rounded-full v-btn-primary font-mono text-[10px] font-bold uppercase">SIMPAN NAMA</button>
             </form>
@@ -3091,7 +3119,7 @@
             <h3 class="font-display font-bold text-base uppercase">🔒 Ubah Password Akun Ini</h3>
             <form onsubmit="handleChangePassword(event)" class="space-y-2.5 text-xs">
               <input id="cp-old" type="password" required placeholder="Password lama" class="w-full px-3.5 py-2.5 rounded-2xl v-subcard font-mono" />
-              <div class="grid grid-cols-2 gap-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <input id="cp-new" type="password" required minlength="4" placeholder="Password baru (min 4)" class="w-full px-3.5 py-2.5 rounded-2xl v-subcard font-mono" />
                 <input id="cp-new2" type="password" required minlength="4" placeholder="Ulangi password baru" class="w-full px-3.5 py-2.5 rounded-2xl v-subcard font-mono" />
               </div>
@@ -3100,8 +3128,7 @@
           </div>
         </div>
 
-        <!-- Program Settings -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div class="v-surface v-card rounded-3xl p-5 space-y-2.5">
             <p class="font-mono text-[10px] uppercase tracking-widest v-accent-text">LEVEL MANUAL</p>
             <select onchange="setManualLevel(Number(this.value))" class="w-full px-3.5 py-2.5 rounded-2xl v-subcard text-xs font-bold">
@@ -3117,34 +3144,31 @@
           </div>
         </div>
 
-        <!-- Backup JSON Per-ID -->
-        <div class="v-surface v-card rounded-3xl p-5 space-y-3.5">
-          <div>
-            <h3 class="font-display font-bold text-base uppercase">💾 Export & Import Backup JSON (@${escapeHtml(activeAccount.id)})</h3>
-            <p class="text-xs text-zinc-500 mt-0.5">Cadangkan seluruh data milik ID ini ke file JSON agar tidak hilang saat ganti HP atau hapus cache browser.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="v-surface v-card rounded-3xl p-5 space-y-3.5">
+            <div>
+              <h3 class="font-display font-bold text-base uppercase">💾 Export & Import JSON (@${escapeHtml(activeAccount.id)})</h3>
+              <p class="text-xs text-zinc-500 mt-0.5">Cadangkan data ID ini agar aman saat pindah perangkat atau hapus cache.</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="exportDataJSON()" class="px-5 py-2.5 rounded-full v-btn-primary font-mono text-xs font-bold uppercase">⬇ EXPORT JSON</button>
+              <label class="px-5 py-2.5 rounded-full border border-zinc-400/50 font-mono text-xs font-bold uppercase hover:border-[#CEFF00] transition cursor-pointer">
+                ⬆ IMPORT JSON
+                <input type="file" accept="application/json,.json" onchange="importDataJSON(event)" class="hidden" />
+              </label>
+            </div>
           </div>
-          <div class="flex flex-wrap gap-2.5">
-            <button onclick="exportDataJSON()" class="px-5 py-2.5 rounded-full v-btn-primary font-mono text-xs font-bold uppercase">
-              ⬇ EXPORT JSON
-            </button>
-            <label class="px-5 py-2.5 rounded-full border border-zinc-400/50 font-mono text-xs font-bold uppercase hover:border-[#CEFF00] transition cursor-pointer">
-              ⬆ IMPORT JSON KE ID INI
-              <input type="file" accept="application/json,.json" onchange="importDataJSON(event)" class="hidden" />
-            </label>
+
+          <div class="v-surface v-card rounded-3xl p-5 space-y-3 border-amber-400/30">
+            <h3 class="font-display font-bold text-base uppercase text-amber-400">🧪 Uji Sistem Hutang Konsekuensi</h3>
+            <p class="text-xs text-zinc-500">Tes tampilan peringatan bolos, Safety Cap, dan mode cicil 2 hari:</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="simulateMissedDay(1)" class="px-4 py-2 rounded-full bg-amber-400 text-[#09090B] font-mono text-[11px] font-bold uppercase">Simulasi Bolos 1 Hari</button>
+              <button onclick="simulateMissedDay(2)" class="px-4 py-2 rounded-full border border-amber-400 text-amber-400 font-mono text-[11px] font-bold uppercase hover:bg-amber-400/15">Simulasi Bolos 2 Hari</button>
+            </div>
           </div>
         </div>
 
-        <!-- Simulasi Konsekuensi -->
-        <div class="v-surface v-card rounded-3xl p-5 space-y-3 border-amber-400/30">
-          <h3 class="font-display font-bold text-base uppercase text-amber-400">🧪 Uji Sistem Hutang Konsekuensi</h3>
-          <p class="text-xs text-zinc-500">Tes tampilan peringatan bolos, Safety Cap, dan mode cicil 2 hari untuk akun ini:</p>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="simulateMissedDay(1)" class="px-4 py-2 rounded-full bg-amber-400 text-[#09090B] font-mono text-[11px] font-bold uppercase">Simulasi Bolos 1 Hari</button>
-            <button onclick="simulateMissedDay(2)" class="px-4 py-2 rounded-full border border-amber-400 text-amber-400 font-mono text-[11px] font-bold uppercase hover:bg-amber-400/15">Simulasi Bolos 2 Hari (Cap)</button>
-          </div>
-        </div>
-
-        <!-- Danger Zone -->
         <div class="rounded-3xl border border-rose-500/40 bg-rose-500/10 p-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 class="font-display font-bold text-sm uppercase text-rose-500">Danger Zone (@${escapeHtml(activeAccount.id)})</h3>
@@ -3242,7 +3266,7 @@
 
     function exportDataJSON() {
       const payload = {
-        app: 'VYRKORA_HK_CALISTHENICS',
+        app: 'FITTBOYZ_HK_CALISTHENICS',
         exportedAt: new Date().toISOString(),
         accountMeta: { id: activeAccount.id, displayName: activeAccount.displayName },
         data: state
@@ -3251,7 +3275,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `vyrkora-backup-${activeAccount.id}-${getLocalDateStr()}.json`;
+      a.download = `fittboyz-backup-${activeAccount.id}-${getLocalDateStr()}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -3267,9 +3291,7 @@
         try {
           const parsed = JSON.parse(evt.target.result);
           const importedState = parsed.data ? parsed.data : parsed;
-          if (!importedState || !importedState.startDate || !importedState.profile) {
-            throw new Error('Invalid');
-          }
+          if (!importedState || !importedState.startDate || !importedState.profile) throw new Error('Invalid');
           const def = createDefaultUserState(1);
           state = {
             ...def,
@@ -3420,7 +3442,7 @@
 
       document.querySelectorAll('.nav-btn-m').forEach(btn => {
         const isAct = btn.dataset.tab === tab;
-        btn.className = `nav-btn-m flex flex-col items-center justify-center py-1.5 rounded-xl font-mono text-[9px] uppercase font-bold transition ${isAct ? 'bg-[#CEFF00] text-[#09090B]' : 'text-zinc-500'}`;
+        btn.className = `nav-btn-m flex flex-col items-center justify-center py-1.5 rounded-xl font-mono text-[9px] sm:text-[10px] uppercase font-bold transition ${isAct ? 'bg-[#CEFF00] text-[#09090B]' : 'text-zinc-500'}`;
       });
 
       renderCurrentTab();
@@ -3457,7 +3479,7 @@
 
       const marquee = document.getElementById('editorial-marquee');
       if (marquee) {
-        const chunk = `<span>VYRKORA CALISTHENICS</span><span>•</span><span class="v-accent-text">ID: @${escapeHtml(activeAccount.id)}</span><span>•</span><span>DAY ${stats.dayNumber}</span><span>•</span><span>STREAK ${stats.currentStreak} HARI</span><span>•</span><span>${lvl.badge} ${lvl.name.toUpperCase()}</span><span>•</span><span>NO EQUIPMENT · NO EXCUSES</span><span>•</span>`;
+        const chunk = `<span>FITTBOYZ CALISTHENICS</span><span>•</span><span class="v-accent-text">ID: @${escapeHtml(activeAccount.id)}</span><span>•</span><span>DAY ${stats.dayNumber}</span><span>•</span><span>STREAK ${stats.currentStreak} HARI</span><span>•</span><span>${lvl.badge} ${lvl.name.toUpperCase()}</span><span>•</span><span>NO EQUIPMENT · NO EXCUSES</span><span>•</span>`;
         marquee.innerHTML = chunk + chunk + chunk;
       }
     }
@@ -3482,7 +3504,6 @@
       renderSettingsTab();
     }
 
-    // Bindings
     document.querySelectorAll('.nav-btn, .nav-btn-m').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
@@ -3493,7 +3514,6 @@
       if (e.target.id === 'day-modal') closeDayModal();
     });
 
-    // Boot App
     (function initApp() {
       const savedSessionId = localStorage.getItem(SESSION_KEY);
       if (savedSessionId) {
