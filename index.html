@@ -103,7 +103,7 @@
       transform: translateY(-1px);
     }
     .v-btn-primary:disabled {
-      opacity: 0.35;
+      opacity: 0.4;
       cursor: not-allowed;
     }
 
@@ -261,7 +261,7 @@
 <body class="min-h-screen antialiased selection:bg-[#CEFF00] selection:text-[#09090B]">
 
   <!-- =======================================================================
-       AUTH GATE (FITTBOYZ EDITORIAL LOGIN & REGISTER PER-ID)
+       AUTH GATE (FITTBOYZ CLOUD LOGIN & REGISTER PER-ID)
        ======================================================================= -->
   <div id="auth-screen" class="hidden min-h-screen flex flex-col justify-between px-4 py-5 sm:px-8 sm:py-7">
     <div class="max-w-6xl w-full mx-auto flex items-center justify-between gap-3">
@@ -269,20 +269,23 @@
         <div class="w-9 h-9 rounded-full bg-[#CEFF00] text-[#09090B] flex items-center justify-center font-display font-bold text-sm tracking-tighter shrink-0">FB</div>
         <div>
           <span class="font-display font-bold tracking-[0.18em] text-xs uppercase block">FITTBOYZ // KOS</span>
-          <span class="font-mono text-[10px] text-zinc-500 uppercase">CALISTHENICS PERFORMANCE SYSTEM</span>
+          <span class="font-mono text-[10px] text-zinc-500 uppercase">CLOUD CALISTHENICS SYSTEM</span>
         </div>
       </div>
-      <button onclick="toggleTheme()" class="px-3.5 py-2 rounded-full v-surface v-card text-xs font-mono uppercase tracking-wider flex items-center gap-2 hover:border-[#CEFF00]/60 transition">
-        <span class="theme-icon">☀️</span>
-        <span class="theme-label hidden sm:inline">Light</span>
-      </button>
+      <div class="flex items-center gap-2">
+        <span id="auth-cloud-pill" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full v-subcard font-mono text-[10px] uppercase font-bold"></span>
+        <button onclick="toggleTheme()" class="px-3.5 py-2 rounded-full v-surface v-card text-xs font-mono uppercase tracking-wider flex items-center gap-2 hover:border-[#CEFF00]/60 transition">
+          <span class="theme-icon">☀️</span>
+          <span class="theme-label hidden sm:inline">Light</span>
+        </button>
+      </div>
     </div>
 
     <div class="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center my-8">
       <div class="lg:col-span-6 space-y-5">
         <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full v-accent-badge font-mono text-[11px] font-bold uppercase tracking-widest">
           <span class="w-2 h-2 rounded-full bg-current animate-pulse"></span>
-          100% BODYWEIGHT · MULTI-ID ISOLATED
+          100% BODYWEIGHT · CLOUD SYNC MULTI-DEVICE
         </div>
         <h1 class="font-display text-4xl sm:text-5xl xl:text-6xl font-bold uppercase tracking-tight leading-[0.95]">
           DISCIPLINE.<br />
@@ -290,7 +293,7 @@
           YOUR ROOM.
         </h1>
         <p class="text-sm sm:text-base text-zinc-500 dark:text-zinc-400 max-w-md leading-relaxed">
-          Buat <strong class="text-zinc-900 dark:text-zinc-100">ID & Password</strong> pribadimu sendiri di <strong class="text-zinc-900 dark:text-zinc-100">FITTBOYZ</strong>. Setiap ID menyimpan kalender absensi, level, hutang konsekuensi, nutrisi kos, dan log tidur secara terpisah.
+          Buat <strong class="text-zinc-900 dark:text-zinc-100">ID & Password</strong> pribadimu di <strong class="text-zinc-900 dark:text-zinc-100">FITTBOYZ</strong>. Semua progres otomatis tersimpan ke Cloud (Google Sheets) agar bisa login dan lanjut latihan dari Laptop, iPad, maupun HP.
         </p>
 
         <div class="grid grid-cols-3 gap-3 pt-1 max-w-md">
@@ -303,14 +306,22 @@
             <p class="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mt-1">Tanpa Alat</p>
           </div>
           <div class="p-3.5 rounded-2xl v-card">
-            <p class="font-mono text-xl font-extrabold">1:1</p>
-            <p class="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mt-1">Data Per ID</p>
+            <p class="font-mono text-xl font-extrabold">SYNC</p>
+            <p class="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mt-1">HP · iPad · Web</p>
           </div>
         </div>
       </div>
 
       <div class="lg:col-span-6">
-        <div class="v-surface v-card rounded-3xl p-5 sm:p-8 space-y-6">
+        <div class="v-surface v-card rounded-3xl p-5 sm:p-8 space-y-5">
+          <!-- Warning if GAS_API_URL not yet set -->
+          <div id="auth-config-warning" class="hidden p-3.5 rounded-2xl bg-amber-400/15 border border-amber-400/50 text-xs space-y-1">
+            <p class="font-mono font-bold uppercase text-amber-500 dark:text-amber-300">⚠️ MODE LOKAL (CLOUD BELUM DIHUBUNGKAN)</p>
+            <p class="text-zinc-600 dark:text-zinc-300 leading-relaxed">
+              Isi variabel <code class="font-mono font-bold">GAS_API_URL</code> di bagian atas <code class="font-mono">&lt;script&gt;</code> file <code class="font-mono">index.html</code> dengan URL <code class="font-mono">/exec</code> Google Apps Script agar akun tersinkronisasi lintas HP & Laptop.
+            </p>
+          </div>
+
           <div class="grid grid-cols-2 p-1 rounded-full v-subcard">
             <button id="auth-tab-login" onclick="switchAuthMode('login')" class="py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition">
               Masuk (Login)
@@ -332,13 +343,13 @@
                 <button type="button" onclick="togglePassVis('login-pass', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono text-zinc-500 hover:text-zinc-200 px-1.5 py-1">SHOW</button>
               </div>
             </div>
-            <button type="submit" class="w-full py-3.5 px-6 rounded-full v-btn-primary font-display font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2">
+            <button id="login-submit-btn" type="submit" class="w-full py-3.5 px-6 rounded-full v-btn-primary font-display font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2">
               <span>Masuk ke FITTBOYZ</span>
               <span>→</span>
             </button>
 
             <div id="saved-accounts-wrap" class="pt-3 border-t border-zinc-200/70 dark:border-zinc-800/80 space-y-2 hidden">
-              <p class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">ID Terdaftar di Perangkat Ini (Klik untuk isi ID):</p>
+              <p class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Riwayat ID di Perangkat Ini (Klik untuk isi cepat):</p>
               <div id="saved-accounts-list" class="flex flex-wrap gap-2"></div>
             </div>
           </form>
@@ -379,8 +390,8 @@
               </select>
             </div>
 
-            <button type="submit" class="w-full py-3.5 px-6 rounded-full v-btn-primary font-display font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 mt-1">
-              <span>Buat Akun & Mulai Day 1</span>
+            <button id="reg-submit-btn" type="submit" class="w-full py-3.5 px-6 rounded-full v-btn-primary font-display font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 mt-1">
+              <span>Buat Akun & Sinkron Cloud</span>
               <span>→</span>
             </button>
           </form>
@@ -389,8 +400,8 @@
     </div>
 
     <div class="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-widest text-zinc-500 border-t border-zinc-200/70 dark:border-zinc-800/80 pt-4">
-      <span>FITTBOYZ PERFORMANCE EDITION</span>
-      <span>NO EQUIPMENT · NO EXCUSES · ISOLATED PER ID</span>
+      <span>FITTBOYZ CLOUD PERFORMANCE EDITION</span>
+      <span>NO EQUIPMENT · NO EXCUSES · AUTOSAVE ACROSS DEVICES</span>
     </div>
   </div>
 
@@ -411,7 +422,7 @@
           </div>
         </div>
 
-        <div id="sidebar-user-badge" class="mb-5 p-3 rounded-2xl v-subcard space-y-1"></div>
+        <div id="sidebar-user-badge" class="mb-4 p-3 rounded-2xl v-subcard space-y-1.5"></div>
 
         <nav class="space-y-1" id="desktop-nav">
           <button data-tab="workout" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider font-bold transition">
@@ -431,7 +442,7 @@
             <span>↗</span>
           </button>
           <button data-tab="settings" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider font-bold transition">
-            <span class="flex items-center gap-2.5"><span>05</span><span>Akun & Data</span></span>
+            <span class="flex items-center gap-2.5"><span>05</span><span>Akun & Sync</span></span>
             <span>↗</span>
           </button>
         </nav>
@@ -451,10 +462,10 @@
       </div>
     </aside>
 
-    <!-- Content Area Wrapper (Properly offset ONLY on lg+, centered cleanly inside remaining width!) -->
+    <!-- Content Area Wrapper -->
     <div class="lg:pl-60 xl:pl-64 min-h-screen w-full flex flex-col">
       <!-- Mobile & iPad Portrait Top Header (< 1024px) -->
-      <header class="lg:hidden sticky top-0 z-30 v-surface v-card border-b px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <header class="lg:hidden sticky top-0 z-30 v-surface v-card border-b px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-8 h-8 rounded-full bg-[#CEFF00] text-[#09090B] flex items-center justify-center font-display font-bold text-xs shrink-0">FB</div>
           <div class="min-w-0">
@@ -462,13 +473,16 @@
             <p id="mobile-header-sub" class="font-mono text-[10px] sm:text-[11px] text-zinc-500 mt-0.5 truncate">@id · DAY 1</p>
           </div>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button onclick="manualSyncNow()" id="mobile-sync-pill" class="h-8 px-2.5 rounded-full v-subcard font-mono text-[10px] font-bold uppercase flex items-center gap-1" title="Status Cloud Sync">
+            ☁️
+          </button>
           <button onclick="toggleTheme()" aria-label="Ganti Tema" class="h-8 px-2.5 rounded-full v-subcard flex items-center justify-center gap-1.5 text-xs font-mono">
             <span class="theme-icon">☀️</span>
             <span class="theme-label hidden sm:inline text-[10px] uppercase font-bold">Light</span>
           </button>
-          <button onclick="handleLogout()" aria-label="Keluar Akun" class="px-3 h-8 rounded-full border border-rose-500/40 text-rose-500 font-mono text-[10px] font-bold uppercase hover:bg-rose-500 hover:text-white transition">
-            Keluar
+          <button onclick="handleLogout()" aria-label="Keluar Akun" class="px-2.5 sm:px-3 h-8 rounded-full border border-rose-500/40 text-rose-500 font-mono text-[10px] font-bold uppercase hover:bg-rose-500 hover:text-white transition">
+            Out
           </button>
         </div>
       </header>
@@ -478,7 +492,7 @@
         <div id="editorial-marquee" class="marquee-track font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500 gap-8 px-4"></div>
       </div>
 
-      <!-- Main Centered Fluid Container (Fills iPad, Laptop, Desktop & Ultrawide Proportionally) -->
+      <!-- Main Centered Fluid Container -->
       <main class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-5 lg:py-8 safe-pb-main lg:pb-10">
         <section id="tab-workout" class="tab-panel space-y-5"></section>
         <section id="tab-calendar" class="tab-panel hidden space-y-5"></section>
@@ -535,6 +549,12 @@
   <div id="toast-container" class="fixed top-4 right-4 z-[60] space-y-2 max-w-xs w-[calc(100%-2rem)] pointer-events-none"></div>
 
   <script>
+    /* =========================================================================
+       0. KONFIGURASI GOOGLE APPS SCRIPT CLOUD API
+       Ganti URL di bawah ini dengan Web App URL (/exec) dari Deploy Code.gs
+       ========================================================================= */
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzCRrphRAZapI1L-vwX1BWY8griPJr0ipYaA4hjaE1qkll5Q6_sqYE9csLyr88WjDjV/exec';
+
     /* =========================================================================
        1. DATABASE GERAKAN, LEVEL, NUTRISI & PAKET MENU
        ========================================================================= */
@@ -1259,7 +1279,7 @@
     };
 
     /* =========================================================================
-       2. MULTI-ID AUTHENTICATION & ISOLATED STORAGE (KOMPATIBEL AKUN LAMA)
+       2. CLOUD API CLIENT (GOOGLE APPS SCRIPT) + LOCAL CACHE FALLBACK
        ========================================================================= */
     const ACCOUNTS_KEY = 'vyrkora_hk_accounts_v2';
     const SESSION_KEY = 'vyrkora_hk_session_v2';
@@ -1275,6 +1295,13 @@
     let foodSearch = '';
     let foodCatFilter = 'Semua';
 
+    // Cloud Sync State
+    let syncStatus = 'idle'; // idle | syncing | synced | local_only | error
+    let lastSyncedLabel = '';
+    let cloudSaveTimer = null;
+    let pendingCloudSave = false;
+
+    // Runtime Timers
     let workoutSec = 0;
     let workoutRunning = false;
     let workoutInterval = null;
@@ -1283,6 +1310,175 @@
     let restTotal = 60;
     let restRunning = false;
     let restInterval = null;
+
+    function isCloudConfigured() {
+      return typeof GAS_API_URL === 'string' && GAS_API_URL.startsWith('https://script.google.com/') && GAS_API_URL.includes('/exec');
+    }
+
+    async function cloudPost(payload) {
+      if (!isCloudConfigured()) {
+        return { ok: false, offlineConfig: true, error: 'GAS_API_URL belum diisi.' };
+      }
+      const res = await fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        redirect: 'follow'
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    function updateSyncIndicators() {
+      const cfg = isCloudConfigured();
+      let badgeText = '☁️ CLOUD READY';
+      let badgeCls = 'text-zinc-400';
+
+      if (!cfg) {
+        badgeText = '⚠️ LOCAL ONLY';
+        badgeCls = 'text-amber-400';
+      } else if (syncStatus === 'syncing') {
+        badgeText = '⏳ SAVING...';
+        badgeCls = 'text-sky-400';
+      } else if (syncStatus === 'synced') {
+        badgeText = `☁️ SYNCED${lastSyncedLabel ? ' ' + lastSyncedLabel : ''}`;
+        badgeCls = 'v-accent-text';
+      } else if (syncStatus === 'error') {
+        badgeText = '⚠️ SYNC RETRY';
+        badgeCls = 'text-rose-400';
+      }
+
+      const sideEl = document.getElementById('sidebar-sync-status');
+      if (sideEl) {
+        sideEl.className = `font-mono text-[10px] font-bold uppercase ${badgeCls}`;
+        sideEl.textContent = badgeText;
+      }
+
+      const mobEl = document.getElementById('mobile-sync-pill');
+      if (mobEl) {
+        mobEl.className = `h-8 px-2.5 rounded-full v-subcard font-mono text-[10px] font-bold uppercase flex items-center gap-1 ${badgeCls}`;
+        mobEl.textContent = !cfg ? 'LOCAL' : (syncStatus === 'syncing' ? '⏳' : (syncStatus === 'error' ? '⚠️' : '☁️'));
+      }
+
+      const setEl = document.getElementById('settings-sync-badge');
+      if (setEl) {
+        setEl.className = `font-mono text-xs font-bold uppercase ${badgeCls}`;
+        setEl.textContent = badgeText;
+      }
+    }
+
+    function scheduleCloudSave(immediate = false) {
+      if (!activeAccount || !state) return;
+      if (!isCloudConfigured()) {
+        syncStatus = 'local_only';
+        updateSyncIndicators();
+        return;
+      }
+      pendingCloudSave = true;
+      syncStatus = 'syncing';
+      updateSyncIndicators();
+
+      clearTimeout(cloudSaveTimer);
+      cloudSaveTimer = setTimeout(() => {
+        flushCloudSave();
+      }, immediate ? 80 : 1200);
+    }
+
+    async function flushCloudSave() {
+      if (!activeAccount || !state || !isCloudConfigured()) return;
+      clearTimeout(cloudSaveTimer);
+      pendingCloudSave = false;
+      syncStatus = 'syncing';
+      updateSyncIndicators();
+
+      try {
+        const res = await cloudPost({
+          action: 'save',
+          userId: activeAccount.id,
+          passHash: activeAccount.passHash,
+          displayName: activeAccount.displayName,
+          state
+        });
+        if (res && res.ok) {
+          syncStatus = 'synced';
+          const now = new Date();
+          lastSyncedLabel = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        } else {
+          syncStatus = 'error';
+        }
+      } catch (err) {
+        syncStatus = 'error';
+      }
+      updateSyncIndicators();
+    }
+
+    async function pullFromCloud(silent = false) {
+      if (!activeAccount || !isCloudConfigured()) {
+        if (!silent) showToast('Isi GAS_API_URL di index.html dulu untuk sinkron Cloud.', 'warn');
+        return false;
+      }
+      syncStatus = 'syncing';
+      updateSyncIndicators();
+      try {
+        const res = await cloudPost({
+          action: 'login',
+          userId: activeAccount.id,
+          passHash: activeAccount.passHash
+        });
+        if (res && res.ok && res.state) {
+          const def = createDefaultUserState(1);
+          const remoteState = {
+            ...def,
+            ...res.state,
+            debt: { ...def.debt, ...(res.state.debt || {}) },
+            profile: { ...def.profile, ...(res.state.profile || {}) },
+            sleepPrefs: { ...def.sleepPrefs, ...(res.state.sleepPrefs || {}) }
+          };
+          const localTs = (state && state._updatedAt) || 0;
+          const remoteTs = remoteState._updatedAt || 0;
+
+          // Gunakan data terbaru; jika lokal lebih baru (misal sempat offline), push ke cloud
+          if (remoteTs >= localTs || !state) {
+            state = remoteState;
+            if (res.account && res.account.displayName) {
+              activeAccount.displayName = res.account.displayName;
+              upsertLocalAccountCache(activeAccount);
+            }
+            saveLocalOnly();
+            applyTheme();
+            evaluateMissedDays();
+            renderAll();
+          } else {
+            await flushCloudSave();
+          }
+
+          syncStatus = 'synced';
+          const now = new Date();
+          lastSyncedLabel = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          updateSyncIndicators();
+          if (!silent) showToast('Data terbaru berhasil disinkronkan dari Cloud!', 'success');
+          return true;
+        }
+      } catch (e) {
+        syncStatus = 'error';
+        updateSyncIndicators();
+        if (!silent) showToast('Gagal terhubung ke Cloud. Data tetap aman di lokal.', 'error');
+      }
+      return false;
+    }
+
+    async function manualSyncNow() {
+      if (!isCloudConfigured()) {
+        showToast('Mode Lokal: pasang URL /exec GAS di index.html agar bisa sync lintas perangkat.', 'warn');
+        return;
+      }
+      if (pendingCloudSave) {
+        await flushCloudSave();
+        showToast('Data berhasil dikirim ke Cloud!', 'success');
+      } else {
+        await pullFromCloud(false);
+      }
+    }
 
     function escapeHtml(str) {
       return String(str || '')
@@ -1330,6 +1526,14 @@
       localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(list));
     }
 
+    function upsertLocalAccountCache(acc) {
+      const accounts = loadAccounts();
+      const idx = accounts.findIndex(a => a.id === acc.id);
+      if (idx > -1) accounts[idx] = { ...accounts[idx], ...acc };
+      else accounts.push(acc);
+      saveAccounts(accounts);
+    }
+
     function getUserStorageKey(userId) {
       return `${USER_DATA_PREFIX}${userId}`;
     }
@@ -1371,6 +1575,7 @@
       const today = getLocalDateStr();
       const globalTheme = localStorage.getItem(THEME_GLOBAL_KEY) || 'dark';
       return {
+        _updatedAt: Date.now(),
         theme: globalTheme,
         startDate: today,
         level: LEVELS[initialLevel] ? initialLevel : 1,
@@ -1416,13 +1621,25 @@
       }
     }
 
-    function saveState() {
+    function saveLocalOnly() {
       if (!activeAccount || !state) return;
       try {
         localStorage.setItem(getUserStorageKey(activeAccount.id), JSON.stringify(state));
-      } catch (e) {
-        showToast('Gagal menyimpan data lokal.', 'error');
-      }
+      } catch (e) {}
+    }
+
+    function saveState(immediateCloud = false) {
+      if (!activeAccount || !state) return;
+      state._updatedAt = Date.now();
+      saveLocalOnly();
+      scheduleCloudSave(immediateCloud);
+    }
+
+    function setBtnLoading(btnId, loading, defaultHtml, loadingText) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.disabled = loading;
+      btn.innerHTML = loading ? `<span>⏳ ${loadingText}</span>` : defaultHtml;
     }
 
     function switchAuthMode(mode) {
@@ -1485,71 +1702,157 @@
       const pass2 = document.getElementById('reg-pass2').value;
       const initLevel = Number(document.getElementById('reg-level').value) || 1;
 
-      if (cleanId.length < 3) {
-        showToast('User ID minimal 3 karakter (huruf/angka/titik/underscore).', 'error');
-        return;
-      }
-      if (pass.length < 4) {
-        showToast('Password minimal 4 karakter.', 'error');
-        return;
-      }
-      if (pass !== pass2) {
-        showToast('Konfirmasi password tidak cocok.', 'error');
-        return;
-      }
+      if (cleanId.length < 3) return showToast('User ID minimal 3 karakter (huruf/angka/titik/underscore).', 'error');
+      if (pass.length < 4) return showToast('Password minimal 4 karakter.', 'error');
+      if (pass !== pass2) return showToast('Konfirmasi password tidak cocok.', 'error');
 
-      const accounts = loadAccounts();
-      if (accounts.some(a => a.id === cleanId)) {
-        showToast(`ID "@${cleanId}" sudah terdaftar! Gunakan ID lain atau langsung Login.`, 'error');
-        return;
+      const defaultBtn = '<span>Buat Akun & Sinkron Cloud</span><span>→</span>';
+      setBtnLoading('reg-submit-btn', true, defaultBtn, 'MENDAFTARKAN KE CLOUD...');
+
+      try {
+        const passHash = await hashPassword(pass, cleanId);
+        const createdAt = getLocalDateStr();
+        const freshState = createDefaultUserState(initLevel);
+        const newAcc = { id: cleanId, displayName: displayName || cleanId, passHash, createdAt };
+
+        if (isCloudConfigured()) {
+          const res = await cloudPost({
+            action: 'register',
+            userId: cleanId,
+            displayName: newAcc.displayName,
+            passHash,
+            createdAt,
+            state: freshState
+          });
+          if (!res.ok) {
+            showToast(res.error || 'Gagal mendaftar di Cloud.', 'error');
+            return;
+          }
+          syncStatus = 'synced';
+          const now = new Date();
+          lastSyncedLabel = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        } else {
+          const accounts = loadAccounts();
+          if (accounts.some(a => a.id === cleanId)) {
+            showToast(`ID "@${cleanId}" sudah terdaftar di perangkat ini.`, 'error');
+            return;
+          }
+          syncStatus = 'local_only';
+        }
+
+        upsertLocalAccountCache(newAcc);
+        localStorage.setItem(getUserStorageKey(cleanId), JSON.stringify(freshState));
+        document.getElementById('register-form').reset();
+        enterSession(newAcc, freshState, false);
+        showToast(isCloudConfigured() ? `Akun @${cleanId} tersimpan di Cloud & siap dipakai lintas perangkat!` : `Akun lokal @${cleanId} berhasil dibuat!`, 'success');
+      } catch (err) {
+        showToast('Koneksi Cloud gagal. Periksa internet atau URL Web App GAS.', 'error');
+      } finally {
+        setBtnLoading('reg-submit-btn', false, defaultBtn, '');
       }
-
-      const passHash = await hashPassword(pass, cleanId);
-      const newAcc = {
-        id: cleanId,
-        displayName: displayName || cleanId,
-        passHash,
-        createdAt: getLocalDateStr()
-      };
-      accounts.push(newAcc);
-      saveAccounts(accounts);
-
-      const freshState = createDefaultUserState(initLevel);
-      localStorage.setItem(getUserStorageKey(cleanId), JSON.stringify(freshState));
-
-      document.getElementById('register-form').reset();
-      enterSession(newAcc);
-      showToast(`Akun @${cleanId} berhasil dibuat! Selamat datang di FITTBOYZ.`, 'success');
     }
 
     async function handleLogin(e) {
       e.preventDefault();
       const cleanId = normalizeUserId(document.getElementById('login-id').value);
       const pass = document.getElementById('login-pass').value;
+      const defaultBtn = '<span>Masuk ke FITTBOYZ</span><span>→</span>';
+      setBtnLoading('login-submit-btn', true, defaultBtn, 'VERIFIKASI CLOUD...');
 
-      const accounts = loadAccounts();
-      const found = accounts.find(a => a.id === cleanId);
-      if (!found) {
-        showToast(`User ID "@${cleanId}" tidak ditemukan. Silakan buat ID baru.`, 'error');
-        return;
+      try {
+        const passHash = await hashPassword(pass, cleanId);
+
+        if (isCloudConfigured()) {
+          const res = await cloudPost({
+            action: 'login',
+            userId: cleanId,
+            passHash
+          });
+          if (!res.ok) {
+            // Cek jika user sebelumnya hanya sempat daftar di mode lokal sebelum Cloud dipasang
+            const localFound = loadAccounts().find(a => a.id === cleanId && a.passHash === passHash);
+            if (localFound && String(res.error || '').toLowerCase().includes('tidak ditemukan')) {
+              const localSt = loadUserState(cleanId);
+              const migrateRes = await cloudPost({
+                action: 'register',
+                userId: localFound.id,
+                displayName: localFound.displayName,
+                passHash: localFound.passHash,
+                createdAt: localFound.createdAt || getLocalDateStr(),
+                state: localSt
+              });
+              if (migrateRes.ok) {
+                syncStatus = 'synced';
+                document.getElementById('login-form').reset();
+                enterSession(localFound, localSt, false);
+                showToast(`Akun lokal @${cleanId} otomatis dipindahkan ke Cloud!`, 'success');
+                return;
+              }
+            }
+            showToast(res.error || 'ID atau Password salah.', 'error');
+            return;
+          }
+
+          const cloudAcc = res.account;
+          const def = createDefaultUserState(1);
+          const mergedState = res.state
+            ? {
+                ...def,
+                ...res.state,
+                debt: { ...def.debt, ...(res.state.debt || {}) },
+                profile: { ...def.profile, ...(res.state.profile || {}) },
+                sleepPrefs: { ...def.sleepPrefs, ...(res.state.sleepPrefs || {}) }
+              }
+            : def;
+
+          upsertLocalAccountCache(cloudAcc);
+          localStorage.setItem(getUserStorageKey(cloudAcc.id), JSON.stringify(mergedState));
+          syncStatus = 'synced';
+          const now = new Date();
+          lastSyncedLabel = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+          document.getElementById('login-form').reset();
+          enterSession(cloudAcc, mergedState, false);
+          showToast(`Login Cloud berhasil sebagai @${cloudAcc.id}!`, 'success');
+          return;
+        }
+
+        // Mode Lokal (jika GAS_API_URL belum dipasang)
+        const found = loadAccounts().find(a => a.id === cleanId);
+        if (!found) {
+          showToast(`User ID "@${cleanId}" tidak ditemukan di perangkat ini.`, 'error');
+          return;
+        }
+        if (passHash !== found.passHash) {
+          showToast('Password salah untuk ID tersebut.', 'error');
+          return;
+        }
+        syncStatus = 'local_only';
+        document.getElementById('login-form').reset();
+        enterSession(found, loadUserState(found.id), false);
+        showToast(`Login lokal sebagai @${found.id}!`, 'success');
+      } catch (err) {
+        // Fallback offline login jika akun sudah pernah login di perangkat ini
+        const passHash = await hashPassword(pass, cleanId);
+        const cached = loadAccounts().find(a => a.id === cleanId && a.passHash === passHash);
+        if (cached) {
+          syncStatus = 'error';
+          document.getElementById('login-form').reset();
+          enterSession(cached, loadUserState(cached.id), false);
+          showToast('Sedang offline — masuk dengan data cache lokal.', 'warn');
+        } else {
+          showToast('Gagal terhubung ke server Cloud. Cek internet atau URL Apps Script.', 'error');
+        }
+      } finally {
+        setBtnLoading('login-submit-btn', false, defaultBtn, '');
       }
-
-      const passHash = await hashPassword(pass, cleanId);
-      if (passHash !== found.passHash) {
-        showToast('Password salah untuk ID tersebut.', 'error');
-        return;
-      }
-
-      document.getElementById('login-form').reset();
-      enterSession(found);
-      showToast(`Login berhasil sebagai @${found.id}!`, 'success');
     }
 
-    function enterSession(accountObj) {
+    function enterSession(accountObj, loadedState = null, shouldPullCloud = true) {
       stopAllTimers();
       activeAccount = accountObj;
       localStorage.setItem(SESSION_KEY, accountObj.id);
-      state = loadUserState(accountObj.id);
+      state = loadedState || loadUserState(accountObj.id);
 
       foodSearch = '';
       foodCatFilter = 'Semua';
@@ -1562,11 +1865,19 @@
       applyTheme();
       evaluateMissedDays();
       switchTab('workout');
+      updateSyncIndicators();
+
+      if (shouldPullCloud && isCloudConfigured()) {
+        pullFromCloud(true);
+      }
     }
 
-    function handleLogout() {
+    async function handleLogout() {
+      if (pendingCloudSave && isCloudConfigured()) {
+        await flushCloudSave();
+      }
       stopAllTimers();
-      saveState();
+      saveLocalOnly();
       activeAccount = null;
       state = null;
       localStorage.removeItem(SESSION_KEY);
@@ -1577,8 +1888,18 @@
     function showAuthScreen() {
       document.getElementById('app-shell').classList.add('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
+
+      const cfg = isCloudConfigured();
+      document.getElementById('auth-config-warning').classList.toggle('hidden', cfg);
+      const pill = document.getElementById('auth-cloud-pill');
+      if (pill) {
+        pill.innerHTML = cfg
+          ? `<span class="w-1.5 h-1.5 rounded-full bg-[#CEFF00]"></span><span class="v-accent-text">CLOUD SYNC AKTIF</span>`
+          : `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span class="text-amber-400">MODE LOKAL</span>`;
+      }
+
       const accounts = loadAccounts();
-      switchAuthMode(accounts.length > 0 ? 'login' : 'register');
+      switchAuthMode(accounts.length > 0 || cfg ? 'login' : 'register');
       renderSavedAccountChips();
       applyTheme();
     }
@@ -1608,12 +1929,14 @@
       if (diffTotal <= 0) return;
 
       let newlyMissed = 0;
+      let changed = false;
       for (let i = 0; i < diffTotal; i++) {
         const dStr = addDays(state.startDate, i);
         const rec = state.history[dStr];
         const split = getSplitForDate(dStr, (rec && rec.level) || state.level);
 
         if (!rec) {
+          changed = true;
           if (split.isRest) {
             state.history[dStr] = { status: 'rest', level: state.level, splitTitle: split.title };
           } else {
@@ -1624,6 +1947,7 @@
             }
           }
         } else if (rec.status === 'missed' && !state.debt.processedMissedDates.includes(dStr)) {
+          changed = true;
           state.debt.processedMissedDates.push(dStr);
           newlyMissed++;
         }
@@ -1634,8 +1958,10 @@
         state.debt.carryoverTomorrow = 0;
         state.debt.activeUnits = Math.min(2, state.debt.activeUnits + added);
         state.debt.installmentMode = false;
-        saveState();
+        changed = true;
       }
+
+      if (changed) saveState();
     }
 
     function getTodayPenaltyItems() {
@@ -1758,11 +2084,11 @@
         el.style.opacity = '0';
         el.style.transform = 'translateY(-8px)';
         setTimeout(() => el.remove(), 300);
-      }, 3200);
+      }, 3400);
     }
 
     /* =========================================================================
-       5. SVG ANIMATED STICKMAN (FITTBOYZ VOLT EDITION)
+       5. SVG ANIMATED STICKMAN
        ========================================================================= */
     function getExerciseSVG(animType) {
       const floor = `<line x1="20" y1="142" x2="220" y2="142" stroke="currentColor" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round"/>`;
@@ -1805,7 +2131,7 @@
     }
 
     /* =========================================================================
-       6. TAB 1: WORKOUT PROTOCOL (BALANCED 12-COL BENTO FOR WEB / IPAD / MOBILE)
+       6. TAB 1: WORKOUT PROTOCOL
        ========================================================================= */
     function formatMMSS(sec) {
       const m = String(Math.floor(sec / 60)).padStart(2, '0');
@@ -1830,7 +2156,6 @@
       const penTotalCount = penaltyItems.length;
       const canFinishToday = (mainDoneCount >= mainTotalCount) && (penDoneCount >= penTotalCount);
 
-      // Quick overview of today's nutrition & sleep for the Desktop/iPad Right Sticky Panel
       const nutLog = ensureNutritionLog(today);
       const targets = calcMacroTargets();
       const consumed = nutLog.items.filter(i => i.done).reduce((acc, i) => {
@@ -1838,7 +2163,6 @@
       }, { cal: 0, pro: 0 });
 
       document.getElementById('tab-workout').innerHTML = `
-        <!-- Editorial Header -->
         <div class="flex flex-wrap items-end justify-between gap-4 pb-3 border-b border-zinc-200/70 dark:border-zinc-800/80">
           <div>
             <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">01 / DAILY PROTOCOL · @${escapeHtml(activeAccount.id)}</p>
@@ -1855,7 +2179,6 @@
           </div>
         </div>
 
-        <!-- Bento KPI Grid (2 cols mobile, 4 cols tablet/desktop) -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
           <div class="v-surface v-card rounded-2xl p-4 sm:p-5">
             <p class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">PROGRAM DAY</p>
@@ -1893,7 +2216,6 @@
           </div>
         </div>
 
-        <!-- Panel Hutang Konsekuensi (Full width jika aktif) -->
         ${penaltyItems.length > 0 ? `
           <div class="rounded-3xl border-2 border-amber-400/80 bg-amber-400/10 p-5 space-y-3.5">
             <div class="flex flex-wrap items-start justify-between gap-3">
@@ -1935,12 +2257,8 @@
           </div>
         ` : ''}
 
-        <!-- 12-Column Responsive Workspace: Left = Menu Latihan, Right (Sticky on XL) = Timer & Daily Pulse -->
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-
-          <!-- RIGHT COLUMN ON DESKTOP (Shown First on Mobile/iPad via order-1 xl:order-2 so Timer is easy to reach!) -->
           <div class="xl:col-span-5 xl:sticky xl:top-6 space-y-4 order-1 xl:order-2">
-            <!-- Workout & Rest Timer -->
             <div class="v-surface v-card rounded-3xl p-5 space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <div>
@@ -1953,7 +2271,6 @@
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-1 gap-3.5">
-                <!-- Session Stopwatch -->
                 <div class="p-4 rounded-2xl v-subcard flex flex-col justify-between">
                   <div class="flex items-center justify-between">
                     <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">SESSION STOPWATCH</span>
@@ -1968,7 +2285,6 @@
                   </div>
                 </div>
 
-                <!-- Rest Countdown -->
                 <div id="rt-card" class="p-4 rounded-2xl v-subcard flex flex-col justify-between">
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">REST COUNTDOWN</span>
@@ -1994,11 +2310,10 @@
               </div>
             </div>
 
-            <!-- Daily Readiness Pulse Card (Fills Desktop Right Panel cleanly) -->
             <div class="v-surface v-card rounded-3xl p-5 space-y-3.5">
               <div class="flex items-center justify-between">
                 <p class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">DAILY READINESS PULSE</p>
-                <span class="font-mono text-[10px] v-accent-text uppercase">LIVE SYNC</span>
+                <button onclick="manualSyncNow()" class="font-mono text-[10px] v-accent-text uppercase hover:underline">SYNC NOW ↻</button>
               </div>
               <div class="grid grid-cols-3 gap-2.5">
                 <button onclick="switchTab('nutrition')" class="p-3 rounded-2xl v-subcard text-left hover:border-[#CEFF00]/50 transition">
@@ -2015,13 +2330,12 @@
                 </button>
               </div>
               <div class="flex items-center justify-between pt-1 text-[11px] font-mono text-zinc-500">
-                <span>PROTEIN HARI INI: <strong class="text-sky-400">${Math.round(consumed.pro)}g / ${targets.pro}g</strong></span>
+                <span>PROTEIN: <strong class="text-sky-400">${Math.round(consumed.pro)}g / ${targets.pro}g</strong></span>
                 <button onclick="setWaterCount(Math.min(12, ${nutLog.water} + 1)); renderWorkoutTab();" class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-400 font-bold hover:bg-sky-500 hover:text-white transition">+1 💧</button>
               </div>
             </div>
           </div>
 
-          <!-- LEFT COLUMN ON DESKTOP: Menu Latihan Harian -->
           <div class="xl:col-span-7 order-2 xl:order-1 v-surface v-card rounded-3xl p-5 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200/70 dark:border-zinc-800 pb-3.5">
               <div>
@@ -2121,7 +2435,7 @@
                   <div>
                     <p class="font-display font-bold text-sm uppercase v-accent-text">✓ ABSEN HARI INI TERKUNCI UNTUK @${escapeHtml(activeAccount.id)}</p>
                     <p class="font-mono text-[11px] text-zinc-500 dark:text-zinc-300 mt-0.5">
-                      DURASI: ${formatMMSS(todayRec.durationSec || 0)} · LANJUT CEK NUTRISI & RECOVERY
+                      DURASI: ${formatMMSS(todayRec.durationSec || 0)} · AUTOSAVE CLOUD AKTIF
                     </p>
                   </div>
                   <button onclick="undoTodayCheckin()" class="px-3.5 py-1.5 rounded-full border border-zinc-400/50 font-mono text-[10px] font-bold uppercase hover:border-rose-500 hover:text-rose-500 transition">BATALKAN</button>
@@ -2197,7 +2511,7 @@
       }
 
       playBeep(1046, 0.15, 2);
-      saveState();
+      saveState(true);
       renderAll();
       showToast(hadDebt ? 'Mantap! Latihan selesai & hutang lunas!' : 'Absen hari ini tersimpan!', 'success');
     }
@@ -2215,7 +2529,7 @@
         state.xp = Math.max(0, state.xp - 40);
       }
       delete state.history[today];
-      saveState();
+      saveState(true);
       renderAll();
       showToast('Absen hari ini dibatalkan.', 'info');
     }
@@ -2291,7 +2605,7 @@
     }
 
     /* =========================================================================
-       7. TAB 2: KALENDER & LEVEL PROGRESSION (12-COL BALANCED BENTO)
+       7. TAB 2: KALENDER & LEVEL PROGRESSION
        ========================================================================= */
     function renderCalendarTab() {
       const today = getLocalDateStr();
@@ -2360,7 +2674,6 @@
         </div>
 
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-          <!-- Calendar Card -->
           <div class="xl:col-span-7 v-surface v-card rounded-3xl p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -2387,7 +2700,6 @@
             </div>
           </div>
 
-          <!-- Upgrade Panel -->
           <div class="xl:col-span-5 v-surface v-card rounded-3xl p-5 space-y-4">
             <div>
               <p class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">LEVEL ADVANCEMENT</p>
@@ -2438,7 +2750,6 @@
           </div>
         </div>
 
-        <!-- 4 Level Roadmap Cards -->
         <div class="v-surface v-card rounded-3xl p-5 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="font-display font-bold text-lg uppercase">Roadmap 4 Level FITTBOYZ</h3>
@@ -2487,7 +2798,7 @@
         state.dailyProgress[today] = { warmups: [], main: [], cooldowns: [], penalty: [] };
       }
       playBeep(1174, 0.16, 2);
-      saveState();
+      saveState(true);
       renderAll();
       showToast(`Selamat! Naik ke Level ${state.level}: ${LEVELS[state.level].name}!`, 'success');
     }
@@ -3070,26 +3381,54 @@
 
       state.sleepLogs = state.sleepLogs.filter(l => l.date !== date);
       state.sleepLogs.push({ date, bedTime, wakeTime, durationHrs, quality, note });
-      saveState();
+      saveState(true);
       renderSleepTab();
       showToast(`Log tidur ${durationHrs} jam tersimpan!`, 'success');
     }
 
     function deleteSleepLog(date) {
       state.sleepLogs = state.sleepLogs.filter(l => l.date !== date);
-      saveState();
+      saveState(true);
       renderSleepTab();
     }
 
     /* =========================================================================
-       10. TAB 5: AKUN (ID/PASS), BACKUP JSON PER-ID & PENGATURAN
+       10. TAB 5: AKUN, CLOUD SYNC, BACKUP JSON & PENGATURAN
        ========================================================================= */
     function renderSettingsTab() {
-      const accounts = loadAccounts();
+      const cfg = isCloudConfigured();
       document.getElementById('tab-settings').innerHTML = `
-        <div class="pb-3 border-b border-zinc-200/70 dark:border-zinc-800/80">
-          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">05 / IDENTITY & DATA VAULT</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight mt-1">AKUN <span class="v-accent-text">@${escapeHtml(activeAccount.id)}</span></h2>
+        <div class="pb-3 border-b border-zinc-200/70 dark:border-zinc-800/80 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">05 / IDENTITY & CLOUD VAULT</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight mt-1">AKUN <span class="v-accent-text">@${escapeHtml(activeAccount.id)}</span></h2>
+          </div>
+          <span id="settings-sync-badge" class="font-mono text-xs font-bold uppercase"></span>
+        </div>
+
+        <!-- Cloud Sync Status Banner -->
+        <div class="v-surface v-card rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4 ${cfg ? 'border-[#CEFF00]/35' : 'border-amber-400/50'}">
+          <div class="space-y-1 max-w-2xl">
+            <p class="font-mono text-[10px] uppercase tracking-widest ${cfg ? 'v-accent-text' : 'text-amber-400'}">
+              ${cfg ? '☁️ GOOGLE APPS SCRIPT CLOUD AUTOSAVE AKTIF' : '⚠️ CLOUD BELUM DIKONFIGURASI (MODE LOKAL)'}
+            </p>
+            <h3 class="font-display font-bold text-base uppercase">
+              ${cfg ? 'Sinkron Otomatis ke Laptop, iPad & HP' : 'Pasang URL Web App /exec di index.html'}
+            </h3>
+            <p class="text-xs text-zinc-500">
+              ${cfg
+                ? 'Setiap centang latihan, absen kalender, nutrisi, dan tidur langsung di-autosave ke Google Sheets. Login di perangkat lain pakai ID & password yang sama.'
+                : 'Edit baris GAS_API_URL di bagian atas <script> file index.html agar data akunmu tersinkronisasi lintas perangkat.'}
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="flushCloudSave().then(() => showToast('Push ke Cloud selesai!','success'))" ${!cfg ? 'disabled' : ''} class="px-4 py-2.5 rounded-full v-btn-primary font-mono text-[11px] font-bold uppercase">
+              ⬆ SIMPAN KE CLOUD
+            </button>
+            <button onclick="pullFromCloud(false)" ${!cfg ? 'disabled' : ''} class="px-4 py-2.5 rounded-full border border-zinc-400/50 font-mono text-[11px] font-bold uppercase hover:border-[#CEFF00] transition disabled:opacity-40">
+              ⬇ TARIK DATA CLOUD
+            </button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -3109,10 +3448,6 @@
               <input id="set-display-name" type="text" value="${escapeHtml(activeAccount.displayName)}" required maxlength="32" placeholder="Ubah nama panggilan" class="flex-1 px-3.5 py-2 rounded-full v-subcard text-xs" />
               <button type="submit" class="px-4 py-2 rounded-full v-btn-primary font-mono text-[10px] font-bold uppercase">SIMPAN NAMA</button>
             </form>
-
-            <div class="text-[11px] text-zinc-500 pt-1">
-              Total akun terdaftar di perangkat ini: <strong class="font-mono">${accounts.length} ID</strong>. Setiap ID menyimpan riwayat latihan, nutrisi, dan tidur secara terpisah.
-            </div>
           </div>
 
           <div class="v-surface v-card rounded-3xl p-5 space-y-3.5">
@@ -3123,7 +3458,7 @@
                 <input id="cp-new" type="password" required minlength="4" placeholder="Password baru (min 4)" class="w-full px-3.5 py-2.5 rounded-2xl v-subcard font-mono" />
                 <input id="cp-new2" type="password" required minlength="4" placeholder="Ulangi password baru" class="w-full px-3.5 py-2.5 rounded-2xl v-subcard font-mono" />
               </div>
-              <button type="submit" class="w-full py-2.5 rounded-full v-btn-primary font-mono text-xs font-bold uppercase">PERBARUI PASSWORD</button>
+              <button id="cp-submit-btn" type="submit" class="w-full py-2.5 rounded-full v-btn-primary font-mono text-xs font-bold uppercase">PERBARUI PASSWORD</button>
             </form>
           </div>
         </div>
@@ -3148,7 +3483,7 @@
           <div class="v-surface v-card rounded-3xl p-5 space-y-3.5">
             <div>
               <h3 class="font-display font-bold text-base uppercase">💾 Export & Import JSON (@${escapeHtml(activeAccount.id)})</h3>
-              <p class="text-xs text-zinc-500 mt-0.5">Cadangkan data ID ini agar aman saat pindah perangkat atau hapus cache.</p>
+              <p class="text-xs text-zinc-500 mt-0.5">Cadangan offline tambahan kapan pun dibutuhkan.</p>
             </div>
             <div class="flex flex-wrap gap-2.5">
               <button onclick="exportDataJSON()" class="px-5 py-2.5 rounded-full v-btn-primary font-mono text-xs font-bold uppercase">⬇ EXPORT JSON</button>
@@ -3172,7 +3507,7 @@
         <div class="rounded-3xl border border-rose-500/40 bg-rose-500/10 p-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 class="font-display font-bold text-sm uppercase text-rose-500">Danger Zone (@${escapeHtml(activeAccount.id)})</h3>
-            <p class="text-xs text-zinc-500">Reset progres kembali ke Day 1, atau hapus permanen akun ID ini dari perangkat.</p>
+            <p class="text-xs text-zinc-500">Reset progres kembali ke Day 1, atau hapus permanen akun ID ini dari Cloud & perangkat.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="resetCurrentAccountData()" class="px-4 py-2 rounded-full border border-rose-500 text-rose-500 font-mono text-[11px] font-bold uppercase hover:bg-rose-500 hover:text-white transition">Reset Progres</button>
@@ -3180,21 +3515,18 @@
           </div>
         </div>
       `;
+      updateSyncIndicators();
     }
 
     function handleUpdateDisplayName(e) {
       e.preventDefault();
       const name = document.getElementById('set-display-name').value.trim();
       if (!name) return;
-      const accounts = loadAccounts();
-      const idx = accounts.findIndex(a => a.id === activeAccount.id);
-      if (idx > -1) {
-        accounts[idx].displayName = name;
-        saveAccounts(accounts);
-        activeAccount.displayName = name;
-        renderAll();
-        showToast('Nama panggilan diperbarui!', 'success');
-      }
+      activeAccount.displayName = name;
+      upsertLocalAccountCache(activeAccount);
+      saveState(true);
+      renderAll();
+      showToast('Nama panggilan diperbarui & disinkronkan!', 'success');
     }
 
     async function handleChangePassword(e) {
@@ -3202,24 +3534,34 @@
       const oldP = document.getElementById('cp-old').value;
       const newP = document.getElementById('cp-new').value;
       const newP2 = document.getElementById('cp-new2').value;
-      if (newP !== newP2) {
-        showToast('Konfirmasi password baru tidak cocok.', 'error');
-        return;
-      }
+      if (newP !== newP2) return showToast('Konfirmasi password baru tidak cocok.', 'error');
+
       const oldHash = await hashPassword(oldP, activeAccount.id);
-      if (oldHash !== activeAccount.passHash) {
-        showToast('Password lama salah.', 'error');
-        return;
-      }
+      if (oldHash !== activeAccount.passHash) return showToast('Password lama salah.', 'error');
+
       const newHash = await hashPassword(newP, activeAccount.id);
-      const accounts = loadAccounts();
-      const idx = accounts.findIndex(a => a.id === activeAccount.id);
-      if (idx > -1) {
-        accounts[idx].passHash = newHash;
-        saveAccounts(accounts);
+      setBtnLoading('cp-submit-btn', true, 'PERBARUI PASSWORD', 'MEMPERBARUI...');
+      try {
+        if (isCloudConfigured()) {
+          const res = await cloudPost({
+            action: 'change_password',
+            userId: activeAccount.id,
+            oldPassHash: oldHash,
+            newPassHash: newHash
+          });
+          if (!res.ok) {
+            showToast(res.error || 'Gagal memperbarui password di Cloud.', 'error');
+            return;
+          }
+        }
         activeAccount.passHash = newHash;
+        upsertLocalAccountCache(activeAccount);
         e.target.reset();
-        showToast('Password berhasil diubah!', 'success');
+        showToast('Password berhasil diubah di Cloud & perangkat ini!', 'success');
+      } catch (err) {
+        showToast('Koneksi gagal saat mengubah password.', 'error');
+      } finally {
+        setBtnLoading('cp-submit-btn', false, 'PERBARUI PASSWORD', '');
       }
     }
 
@@ -3231,7 +3573,7 @@
       if (!state.history[today]) {
         state.dailyProgress[today] = { warmups: [], main: [], cooldowns: [], penalty: [] };
       }
-      saveState();
+      saveState(true);
       renderAll();
       showToast(`Level diubah ke ${LEVELS[newLvl].badge} (${LEVELS[newLvl].name}).`, 'info');
     }
@@ -3239,7 +3581,7 @@
     function updateStartDate(newDate) {
       if (!newDate) return;
       state.startDate = newDate;
-      saveState();
+      saveState(true);
       evaluateMissedDays();
       renderAll();
       showToast('Tanggal mulai diperbarui.', 'info');
@@ -3258,7 +3600,7 @@
       state.debt.installmentMode = false;
       delete state.history[today];
       ensureDailyProgress(today).penalty = [];
-      saveState();
+      saveState(true);
       switchTab('workout');
       renderAll();
       showToast(`Simulasi bolos ${daysCount} hari aktif untuk @${activeAccount.id}!`, 'warn');
@@ -3300,11 +3642,11 @@
             profile: { ...def.profile, ...(importedState.profile || {}) },
             sleepPrefs: { ...def.sleepPrefs, ...(importedState.sleepPrefs || {}) }
           };
-          saveState();
+          saveState(true);
           applyTheme();
           evaluateMissedDays();
           renderAll();
-          showToast(`Data JSON berhasil dipulihkan ke ID @${activeAccount.id}!`, 'success');
+          showToast(`Data JSON berhasil dipulihkan & dikirim ke Cloud!`, 'success');
         } catch (err) {
           showToast('File JSON tidak valid.', 'error');
         }
@@ -3317,14 +3659,22 @@
       if (!confirm(`Reset seluruh progres milik @${activeAccount.id} kembali ke Day 1? (Akun lain tidak terpengaruh)`)) return;
       stopAllTimers();
       state = createDefaultUserState(1);
-      saveState();
+      saveState(true);
       renderAll();
       showToast(`Progres @${activeAccount.id} telah direset.`, 'info');
     }
 
-    function deleteCurrentAccount() {
-      if (!confirm(`Hapus PERMANEN akun @${activeAccount.id} beserta semua datanya dari perangkat ini?`)) return;
+    async function deleteCurrentAccount() {
+      if (!confirm(`Hapus PERMANEN akun @${activeAccount.id} beserta semua datanya dari Cloud & perangkat ini?`)) return;
       const delId = activeAccount.id;
+      const delHash = activeAccount.passHash;
+
+      if (isCloudConfigured()) {
+        try {
+          await cloudPost({ action: 'delete_account', userId: delId, passHash: delHash });
+        } catch (e) {}
+      }
+
       const remaining = loadAccounts().filter(a => a.id !== delId);
       saveAccounts(remaining);
       localStorage.removeItem(getUserStorageKey(delId));
@@ -3459,7 +3809,7 @@
         userBadge.innerHTML = `
           <div class="flex items-center justify-between">
             <span class="font-mono text-[10px] uppercase v-accent-text font-bold">@${escapeHtml(activeAccount.id)}</span>
-            <span class="w-2 h-2 rounded-full bg-[#CEFF00]"></span>
+            <button onclick="manualSyncNow()" title="Klik untuk sinkron manual" id="sidebar-sync-status" class="font-mono text-[10px] font-bold uppercase"></button>
           </div>
           <p class="font-display font-bold text-sm truncate">${escapeHtml(activeAccount.displayName)}</p>
         `;
@@ -3479,9 +3829,11 @@
 
       const marquee = document.getElementById('editorial-marquee');
       if (marquee) {
-        const chunk = `<span>FITTBOYZ CALISTHENICS</span><span>•</span><span class="v-accent-text">ID: @${escapeHtml(activeAccount.id)}</span><span>•</span><span>DAY ${stats.dayNumber}</span><span>•</span><span>STREAK ${stats.currentStreak} HARI</span><span>•</span><span>${lvl.badge} ${lvl.name.toUpperCase()}</span><span>•</span><span>NO EQUIPMENT · NO EXCUSES</span><span>•</span>`;
+        const chunk = `<span>FITTBOYZ CALISTHENICS</span><span>•</span><span class="v-accent-text">ID: @${escapeHtml(activeAccount.id)}</span><span>•</span><span>DAY ${stats.dayNumber}</span><span>•</span><span>STREAK ${stats.currentStreak} HARI</span><span>•</span><span>${lvl.badge} ${lvl.name.toUpperCase()}</span><span>•</span><span>CLOUD AUTOSAVE</span><span>•</span>`;
         marquee.innerHTML = chunk + chunk + chunk;
       }
+
+      updateSyncIndicators();
     }
 
     function renderCurrentTab() {
@@ -3504,6 +3856,7 @@
       renderSettingsTab();
     }
 
+    // Event bindings
     document.querySelectorAll('.nav-btn, .nav-btn-m').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
@@ -3514,12 +3867,20 @@
       if (e.target.id === 'day-modal') closeDayModal();
     });
 
+    // Pastikan autosave terkirim bila tab ditutup / pindah aplikasi di HP
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && pendingCloudSave && isCloudConfigured()) {
+        flushCloudSave();
+      }
+    });
+
+    // Boot App
     (function initApp() {
       const savedSessionId = localStorage.getItem(SESSION_KEY);
       if (savedSessionId) {
         const acc = loadAccounts().find(a => a.id === savedSessionId);
         if (acc) {
-          enterSession(acc);
+          enterSession(acc, loadUserState(acc.id), true);
           return;
         }
       }
