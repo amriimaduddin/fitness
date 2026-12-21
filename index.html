@@ -1,0 +1,3108 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Home & Kos Calisthenics Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-mesh-dark: radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.14), transparent 38%),
+                      radial-gradient(circle at 88% 15%, rgba(59, 130, 246, 0.14), transparent 40%),
+                      radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.10), transparent 45%);
+      --bg-mesh-light: radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.12), transparent 40%),
+                       radial-gradient(circle at 88% 15%, rgba(59, 130, 246, 0.12), transparent 42%),
+                       radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.08), transparent 45%);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      background-attachment: fixed;
+    }
+
+    html.dark body {
+      background-color: #090d16;
+      background-image: var(--bg-mesh-dark);
+      color: #f1f5f9;
+    }
+
+    html:not(.dark) body {
+      background-color: #f4f7fb;
+      background-image: var(--bg-mesh-light);
+      color: #0f172a;
+    }
+
+    .glass {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    html.dark .glass-card {
+      background: rgba(17, 24, 39, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    html:not(.dark) .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
+
+    /* Exercise SVG Stickman Animations */
+    .anim-stage svg { overflow: visible; }
+    .anim-paused * { animation-play-state: paused !important; }
+
+    @keyframes animPushup {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(24px) rotate(8deg); }
+    }
+    @keyframes animInclinePushup {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      50% { transform: translate(-14px, 14px) rotate(-10deg); }
+    }
+    @keyframes animSquat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(28px); }
+    }
+    @keyframes animSquatThigh {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-48deg); }
+    }
+    @keyframes animPlankBreath {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @keyframes animBridgeHip {
+      0%, 100% { transform: translateY(14px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes animDeadbugA {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(48deg); }
+    }
+    @keyframes animDeadbugB {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-48deg); }
+    }
+    @keyframes animLunge {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(22px); }
+    }
+    @keyframes animLegRaise {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-72deg); }
+    }
+    @keyframes animClimberA {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-28px) translateY(-8px); }
+    }
+    @keyframes animClimberB {
+      0%, 100% { transform: translateX(-28px) translateY(-8px); }
+      50% { transform: translateX(0px); }
+    }
+    @keyframes animSuperman {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-18deg); }
+    }
+    @keyframes animSupermanLeg {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(18deg); }
+    }
+    @keyframes animBurpee {
+      0%, 100% { transform: translateY(-18px) scaleY(1); }
+      35% { transform: translateY(26px) scaleY(0.85); }
+      65% { transform: translateY(34px) rotate(68deg); }
+    }
+    @keyframes animPike {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translate(-10px, 18px); }
+    }
+    @keyframes animLsit {
+      0%, 100% { transform: translateY(6px); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes animHandstand {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(3deg); }
+    }
+    @keyframes animStretch {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(14deg); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.7; }
+    }
+
+    .k-pushup { animation: animPushup 2.2s ease-in-out infinite; transform-origin: 175px 128px; }
+    .k-incline { animation: animInclinePushup 2.2s ease-in-out infinite; transform-origin: 170px 132px; }
+    .k-squat { animation: animSquat 2.2s ease-in-out infinite; }
+    .k-plank { animation: animPlankBreath 2.6s ease-in-out infinite; }
+    .k-bridge { animation: animBridgeHip 2.4s ease-in-out infinite; }
+    .k-deadbug-a { animation: animDeadbugA 2.2s ease-in-out infinite; transform-origin: 112px 112px; }
+    .k-deadbug-b { animation: animDeadbugB 2.2s ease-in-out infinite; transform-origin: 138px 118px; }
+    .k-lunge { animation: animLunge 2.2s ease-in-out infinite; }
+    .k-legraise { animation: animLegRaise 2.4s ease-in-out infinite; transform-origin: 120px 124px; }
+    .k-climber-a { animation: animClimberA 1.1s ease-in-out infinite; }
+    .k-climber-b { animation: animClimberB 1.1s ease-in-out infinite; }
+    .k-superman-arm { animation: animSuperman 2.2s ease-in-out infinite; transform-origin: 105px 124px; }
+    .k-superman-leg { animation: animSupermanLeg 2.2s ease-in-out infinite; transform-origin: 140px 124px; }
+    .k-burpee { animation: animBurpee 2.6s ease-in-out infinite; transform-origin: 120px 105px; }
+    .k-pike { animation: animPike 2.2s ease-in-out infinite; }
+    .k-lsit { animation: animLsit 2.4s ease-in-out infinite; }
+    .k-handstand { animation: animHandstand 2.8s ease-in-out infinite; transform-origin: 120px 132px; }
+    .k-stretch { animation: animStretch 2.6s ease-in-out infinite; transform-origin: 120px 120px; }
+    .timer-alert { animation: pulseRing 0.9s ease-in-out infinite; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500/30">
+
+  <!-- Desktop Sidebar -->
+  <aside class="hidden md:flex fixed inset-y-0 left-0 w-64 flex-col glass glass-card border-r z-30 p-5 justify-between">
+    <div>
+      <div class="flex items-center gap-3 mb-7">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-emerald-500/25">
+          HK
+        </div>
+        <div>
+          <h1 class="font-extrabold text-sm tracking-tight leading-tight">Home & Kos</h1>
+          <p class="text-[11px] text-emerald-500 font-semibold uppercase tracking-wider">Calisthenics Tracker</p>
+        </div>
+      </div>
+
+      <nav class="space-y-1.5" id="desktop-nav">
+        <button data-tab="workout" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <span>Latihan Hari Ini</span>
+        </button>
+        <button data-tab="calendar" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span>Kalender & Level</span>
+        </button>
+        <button data-tab="nutrition" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>
+          <span>Nutrisi & Budget</span>
+        </button>
+        <button data-tab="sleep" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <span>Tidur & Recovery</span>
+        </button>
+        <button data-tab="settings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Pengaturan & Backup</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="space-y-3">
+      <div id="sidebar-mini-stats" class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs space-y-1">
+        <!-- Populated by JS -->
+      </div>
+      <button onclick="toggleTheme()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-slate-300/40 dark:border-slate-700/80 text-xs font-semibold hover:bg-slate-200/50 dark:hover:bg-slate-800/70 transition">
+        <span class="theme-label">Mode Terang</span>
+        <span class="theme-icon text-base">☀️</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Top Header -->
+  <header class="md:hidden sticky top-0 z-30 glass glass-card border-b px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white font-extrabold text-sm shadow">HK</div>
+      <div>
+        <h1 class="font-extrabold text-sm leading-none">Home & Kos Calisthenics</h1>
+        <p id="mobile-header-sub" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">Day 1 • Beginner</p>
+      </div>
+    </div>
+    <button onclick="toggleTheme()" aria-label="Ganti Tema" class="w-9 h-9 rounded-xl border border-slate-300/50 dark:border-slate-700 flex items-center justify-center text-base hover:bg-slate-200/50 dark:hover:bg-slate-800 transition">
+      <span class="theme-icon">☀️</span>
+    </button>
+  </header>
+
+  <!-- Main Content -->
+  <main class="md:ml-64 max-w-5xl mx-auto px-4 pt-4 pb-28 md:py-8">
+    <!-- TAB 1: WORKOUT -->
+    <section id="tab-workout" class="tab-panel space-y-5"></section>
+
+    <!-- TAB 2: CALENDAR & LEVEL -->
+    <section id="tab-calendar" class="tab-panel hidden space-y-5"></section>
+
+    <!-- TAB 3: NUTRITION -->
+    <section id="tab-nutrition" class="tab-panel hidden space-y-5"></section>
+
+    <!-- TAB 4: SLEEP -->
+    <section id="tab-sleep" class="tab-panel hidden space-y-5"></section>
+
+    <!-- TAB 5: SETTINGS -->
+    <section id="tab-settings" class="tab-panel hidden space-y-5"></section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 z-30 glass glass-card border-t px-2 py-2 grid grid-cols-5 gap-1">
+    <button data-tab="workout" class="nav-btn-m flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold transition">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      <span>Latihan</span>
+    </button>
+    <button data-tab="calendar" class="nav-btn-m flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold transition">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+      <span>Kalender</span>
+    </button>
+    <button data-tab="nutrition" class="nav-btn-m flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold transition">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>
+      <span>Nutrisi</span>
+    </button>
+    <button data-tab="sleep" class="nav-btn-m flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold transition">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      <span>Tidur</span>
+    </button>
+    <button data-tab="settings" class="nav-btn-m flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold transition">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      <span>Atur</span>
+    </button>
+  </nav>
+
+  <!-- Exercise Detail Modal -->
+  <div id="exercise-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="glass glass-card w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl p-5 space-y-4 relative">
+      <button onclick="closeExerciseModal()" aria-label="Tutup" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-200/70 dark:bg-slate-800 flex items-center justify-center hover:bg-rose-500 hover:text-white transition text-sm font-bold">✕</button>
+      <div id="exercise-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Day Detail Modal (Calendar) -->
+  <div id="day-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="glass glass-card w-full max-w-md rounded-2xl p-5 space-y-4 relative">
+      <button onclick="closeDayModal()" aria-label="Tutup" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-200/70 dark:bg-slate-800 flex items-center justify-center hover:bg-rose-500 hover:text-white transition text-sm font-bold">✕</button>
+      <div id="day-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[60] space-y-2 max-w-xs w-full pointer-events-none"></div>
+
+  <script>
+    /* =========================================================================
+       1. DATABASE GERAKAN, LEVEL, NUTRISI & PAKET MENU
+       ========================================================================= */
+    const EXERCISES = {
+      // --- PEMANASAN & PENDINGINAN ---
+      warmup_arm_circles: {
+        name: 'Arm Circles & Shoulder Rolls',
+        level: 0,
+        muscles: ['Bahu', 'Sendi Lengan', 'Punggung Atas'],
+        animType: 'stretch',
+        steps: [
+          'Berdiri tegak dengan kaki selebar bahu dan perut sedikit dikencangkan.',
+          'Rentangkan kedua lengan lurus ke samping setinggi bahu.',
+          'Putar lengan membentuk lingkaran kecil lalu membesar ke depan 30 detik, lalu ke belakang 30 detik.'
+        ],
+        breathing: 'Tarik dan hembuskan napas secara teratur dan santai, jangan menahan napas.',
+        mistakes: 'Mengangkat bahu ke arah telinga atau memutar terlalu cepat hingga momentum menghentak sendi.',
+        ytQuery: 'arm circles shoulder warm up form'
+      },
+      warmup_torso_twist: {
+        name: 'Torso Twist & Hip Circles',
+        level: 0,
+        muscles: ['Tulang Belakang', 'Pinggul', 'Core'],
+        animType: 'stretch',
+        steps: [
+          'Berdiri dengan kaki sedikit lebih lebar dari bahu, lutut agak rileks.',
+          'Putar tubuh bagian atas perlahan ke kanan dan kiri dengan lengan mengayun ringan.',
+          'Lanjutkan dengan memutar pinggul searah jarum jam dan berlawanan masing-masing 10 kali.'
+        ],
+        breathing: 'Hembuskan napas perlahan setiap kali tubuh berputar ke samping.',
+        mistakes: 'Memaksa putaran terlalu jauh saat punggung masih kaku atau mengunci sendi lutut.',
+        ytQuery: 'standing torso twist hip circles warmup'
+      },
+      warmup_marching: {
+        name: 'High Knees / Fast Marching di Tempat',
+        level: 0,
+        muscles: ['Kardio', 'Pinggul', 'Paha Depan'],
+        animType: 'lunge',
+        steps: [
+          'Berdiri tegak di ruang kosong kamar kos dengan dada terbuka.',
+          'Angkat lutut kanan dan kiri bergantian setinggi pinggang sambil mengayunkan lengan.',
+          'Jaga pendaratan ujung kaki tetap lembut agar tidak berisik di kamar kos.'
+        ],
+        breathing: 'Napas ritmis mengikuti tempo langkah kaki (tarik 2 langkah, buang 2 langkah).',
+        mistakes: 'Membungkukkan punggung ke belakang atau mendarat keras dengan tumit.',
+        ytQuery: 'low impact high knees marching warmup'
+      },
+      warmup_wrist: {
+        name: 'Wrist Mobility & Cat-Cow',
+        level: 0,
+        muscles: ['Pergelangan Tangan', 'Punggung Bawah', 'Core'],
+        animType: 'plank',
+        steps: [
+          'Ambil posisi merangkak dengan telapak tangan tepat di bawah bahu dan lutut di bawah pinggul.',
+          'Goyangkan berat badan maju-mundur perlahan untuk memanaskan pergelangan tangan (10x).',
+          'Lanjutkan Cat-Cow: lengkungkan punggung ke atas sambil menunduk, lalu turunkan perut sambil menengadah.'
+        ],
+        breathing: 'Tarik napas saat posisi Cow (perut turun), hembuskan napas saat posisi Cat (punggung melengkung).',
+        mistakes: 'Menekuk siku saat mendorong lantai atau menggerakkan leher secara menyentak.',
+        ytQuery: 'wrist warmup cat cow stretch form'
+      },
+      cool_chest: {
+        name: 'Doorway / Wall Chest Stretch',
+        level: 0,
+        muscles: ['Dada', 'Bahu Depan'],
+        animType: 'stretch',
+        steps: [
+          'Tempelkan lengan bawah pada kusen pintu atau dinding kamar kos setinggi bahu.',
+          'Langkahkan kaki satu sisi ke depan perlahan hingga terasa tarikan nyaman di area dada.',
+          'Tahan 30 detik di sisi kanan, lalu ulangi 30 detik di sisi kiri.'
+        ],
+        breathing: 'Tarik napas dalam lewat hidung, hembuskan panjang lewat mulut untuk melemaskan otot.',
+        mistakes: 'Mendorong terlalu keras hingga bahu depan terasa nyeri tajam.',
+        ytQuery: 'wall chest stretch cooldown form'
+      },
+      cool_child_pose: {
+        name: 'Child’s Pose & Cobra Stretch',
+        level: 0,
+        muscles: ['Punggung Bawah', 'Bahu', 'Perut'],
+        animType: 'plank',
+        steps: [
+          'Duduk di atas tumit, rentangkan kedua tangan jauh ke depan menyentuh lantai dan turunkan dahi (Child’s Pose) selama 45 detik.',
+          'Lanjutkan tengkurap, dorong dada naik perlahan dengan tangan sambil menjaga pinggul menempel di matras (Cobra) selama 30 detik.'
+        ],
+        breathing: 'Napas lambat dan dalam hingga perut terasa mengembang saat menarik napas.',
+        mistakes: 'Mengangkat bahu mendekati telinga saat posisi Cobra atau memaksa pinggang bawah tertekuk tajam.',
+        ytQuery: 'childs pose to cobra stretch recovery'
+      },
+      cool_hamstring: {
+        name: 'Seated Hamstring & Quad Stretch',
+        level: 0,
+        muscles: ['Paha Belakang', 'Paha Depan', 'Betis'],
+        animType: 'stretch',
+        steps: [
+          'Duduk di lantai dengan satu kaki lurus dan satu kaki ditekuk, raih ujung kaki perlahan dengan punggung tetap panjang (30 detik per sisi).',
+          'Berdiri pegangan dinding, tarik pergelangan kaki ke arah bokong untuk meregangkan paha depan (30 detik per sisi).'
+        ],
+        breathing: 'Hembuskan napas setiap kali memperdalam regangan secara perlahan.',
+        mistakes: 'Memantul-mantulkan badan (bouncing) saat peregangan statis.',
+        ytQuery: 'hamstring and quad stretch cooldown'
+      },
+
+      // --- LEVEL 1: BEGINNER ---
+      wall_pushup: {
+        name: 'Wall / Incline Push-up',
+        level: 1,
+        muscles: ['Dada', 'Bahu Depan', 'Trisep'],
+        animType: 'incline_pushup',
+        steps: [
+          'Letakkan kedua tangan sedikit lebih lebar dari bahu di dinding atau pinggiran kasur/meja kokoh.',
+          'Mundurkan kaki hingga tubuh membentuk garis lurus miring dari kepala sampai tumit, kencangkan perut dan bokong.',
+          'Tekuk siku membentuk sudut ~45° dari badan hingga dada mendekati dinding/meja, lalu dorong kembali ke posisi awal.'
+        ],
+        breathing: 'Tarik napas saat dada turun mendekati tumpuan, hembuskan napas saat mendorong naik.',
+        mistakes: 'Siku melebar 90° (membebani bahu) atau pinggul melorot ke bawah saat mendorong.',
+        ytQuery: 'incline push up proper form calisthenics beginner'
+      },
+      knee_pushup: {
+        name: 'Knee Push-up',
+        level: 1,
+        muscles: ['Dada', 'Trisep', 'Core'],
+        animType: 'pushup',
+        steps: [
+          'Mulai dari posisi push-up dengan lutut menempel di matras/lantai (alasi handuk jika lantai keras).',
+          'Jaga garis lurus dari kepala, bahu, pinggul hingga lutut—jangan menunggingkan bokong.',
+          'Turunkan dada terkontrol hingga hampir menyentuh lantai dengan siku mengarah ke belakang ~45°, lalu dorong penuh.'
+        ],
+        breathing: 'Tarik napas saat turun, hembuskan kuat saat mendorong badan ke atas.',
+        mistakes: 'Bokong terlalu tinggi ke atas sehingga beban tidak masuk ke otot dada.',
+        ytQuery: 'knee push up proper form tutorial'
+      },
+      bw_squat: {
+        name: 'Bodyweight Squat',
+        level: 1,
+        muscles: ['Paha Depan', 'Bokong (Glutes)', 'Paha Belakang'],
+        animType: 'squat',
+        steps: [
+          'Berdiri dengan kaki selebar bahu, ujung jari kaki sedikit membuka keluar (~15°).',
+          'Dorong pinggul ke belakang seperti hendak duduk di kursi, lalu tekuk lutut sejajar arah jari kaki hingga paha sejajar lantai.',
+          'Dorong kuat melalui seluruh telapak kaki (terutama tumit dan tengah kaki) untuk kembali berdiri tegak.'
+        ],
+        breathing: 'Tarik napas sebelum turun dan tahan ringan di dasar, hembuskan saat mendorong berdiri.',
+        mistakes: 'Lutut menekuk masuk ke dalam (knee valgus), tumit terangkat, atau punggung bawah membulat.',
+        ytQuery: 'bodyweight squat proper form tutorial'
+      },
+      knee_plank: {
+        name: 'Knee Plank',
+        level: 1,
+        muscles: ['Core / Perut', 'Bahu', 'Punggung Bawah'],
+        animType: 'plank',
+        steps: [
+          'Tumpukan siku tepat di bawah bahu dan lutut menempel di lantai/alas empuk.',
+          'Tarik pusar ke arah tulang belakang dan kencangkan bokong sehingga tubuh lurus dari kepala hingga lutut.',
+          'Tahan posisi stabil tanpa membiarkan pinggang melengkung ke bawah.'
+        ],
+        breathing: 'Napas pendek dan terkontrol terus-menerus, jangan menahan napas.',
+        mistakes: 'Pinggul turun hingga pinggang bawah nyeri atau kepala mendongak terlalu tinggi.',
+        ytQuery: 'knee plank proper form beginner core'
+      },
+      glute_bridge: {
+        name: 'Glute Bridge',
+        level: 1,
+        muscles: ['Bokong (Glutes)', 'Paha Belakang', 'Punggung Bawah'],
+        animType: 'bridge',
+        steps: [
+          'Berbaring telentang dengan lutut ditekuk dan telapak kaki menapak lantai selebar pinggul.',
+          'Dorong tumit ke lantai dan angkat pinggul hingga bahu, pinggul, dan lutut membentuk garis lurus.',
+          'Remas otot bokong selama 1–2 detik di puncak, lalu turunkan perlahan secara terkontrol.'
+        ],
+        breathing: 'Hembuskan napas saat mengangkat pinggul, tarik napas saat menurunkan pinggul.',
+        mistakes: 'Mendorong terlalu tinggi menggunakan lengkungan punggung bawah (hyperextension) alih-alih otot bokong.',
+        ytQuery: 'glute bridge proper form tutorial'
+      },
+      dead_bug: {
+        name: 'Dead Bug',
+        level: 1,
+        muscles: ['Deep Core', 'Perut Bawah', 'Stabilisator Punggung'],
+        animType: 'deadbug',
+        steps: [
+          'Berbaring telentang, angkat kedua tangan lurus ke atas dan tekuk lutut 90° di udara (posisi meja).',
+          'Tekan punggung bawah rapat menempel ke lantai (tidak ada celah di pinggang).',
+          'Turunkan lengan kanan dan kaki kiri bersamaan secara perlahan hampir menyentuh lantai, kembali, lalu ganti sisi.'
+        ],
+        breathing: 'Hembuskan napas perlahan saat meluruskan lengan dan kaki untuk menjaga perut tetap terkunci.',
+        mistakes: 'Punggung bawah terangkat dari lantai saat kaki diturunkan.',
+        ytQuery: 'dead bug exercise proper form core'
+      },
+
+      // --- LEVEL 2: INTERMEDIATE ---
+      std_pushup: {
+        name: 'Standard Push-up',
+        level: 2,
+        muscles: ['Dada', 'Trisep', 'Bahu Depan', 'Core'],
+        animType: 'pushup',
+        steps: [
+          'Posisi high plank dengan tangan sedikit lebih lebar dari bahu, jari terbuka mencengkeram lantai.',
+          'Kencangkan perut dan bokong agar tubuh kaku seperti papan lurus dari kepala hingga tumit.',
+          'Turunkan dada sampai hampir menyentuh lantai (siku ~45°), jeda sebentar, lalu dorong penuh hingga lengan lurus.'
+        ],
+        breathing: 'Tarik napas saat turun, hembuskan kuat saat mendorong ke atas.',
+        mistakes: 'Gerakan setengah-setengah (half reps), kepala turun lebih dulu, atau pinggul ambles.',
+        ytQuery: 'perfect push up form calisthenics'
+      },
+      wide_pushup: {
+        name: 'Wide Push-up',
+        level: 2,
+        muscles: ['Dada Luar', 'Bahu Depan', 'Trisep'],
+        animType: 'pushup',
+        steps: [
+          'Letakkan kedua telapak tangan sekitar 1.5x lebar bahu dengan jari sedikit mengarah keluar.',
+          'Jaga tubuh tetap lurus dan kencangkan core sepanjang gerakan.',
+          'Turunkan dada secara terkontrol hingga sejajar siku, rasakan regangan di dada, lalu dorong kembali naik.'
+        ],
+        breathing: 'Tarik napas saat turun, hembuskan saat mendorong naik.',
+        mistakes: 'Menempatkan tangan terlalu jauh ke depan kepala sehingga membebani sendi bahu.',
+        ytQuery: 'wide grip push up proper form'
+      },
+      lunges: {
+        name: 'Reverse / Forward Lunges',
+        level: 2,
+        muscles: ['Paha Depan', 'Bokong', 'Keseimbangan'],
+        animType: 'lunge',
+        steps: [
+          'Berdiri tegak, langkahkan satu kaki ke belakang (lebih ramah lutut) atau ke depan.',
+          'Turunkan pinggul lurus ke bawah hingga kedua lutut membentuk sudut ~90° dan lutut belakang hampir menyentuh lantai.',
+          'Dorong kembali menggunakan tumit kaki depan untuk kembali ke posisi berdiri, lalu ganti sisi.'
+        ],
+        breathing: 'Tarik napas saat menurunkan badan, hembuskan napas saat mendorong berdiri.',
+        mistakes: 'Tubuh condong berlebihan ke depan atau lutut depan goyah masuk ke dalam.',
+        ytQuery: 'bodyweight reverse lunges proper form'
+      },
+      full_plank: {
+        name: 'Full Forearm Plank',
+        level: 2,
+        muscles: ['Core Menyeluruh', 'Bahu', 'Glutes'],
+        animType: 'plank',
+        steps: [
+          'Tumpukan lengan bawah di lantai dengan siku lurus di bawah bahu, kaki lurus menumpu di ujung jari.',
+          'Lakukan sedikit posterior pelvic tilt (masukkan tulang ekor) agar perut terkunci maksimal.',
+          'Pertahankan garis lurus dari kepala hingga tumit tanpa mengendurkan bahu.'
+        ],
+        breathing: 'Bernapas tenang dan stabil lewat hidung serta mulut sepanjang waktu tahan.',
+        mistakes: 'Bokong naik membentuk tenda atau punggung bawah melengkung ke bawah.',
+        ytQuery: 'perfect forearm plank form calisthenics'
+      },
+      leg_raises: {
+        name: 'Lying Leg Raises',
+        level: 2,
+        muscles: ['Perut Bawah', 'Hip Flexors', 'Core'],
+        animType: 'legraise',
+        steps: [
+          'Berbaring telentang dengan kedua kaki lurus rapat, letakkan tangan di samping badan atau sedikit di bawah bokong untuk stabilitas.',
+          'Kunci punggung bawah menempel di lantai dan angkat kedua kaki lurus hingga sudut 90°.',
+          'Turunkan kaki perlahan (2–3 detik) berhenti beberapa sentimeter sebelum menyentuh lantai, lalu ulangi.'
+        ],
+        breathing: 'Hembuskan napas saat mengangkat kaki, tarik napas terkontrol saat menurunkan kaki.',
+        mistakes: 'Mengayun kaki pakai momentum dan membiarkan pinggang bawah terangkat dari lantai.',
+        ytQuery: 'lying leg raises proper form lower abs'
+      },
+      mountain_climbers: {
+        name: 'Mountain Climbers',
+        level: 2,
+        muscles: ['Core', 'Kardio', 'Bahu', 'Hip Flexors'],
+        animType: 'climber',
+        steps: [
+          'Ambil posisi high plank yang kokoh dengan tangan tepat di bawah bahu.',
+          'Tarik lutut kanan cepat namun terkontrol menuju dada, kembalikan, lalu segera ganti lutut kiri.',
+          'Pertahankan pinggul tetap rendah sejajar bahu sepanjang repetisi.'
+        ],
+        breathing: 'Napas cepat dan ritmis, jangan menahan napas saat mempercepat tempo.',
+        mistakes: 'Bokong memantul tinggi ke atas atau berat badan mundur menjauh dari pergelangan tangan.',
+        ytQuery: 'mountain climbers proper form tutorial'
+      },
+      superman_hold: {
+        name: 'Superman Hold / Reps',
+        level: 2,
+        muscles: ['Punggung Bawah', 'Punggung Atas', 'Bokong'],
+        animType: 'superman',
+        steps: [
+          'Berbaring tengkurap dengan lengan lurus ke depan dan kaki lurus ke belakang.',
+          'Angkat dada, kedua lengan, dan kedua paha bersamaan dari lantai sambil meremas punggung dan bokong.',
+          'Tahan 2–3 detik (atau tahan statis sesuai timer) dengan pandangan mengarah ke lantai agar leher netral.'
+        ],
+        breathing: 'Hembuskan napas saat mengangkat tubuh, tetap bernapas pendek selama menahan posisi.',
+        mistakes: 'Mendongakkan leher melihat ke depan atau menyentak punggung terlalu ekstrem.',
+        ytQuery: 'superman exercise lower back proper form'
+      },
+
+      // --- LEVEL 3: ADVANCED ---
+      diamond_pushup: {
+        name: 'Diamond Push-up',
+        level: 3,
+        muscles: ['Trisep', 'Dada Bagian Dalam', 'Bahu Depan'],
+        animType: 'pushup',
+        steps: [
+          'Ambil posisi push-up dan rapatkan kedua tangan di bawah dada hingga ibu jari dan telunjuk membentuk segitiga/berlian.',
+          'Kencangkan core dan bokong agar tubuh lurus sempurna.',
+          'Turunkan dada menyentuh punggung tangan dengan siku mengarah ke belakang-samping, lalu dorong penuh.'
+        ],
+        breathing: 'Tarik napas saat turun, hembuskan kuat saat mendorong naik.',
+        mistakes: 'Menempatkan posisi berlian terlalu tinggi di depan wajah sehingga pergelangan tangan tertekuk tidak nyaman.',
+        ytQuery: 'diamond push up proper form calisthenics'
+      },
+      decline_pushup: {
+        name: 'Decline Push-up (Kaki di Kasur/Kursi)',
+        level: 3,
+        muscles: ['Dada Atas', 'Bahu Depan', 'Trisep'],
+        animType: 'incline_pushup',
+        steps: [
+          'Letakkan ujung kaki di atas pinggiran kasur, dipan, atau kursi stabil di kamar kos.',
+          'Tempatkan kedua tangan di lantai selebar bahu, pastikan punggung tidak melorot.',
+          'Turunkan dada terkontrol hingga hampir menyentuh lantai, lalu dorong kembali ke atas.'
+        ],
+        breathing: 'Tarik napas saat turun, hembuskan napas saat mendorong tubuh ke atas.',
+        mistakes: 'Pinggul melorot di tengah gerakan atau ketinggian kaki terlalu ekstrem sebelum bahu kuat.',
+        ytQuery: 'decline push up proper form upper chest'
+      },
+      bulgarian_squat: {
+        name: 'Bulgarian Split Squat (Pinggiran Kasur/Kursi)',
+        level: 3,
+        muscles: ['Paha Depan', 'Bokong', 'Stabilitas Pinggul'],
+        animType: 'lunge',
+        steps: [
+          'Berdiri membelakangi kasur/kursi, letakkan punggung kaki belakang di atas tumpuan tersebut.',
+          'Posisikan kaki depan cukup jauh agar saat turun lutut nyaman dan badan bisa sedikit condong ke depan.',
+          'Turunkan pinggul hingga paha depan sejajar lantai, lalu dorong kuat naik melalui tumit kaki depan.'
+        ],
+        breathing: 'Tarik napas saat turun, hembuskan saat mendorong berdiri.',
+        mistakes: 'Berdiri terlalu dekat dengan kursi atau menumpu terlalu banyak berat pada kaki belakang.',
+        ytQuery: 'bulgarian split squat bodyweight form'
+      },
+      jump_squat: {
+        name: 'Explosive Jump Squat',
+        level: 3,
+        muscles: ['Paha Depan', 'Bokong', 'Betis', 'Power'],
+        animType: 'squat',
+        steps: [
+          'Turun ke posisi squat penuh dengan dada tetap tegak dan lengan ditarik ke belakang.',
+          'Ledakkan dorongan kaki untuk melompat vertikal sambil mengayunkan tangan ke atas.',
+          'Mendaratlah dengan ujung kaki terlebih dahulu lalu langsung meredam beban ke squat dengan lembut (silent landing).'
+        ],
+        breathing: 'Tarik napas saat turun, hembuskan cepat saat melompat.',
+        mistakes: 'Mendarat dengan lutut kaku/lurus dan bunyi hentakan keras yang membebani sendi lutut.',
+        ytQuery: 'jump squat proper form soft landing'
+      },
+      pike_pushup: {
+        name: 'Pike Push-up',
+        level: 3,
+        muscles: ['Bahu (Deltoid)', 'Trisep', 'Dada Atas'],
+        animType: 'pike',
+        steps: [
+          'Mulai dari posisi push-up lalu berjalan dengan kaki maju sehingga tubuh membentuk huruf V terbalik (pinggul tinggi).',
+          'Tekuk siku mengarah ke belakang dan turunkan puncak kepala ke depan garis tangan membentuk segitiga.',
+          'Dorong lantai kuat kembali ke posisi V terbalik sambil menjaga perut tetap kencang.'
+        ],
+        breathing: 'Tarik napas saat kepala mendekati lantai, hembuskan kuat saat mendorong ke atas.',
+        mistakes: 'Menurunkan kepala lurus di antara tangan (seperti push-up biasa) alih-alih sedikit ke depan tangan.',
+        ytQuery: 'pike push up proper form shoulders calisthenics'
+      },
+      hollow_hold: {
+        name: 'Hollow Body Hold',
+        level: 3,
+        muscles: ['Seluruh Core', 'Perut Atas & Bawah', 'Kontrol Tubuh'],
+        animType: 'legraise',
+        steps: [
+          'Berbaring telentang, tekan punggung bawah sekuat mungkin menempel rapat ke lantai.',
+          'Angkat bahu sedikit dari lantai dengan lengan lurus di samping telinga, dan angkat kaki lurus rapat ~20–30 cm dari lantai.',
+          'Tahan posisi melengkung seperti pisang (hollow) tanpa ada celah sedikit pun di pinggang bawah.'
+        ],
+        breathing: 'Napas dangkal dan konsisten sambil tetap mengunci tekanan otot perut.',
+        mistakes: 'Pinggang bawah terangkat dari lantai (jika terjadi, tekuk satu lutut atau majukan tangan ke samping pinggul).',
+        ytQuery: 'hollow body hold proper form calisthenics'
+      },
+      burpees: {
+        name: 'Burpees (Tanpa Alat)',
+        level: 3,
+        muscles: ['Full Body', 'Kardio', 'Dada', 'Paha'],
+        animType: 'burpee',
+        steps: [
+          'Dari posisi berdiri, jongkok dan letakkan kedua telapak tangan di lantai.',
+          'Lompatkan atau langkahkan kedua kaki ke belakang ke posisi plank, lakukan 1 push-up (opsional/standar).',
+          'Tarik kembali kaki mendekati tangan, lalu lompat ringan ke atas sambil menepuk tangan di atas kepala.'
+        ],
+        breathing: 'Tarik napas saat turun ke plank, hembuskan saat mendorong naik dan melompat.',
+        mistakes: 'Membiarkan pinggul jatuh keras saat melompat ke plank sehingga mencederai punggung bawah.',
+        ytQuery: 'burpees proper form calisthenics tutorial'
+      },
+
+      // --- LEVEL 4: MASTER / HEBAT ---
+      archer_pushup: {
+        name: 'Archer Push-up',
+        level: 4,
+        muscles: ['Dada Unilateral', 'Bahu', 'Trisep', 'Core'],
+        animType: 'pushup',
+        steps: [
+          'Ambil posisi push-up dengan tangan sangat lebar dan jari mengarah keluar ~45°.',
+          'Geser berat badan dan tekuk satu siku ke sisi kanan sementara lengan kiri tetap lurus sebagai penyeimbang.',
+          'Dorong kembali ke tengah menggunakan sisi kanan, lalu ulangi ke sisi kiri secara bergantian.'
+        ],
+        breathing: 'Tarik napas saat menurunkan dada ke satu sisi, hembuskan kuat saat mendorong kembali.',
+        mistakes: 'Menekuk siku lengan yang seharusnya lurus atau memutar pinggul terlalu jauh.',
+        ytQuery: 'archer push up proper form calisthenics'
+      },
+      pseudo_planche: {
+        name: 'Pseudo Planche Push-up',
+        level: 4,
+        muscles: ['Bahu Depan', 'Dada', 'Bisep/Core', 'Protraksi Skapula'],
+        animType: 'pushup',
+        steps: [
+          'Letakkan tangan sejajar pinggang bawah dengan jari mengarah ke samping/belakang untuk menjaga pergelangan tangan.',
+          'Condongkan bahu jauh ke depan melewati garis tangan (planche lean) dan bulatkan punggung atas (protract).',
+          'Pertahankan kecondongan bahu ke depan saat turun maupun saat mendorong penuh kembali ke atas.'
+        ],
+        breathing: 'Tarik napas saat turun terkontrol, hembuskan kuat saat mendorong sambil menjaga lean.',
+        mistakes: 'Tubuh mundur kembali ke posisi push-up biasa saat naik sehingga tekanan bahu depan hilang.',
+        ytQuery: 'pseudo planche push up proper form'
+      },
+      pistol_squat: {
+        name: 'Pistol Squat Progression',
+        level: 4,
+        muscles: ['Paha Depan Unilateral', 'Bokong', 'Mobilitas Pergelangan Kaki'],
+        animType: 'squat',
+        steps: [
+          'Berdiri di atas satu kaki, luruskan kaki lainnya ke depan tanpa menyentuh lantai (bisa berpegangan kusen/pakai pinggiran kasur untuk progresi).',
+          'Turunkan pinggul perlahan hingga bokong mendekati tumit kaki tumpuan dengan lengan lurus ke depan sebagai penyeimbang.',
+          'Dorong kuat menggunakan seluruh telapak kaki tumpuan untuk kembali berdiri penuh.'
+        ],
+        breathing: 'Tarik napas dan kunci perut saat turun, hembuskan kuat saat berdiri dari titik terbawah.',
+        mistakes: 'Tumit kaki tumpuan terangkat atau lutut jatuh ambles ke dalam.',
+        ytQuery: 'pistol squat progression proper form calisthenics'
+      },
+      clap_pushup: {
+        name: 'Explosive / Clap Push-up',
+        level: 4,
+        muscles: ['Power Dada', 'Trisep Eksplosif', 'Bahu'],
+        animType: 'pushup',
+        steps: [
+          'Mulai dari posisi push-up solid, turunkan dada terkontrol hampir menyentuh lantai.',
+          'Dorong lantai secepat dan sekuat mungkin hingga tubuh bagian atas terangkat ke udara, tepuk tangan cepat di depan dada.',
+          'Mendaratlah dengan siku langsung sedikit menekuk untuk meredam benturan secara halus.'
+        ],
+        breathing: 'Tarik napas saat turun, hembuskan ledakan napas cepat saat mendorong melayang.',
+        mistakes: 'Mendarat dengan lengan terkunci lurus atau mematahkan pinggul untuk mencuri momentum.',
+        ytQuery: 'explosive clap push up proper form'
+      },
+      lsit_prog: {
+        name: 'L-Sit Progression (Floor / Tuck)',
+        level: 4,
+        muscles: ['Core Ekstrem', 'Hip Flexors', 'Trisep', 'Depresi Bahu'],
+        animType: 'lsit',
+        steps: [
+          'Duduk di lantai dengan kaki lurus ke depan, letakkan telapak tangan di samping paha.',
+          'Dorong bahu menjauh dari telinga (depresi skapula) dan tekan lantai hingga bokong terangkat penuh.',
+          'Angkat kedua lutut terlipat (Tuck L-Sit), satu kaki lurus, atau kedua kaki lurus sejajar lantai dan tahan.'
+        ],
+        breathing: 'Napas pendek terkontrol tanpa melepas dorongan bahu ke bawah.',
+        mistakes: 'Bahu tenggelam mendekati telinga atau siku ikut menekuk.',
+        ytQuery: 'l sit progression floor calisthenics form'
+      },
+      handstand_wall: {
+        name: 'Handstand Wall Hold (Chest-to-Wall)',
+        level: 4,
+        muscles: ['Bahu Penuh', 'Trisep', 'Core', 'Keseimbangan'],
+        animType: 'handstand',
+        steps: [
+          'Mulai membelakangi dinding dalam posisi push-up, lalu berjalan mundur dengan kaki memanjat dinding sambil mendekatkan tangan ke dinding.',
+          'Dorong lantai sekuatnya (elevasi bahu), luruskan lengan penuh, kencangkan bokong dan perut agar tubuh lurus tidak melengkung.',
+          'Tahan sesuai durasi, lalu turun terkontrol dengan berjalan maju menggunakan tangan menjauh dari dinding.'
+        ],
+        breathing: 'Tetap bernapas teratur dan rileks, hindari menahan napas agar kepala tidak pusing.',
+        mistakes: 'Punggung melengkung seperti pisang (banana back) atau meletakkan tangan terlalu lebar.',
+        ytQuery: 'chest to wall handstand hold proper form'
+      }
+    };
+
+    const WARMUP_PLAN = [
+      { id: 'warmup_arm_circles', target: '1 menit' },
+      { id: 'warmup_torso_twist', target: '1 menit' },
+      { id: 'warmup_marching', target: '1.5 menit' },
+      { id: 'warmup_wrist', target: '1.5 menit' }
+    ];
+
+    const COOLDOWN_PLAN = [
+      { id: 'cool_chest', target: '1.5 menit' },
+      { id: 'cool_child_pose', target: '2 menit' },
+      { id: 'cool_hamstring', target: '1.5 menit' }
+    ];
+
+    const LEVELS = {
+      1: {
+        id: 1,
+        name: 'Beginner (Pemula)',
+        badge: 'LV 1',
+        color: 'emerald',
+        tagline: 'Bangun fondasi sendi, teknik dasar, dan kebiasaan rutin tanpa cedera.',
+        minDays: 14,
+        xpPerDay: 100,
+        testCriteria: [
+          'Mampu menyelesaikan 3 set × 12 Knee Push-up dengan form lurus & terkontrol.',
+          'Mampu menyelesaikan 3 set × 20 Bodyweight Squat tanpa tumit terangkat.',
+          'Mampu menahan Knee Plank selama 45 detik tanpa pinggang bawah nyeri.'
+        ],
+        splits: [
+          { title: 'Push Day (Dada & Bahu)', isRest: false, items: [
+            { id: 'wall_pushup', target: '3 set × 12 reps' },
+            { id: 'knee_pushup', target: '3 set × 8–10 reps' },
+            { id: 'knee_plank', target: '3 set × 30 detik' }
+          ]},
+          { title: 'Pull & Core (Stabilitas)', isRest: false, items: [
+            { id: 'dead_bug', target: '3 set × 10 reps/sisi' },
+            { id: 'glute_bridge', target: '3 set × 15 reps' },
+            { id: 'knee_plank', target: '3 set × 35 detik' }
+          ]},
+          { title: 'Legs Day (Paha & Bokong)', isRest: false, items: [
+            { id: 'bw_squat', target: '4 set × 15 reps' },
+            { id: 'glute_bridge', target: '3 set × 15 reps' },
+            { id: 'dead_bug', target: '3 set × 10 reps/sisi' }
+          ]},
+          { title: 'Rest Day (Active Recovery)', isRest: true, items: [
+            { id: 'cool_child_pose', target: '3 menit mobilitas' },
+            { id: 'cool_hamstring', target: '3 menit stretching' }
+          ]},
+          { title: 'Full Body Foundation', isRest: false, items: [
+            { id: 'wall_pushup', target: '3 set × 12 reps' },
+            { id: 'bw_squat', target: '3 set × 15 reps' },
+            { id: 'glute_bridge', target: '3 set × 12 reps' },
+            { id: 'knee_plank', target: '3 set × 30 detik' }
+          ]},
+          { title: 'Upper & Core Focus', isRest: false, items: [
+            { id: 'knee_pushup', target: '3 set × 10 reps' },
+            { id: 'wall_pushup', target: '2 set × 15 reps' },
+            { id: 'dead_bug', target: '3 set × 12 reps/sisi' }
+          ]},
+          { title: 'Rest Day (Pemulihan Total)', isRest: true, items: [
+            { id: 'cool_chest', target: '2 menit peregangan dada' },
+            { id: 'cool_child_pose', target: '3 menit relaksasi punggung' }
+          ]}
+        ]
+      },
+      2: {
+        id: 2,
+        name: 'Intermediate (Menengah)',
+        badge: 'LV 2',
+        color: 'sky',
+        tagline: 'Tingkatkan kekuatan otot penuh, kontrol core, dan daya tahan kardio.',
+        minDays: 14,
+        xpPerDay: 150,
+        testCriteria: [
+          'Mampu menyelesaikan 3 set × 15 Standard Push-up penuh (dada hampir menyentuh lantai).',
+          'Mampu menahan Full Forearm Plank selama 60 detik penuh.',
+          'Mampu menyelesaikan 3 set × 12 Lying Leg Raises tanpa pinggang terangkat.'
+        ],
+        splits: [
+          { title: 'Push Day (Dada & Trisep)', isRest: false, items: [
+            { id: 'std_pushup', target: '4 set × 10–12 reps' },
+            { id: 'wide_pushup', target: '3 set × 10 reps' },
+            { id: 'full_plank', target: '3 set × 45 detik' }
+          ]},
+          { title: 'Pull & Core Power', isRest: false, items: [
+            { id: 'superman_hold', target: '4 set × 30 detik' },
+            { id: 'leg_raises', target: '3 set × 12 reps' },
+            { id: 'mountain_climbers', target: '3 set × 30 detik' }
+          ]},
+          { title: 'Legs & Stamina', isRest: false, items: [
+            { id: 'lunges', target: '4 set × 12 reps/kaki' },
+            { id: 'bw_squat', target: '3 set × 20 reps' },
+            { id: 'glute_bridge', target: '3 set × 20 reps' }
+          ]},
+          { title: 'Rest Day (Active Recovery)', isRest: true, items: [
+            { id: 'cool_child_pose', target: '3 menit mobilitas' },
+            { id: 'cool_hamstring', target: '3 menit stretching' }
+          ]},
+          { title: 'Full Body Conditioning', isRest: false, items: [
+            { id: 'std_pushup', target: '3 set × 12 reps' },
+            { id: 'lunges', target: '3 set × 10 reps/kaki' },
+            { id: 'mountain_climbers', target: '3 set × 40 detik' },
+            { id: 'superman_hold', target: '3 set × 30 detik' }
+          ]},
+          { title: 'Upper & Core Density', isRest: false, items: [
+            { id: 'wide_pushup', target: '3 set × 12 reps' },
+            { id: 'std_pushup', target: '3 set × 10 reps' },
+            { id: 'leg_raises', target: '3 set × 12 reps' },
+            { id: 'full_plank', target: '3 set × 50 detik' }
+          ]},
+          { title: 'Rest Day (Pemulihan Total)', isRest: true, items: [
+            { id: 'cool_chest', target: '2 menit peregangan' },
+            { id: 'cool_child_pose', target: '3 menit relaksasi' }
+          ]}
+        ]
+      },
+      3: {
+        id: 3,
+        name: 'Advanced (Lanjutan)',
+        badge: 'LV 3',
+        color: 'violet',
+        tagline: 'Latihan sudut ekstrem, unilateral kaki, eksplosivitas, dan kontrol bahu.',
+        minDays: 14,
+        xpPerDay: 220,
+        testCriteria: [
+          'Mampu menyelesaikan 3 set × 12 Diamond Push-up & 3 set × 10 Pike Push-up bersih.',
+          'Mampu menyelesaikan 3 set × 12 Bulgarian Split Squat per kaki tanpa oleng.',
+          'Mampu menahan Hollow Body Hold 45 detik + 15 Burpees non-stop.'
+        ],
+        splits: [
+          { title: 'Push Day (Hypertrophy & Bahu)', isRest: false, items: [
+            { id: 'decline_pushup', target: '4 set × 12 reps' },
+            { id: 'diamond_pushup', target: '4 set × 10 reps' },
+            { id: 'pike_pushup', target: '3 set × 10 reps' }
+          ]},
+          { title: 'Pull, Core & Conditioning', isRest: false, items: [
+            { id: 'hollow_hold', target: '4 set × 35–45 detik' },
+            { id: 'superman_hold', target: '4 set × 40 detik' },
+            { id: 'burpees', target: '3 set × 12 reps' }
+          ]},
+          { title: 'Legs Explosive & Unilateral', isRest: false, items: [
+            { id: 'bulgarian_squat', target: '4 set × 12 reps/kaki' },
+            { id: 'jump_squat', target: '4 set × 12 reps' },
+            { id: 'lunges', target: '3 set × 15 reps/kaki' }
+          ]},
+          { title: 'Rest Day (Active Recovery)', isRest: true, items: [
+            { id: 'cool_child_pose', target: '4 menit mobilitas' },
+            { id: 'cool_hamstring', target: '4 menit peregangan' }
+          ]},
+          { title: 'Full Body Athlete', isRest: false, items: [
+            { id: 'diamond_pushup', target: '3 set × 12 reps' },
+            { id: 'bulgarian_squat', target: '3 set × 10 reps/kaki' },
+            { id: 'burpees', target: '4 set × 12 reps' },
+            { id: 'hollow_hold', target: '3 set × 40 detik' }
+          ]},
+          { title: 'Shoulder & Core Mastery', isRest: false, items: [
+            { id: 'pike_pushup', target: '4 set × 10 reps' },
+            { id: 'decline_pushup', target: '3 set × 12 reps' },
+            { id: 'hollow_hold', target: '3 set × 45 detik' },
+            { id: 'mountain_climbers', target: '3 set × 45 detik' }
+          ]},
+          { title: 'Rest Day (Pemulihan Total)', isRest: true, items: [
+            { id: 'cool_chest', target: '3 menit buka dada' },
+            { id: 'cool_child_pose', target: '3 menit relaksasi' }
+          ]}
+        ]
+      },
+      4: {
+        id: 4,
+        name: 'Master / Hebat (Elite)',
+        badge: 'ELITE',
+        color: 'amber',
+        tagline: 'Penguasaan gravitasi penuh: kekuatan satu sisi, planche, L-Sit, dan Handstand.',
+        minDays: 21,
+        xpPerDay: 300,
+        testCriteria: [
+          'Mampu menyelesaikan 3 set × 8 Archer Push-up/sisi & 3 set × 8 Pseudo Planche Push-up.',
+          'Mampu menyelesaikan 5 Pistol Squat bersih per kaki.',
+          'Mampu menahan Handstand Wall Hold 45 detik & L-Sit 15–20 detik.'
+        ],
+        splits: [
+          { title: 'Elite Push (Planche & Unilateral)', isRest: false, items: [
+            { id: 'archer_pushup', target: '4 set × 8 reps/sisi' },
+            { id: 'pseudo_planche', target: '4 set × 8–10 reps' },
+            { id: 'clap_pushup', target: '3 set × 8 reps' }
+          ]},
+          { title: 'Elite Skill & Core (L-Sit & Handstand)', isRest: false, items: [
+            { id: 'handstand_wall', target: '4 set × 30–45 detik' },
+            { id: 'lsit_prog', target: '4 set × 15–20 detik' },
+            { id: 'hollow_hold', target: '3 set × 50 detik' }
+          ]},
+          { title: 'Elite Legs (Pistol & Power)', isRest: false, items: [
+            { id: 'pistol_squat', target: '4 set × 6–8 reps/kaki' },
+            { id: 'bulgarian_squat', target: '3 set × 15 reps/kaki' },
+            { id: 'jump_squat', target: '4 set × 15 reps' }
+          ]},
+          { title: 'Rest Day (Active Recovery)', isRest: true, items: [
+            { id: 'warmup_wrist', target: '3 menit mobilitas pergelangan' },
+            { id: 'cool_child_pose', target: '4 menit mobilitas bahu' }
+          ]},
+          { title: 'Elite Full Body Circuit', isRest: false, items: [
+            { id: 'clap_pushup', target: '4 set × 8 reps' },
+            { id: 'pistol_squat', target: '3 set × 6 reps/kaki' },
+            { id: 'lsit_prog', target: '4 set × 15 detik' },
+            { id: 'burpees', target: '3 set × 15 reps' }
+          ]},
+          { title: 'Handstand & Straight-Arm Strength', isRest: false, items: [
+            { id: 'handstand_wall', target: '4 set × 40 detik' },
+            { id: 'pseudo_planche', target: '4 set × 10 reps' },
+            { id: 'archer_pushup', target: '3 set × 8 reps/sisi' },
+            { id: 'lsit_prog', target: '3 set × 20 detik' }
+          ]},
+          { title: 'Rest Day (Pemulihan Total)', isRest: true, items: [
+            { id: 'cool_chest', target: '3 menit peregangan dada' },
+            { id: 'cool_hamstring', target: '4 menit peregangan kaki' }
+          ]}
+        ]
+      }
+    };
+
+    const FOOD_DB = [
+      { id: 'telur_rebus', name: 'Telur Rebus (2 butir)', price: 6000, place: 'Warteg / Pasar / Indomaret', cal: 155, pro: 13, carb: 1, fat: 11, cat: 'Protein' },
+      { id: 'dada_ayam_warteg', name: 'Dada Ayam Rebus / Panggang (100g)', price: 12000, place: 'Warteg / Masak Sendiri', cal: 165, pro: 31, carb: 0, fat: 3.6, cat: 'Protein' },
+      { id: 'dada_ayam_fillet', name: 'Dada Ayam Fillet Mentah (250g, Rice Cooker/Air Fryer)', price: 16000, place: 'Pasar Tradisional / Supermarket', cal: 300, pro: 56, carb: 0, fat: 6.5, cat: 'Protein' },
+      { id: 'tempe', name: 'Tempe Kukus / Bacem / Orek Kering (100g)', price: 4000, place: 'Warteg / Pasar Tradisional', cal: 193, pro: 19, carb: 9, fat: 11, cat: 'Protein' },
+      { id: 'tahu', name: 'Tahu Putih Kukus / Rebus (2 potong / 100g)', price: 3000, place: 'Warteg / Pasar Tradisional', cal: 80, pro: 8, carb: 2, fat: 4.5, cat: 'Protein' },
+      { id: 'nasi_putih', name: 'Nasi Putih (1 porsi / 150g)', price: 4000, place: 'Warteg / Rice Cooker Kos', cal: 195, pro: 4, carb: 42, fat: 0.4, cat: 'Karbo' },
+      { id: 'nasi_merah', name: 'Nasi Merah (1 porsi / 150g)', price: 6000, place: 'Warteg / Supermarket', cal: 166, pro: 4, carb: 35, fat: 1.3, cat: 'Karbo' },
+      { id: 'oatmeal', name: 'Oatmeal Instan (50g / 5 sdm)', price: 4500, place: 'Indomaret / Alfamart / Supermarket', cal: 190, pro: 6.5, carb: 33, fat: 3.5, cat: 'Karbo' },
+      { id: 'pisang', name: 'Pisang Cavendish / Ambon (1 buah)', price: 3500, place: 'Indomaret / Alfamart / Pasar', cal: 105, pro: 1.3, carb: 27, fat: 0.4, cat: 'Buah/Camilan' },
+      { id: 'susu_uht', name: 'Susu UHT Low Fat (250ml)', price: 7500, place: 'Indomaret / Alfamart', cal: 110, pro: 8, carb: 12, fat: 3, cat: 'Protein' },
+      { id: 'sayur_warteg', name: 'Sayur Bening / Capcay Warteg (1 porsi)', price: 5000, place: 'Warteg', cal: 85, pro: 3, carb: 11, fat: 3, cat: 'Sayur' },
+      { id: 'roti_gandum', name: 'Roti Gandum Utuh (2 lembar)', price: 5500, place: 'Indomaret / Alfamart / Supermarket', cal: 160, pro: 7, carb: 28, fat: 2.5, cat: 'Karbo' },
+      { id: 'kacang_rebus', name: 'Kacang Tanah Rebus (100g)', price: 6000, place: 'Pasar Tradisional / Gerobak', cal: 318, pro: 13.5, carb: 21, fat: 22, cat: 'Buah/Camilan' },
+      { id: 'ikan_tongkol', name: 'Ikan Tongkol / Kembung Pindang (1 potong)', price: 8000, place: 'Warteg / Pasar Tradisional', cal: 150, pro: 24, carb: 0, fat: 5.5, cat: 'Protein' }
+    ];
+
+    const MEAL_PLANS = {
+      hemat: {
+        title: 'Paket Hemat Anak Kos',
+        budgetRange: 'Rp25.000 – Rp35.000 / hari',
+        desc: 'Tinggi protein nabati & hewani terjangkau, 100% bisa beli di Warteg & minimarket.',
+        meals: [
+          { slot: 'Sarapan', foodIds: ['oatmeal', 'pisang'] },
+          { slot: 'Makan Siang', foodIds: ['nasi_putih', 'telur_rebus', 'tempe', 'sayur_warteg'] },
+          { slot: 'Post-Workout', foodIds: ['tahu', 'pisang'] },
+          { slot: 'Makan Malam', foodIds: ['nasi_putih', 'ikan_tongkol'] }
+        ]
+      },
+      optimal: {
+        title: 'Paket Optimal Bentuk Otot',
+        budgetRange: 'Rp45.000 – Rp60.000 / hari',
+        desc: 'Protein melimpah untuk sintesis otot maksimal, cocok untuk target cutting atau lean bulk.',
+        meals: [
+          { slot: 'Sarapan', foodIds: ['roti_gandum', 'telur_rebus', 'susu_uht'] },
+          { slot: 'Makan Siang', foodIds: ['nasi_merah', 'dada_ayam_warteg', 'tempe', 'sayur_warteg'] },
+          { slot: 'Post-Workout', foodIds: ['pisang', 'susu_uht'] },
+          { slot: 'Makan Malam', foodIds: ['dada_ayam_warteg', 'tahu', 'sayur_warteg'] }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       2. UTILITIES TANGGAL (STRICT LOCAL TIMEZONE) & STATE MANAGEMENT
+       ========================================================================= */
+    const STORAGE_KEY = 'hk_calisthenics_tracker_v1';
+
+    function getLocalDateStr(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseLocalDate(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function addDays(dateStr, delta) {
+      const dt = parseLocalDate(dateStr);
+      dt.setDate(dt.getDate() + delta);
+      return getLocalDateStr(dt);
+    }
+
+    function daysBetween(startStr, endStr) {
+      const a = parseLocalDate(startStr);
+      const b = parseLocalDate(endStr);
+      return Math.round((b - a) / 86400000);
+    }
+
+    function formatIndoDate(dateStr) {
+      const dt = parseLocalDate(dateStr);
+      return dt.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function formatRupiah(num) {
+      return 'Rp' + Math.round(num).toLocaleString('id-ID');
+    }
+
+    function createDefaultState() {
+      const today = getLocalDateStr();
+      return {
+        theme: 'dark',
+        startDate: today,
+        level: 1,
+        xp: 0,
+        daysCompletedAtLevel: 0,
+        levelTestChecks: {},
+        history: {}, // { 'YYYY-MM-DD': { status: 'completed'|'completed_debt'|'missed'|'rest', level, splitTitle, durationSec, debtCleared } }
+        dailyProgress: {}, // { 'YYYY-MM-DD': { warmups: [], main: [], cooldowns: [], penalty: [] } }
+        debt: {
+          processedMissedDates: [],
+          activeUnits: 0, // 0, 1, or 2 (capped at 2 for safety)
+          installmentMode: false, // true = 50% today, remaining 1 unit tomorrow
+          carryoverTomorrow: 0
+        },
+        profile: {
+          gender: 'male',
+          age: 24,
+          weight: 68,
+          height: 170,
+          goal: 'maintain' // cut | maintain | bulk
+        },
+        nutritionLogs: {}, // { 'YYYY-MM-DD': { items: [{ uid, name, price, cal, pro, carb, fat, done }], water: 0 } }
+        sleepPrefs: {
+          wakeTime: '05:30'
+        },
+        sleepLogs: [] // [{ date, bedTime, wakeTime, durationHrs, quality, note }]
+      };
+    }
+
+    let state = loadState();
+    let currentTab = 'workout';
+    let calViewYear = new Date().getFullYear();
+    let calViewMonth = new Date().getMonth();
+    let activePlanKey = 'hemat';
+    let foodSearch = '';
+    let foodCatFilter = 'Semua';
+
+    // Workout & Rest Timers (runtime)
+    let workoutSec = 0;
+    let workoutRunning = false;
+    let workoutInterval = null;
+
+    let restSec = 60;
+    let restTotal = 60;
+    let restRunning = false;
+    let restInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = createDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          debt: { ...def.debt, ...(parsed.debt || {}) },
+          profile: { ...def.profile, ...(parsed.profile || {}) },
+          sleepPrefs: { ...def.sleepPrefs, ...(parsed.sleepPrefs || {}) }
+        };
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Gagal menyimpan ke penyimpanan lokal.', 'error');
+      }
+    }
+
+    function getSplitForDate(dateStr, levelId = state.level) {
+      const diff = daysBetween(state.startDate, dateStr);
+      const idx = ((diff % 7) + 7) % 7;
+      const lvl = LEVELS[levelId] || LEVELS[1];
+      return { ...lvl.splits[idx], splitIndex: idx };
+    }
+
+    function evaluateMissedDays() {
+      const today = getLocalDateStr();
+      const diffTotal = daysBetween(state.startDate, today);
+      if (diffTotal <= 0) return;
+
+      let newlyMissed = 0;
+      for (let i = 0; i < diffTotal; i++) {
+        const dStr = addDays(state.startDate, i);
+        const rec = state.history[dStr];
+        const split = getSplitForDate(dStr, (rec && rec.level) || state.level);
+
+        if (!rec) {
+          if (split.isRest) {
+            state.history[dStr] = { status: 'rest', level: state.level, splitTitle: split.title };
+          } else {
+            state.history[dStr] = { status: 'missed', level: state.level, splitTitle: split.title };
+            if (!state.debt.processedMissedDates.includes(dStr)) {
+              state.debt.processedMissedDates.push(dStr);
+              newlyMissed++;
+            }
+          }
+        } else if (rec.status === 'missed' && !state.debt.processedMissedDates.includes(dStr)) {
+          state.debt.processedMissedDates.push(dStr);
+          newlyMissed++;
+        }
+      }
+
+      if (newlyMissed > 0 || state.debt.carryoverTomorrow > 0) {
+        const added = newlyMissed + (state.debt.carryoverTomorrow || 0);
+        state.debt.carryoverTomorrow = 0;
+        // Safety cap: max 2 accumulated penalty units at once to prevent overtraining/injury
+        state.debt.activeUnits = Math.min(2, state.debt.activeUnits + added);
+        state.debt.installmentMode = false;
+        saveState();
+      }
+    }
+
+    function getTodayPenaltyItems() {
+      if (state.debt.activeUnits <= 0) return [];
+      const effectiveMultiplier = state.debt.installmentMode ? 1 : state.debt.activeUnits;
+      const isBeginner = state.level === 1;
+      const items = [];
+      if (isBeginner) {
+        items.push({
+          key: 'pen_cardio',
+          id: 'bw_squat',
+          label: `+${25 * effectiveMultiplier} Bodyweight Squat (Pemula)`,
+          note: effectiveMultiplier > 1 ? 'Akumulasi Safety Cap' : 'Konsekuensi 1 hari bolos'
+        });
+      } else {
+        items.push({
+          key: 'pen_cardio',
+          id: 'burpees',
+          label: `+${15 * effectiveMultiplier} Burpees Tanpa Alat`,
+          note: effectiveMultiplier > 1 ? 'Akumulasi Safety Cap' : 'Konsekuensi 1 hari bolos'
+        });
+      }
+      items.push({
+        key: 'pen_plank',
+        id: isBeginner ? 'knee_plank' : 'full_plank',
+        label: `+${45 * effectiveMultiplier} detik ${isBeginner ? 'Knee Plank' : 'Full Plank'}`,
+        note: 'Bisa dipecah jadi 2–3 set pendek'
+      });
+      return items;
+    }
+
+    function getStats() {
+      const today = getLocalDateStr();
+      const dayNumber = Math.max(1, daysBetween(state.startDate, today) + 1);
+      const dates = Object.keys(state.history).sort();
+
+      // Calculate Best Streak & Current Streak
+      let bestStreak = 0;
+      let running = 0;
+      const totalSpan = Math.max(0, daysBetween(state.startDate, today));
+      for (let i = 0; i <= totalSpan; i++) {
+        const dStr = addDays(state.startDate, i);
+        const rec = state.history[dStr];
+        if (rec && (rec.status === 'completed' || rec.status === 'completed_debt' || rec.status === 'rest')) {
+          running++;
+          if (running > bestStreak) bestStreak = running;
+        } else if (dStr !== today) {
+          running = 0;
+        }
+      }
+
+      // Current streak counts backwards from today (if completed) or yesterday
+      let currentStreak = 0;
+      let cursor = state.history[today] && (state.history[today].status === 'completed' || state.history[today].status === 'completed_debt' || state.history[today].status === 'rest')
+        ? today
+        : addDays(today, -1);
+
+      while (daysBetween(state.startDate, cursor) >= 0) {
+        const rec = state.history[cursor];
+        if (rec && (rec.status === 'completed' || rec.status === 'completed_debt' || rec.status === 'rest')) {
+          currentStreak++;
+          cursor = addDays(cursor, -1);
+        } else {
+          break;
+        }
+      }
+
+      const totalDone = dates.filter(d => ['completed', 'completed_debt'].includes(state.history[d].status)).length;
+      return { dayNumber, currentStreak, bestStreak, totalDone };
+    }
+
+    function ensureDailyProgress(dateStr) {
+      if (!state.dailyProgress[dateStr]) {
+        state.dailyProgress[dateStr] = { warmups: [], main: [], cooldowns: [], penalty: [] };
+      }
+      return state.dailyProgress[dateStr];
+    }
+
+    function ensureNutritionLog(dateStr) {
+      if (!state.nutritionLogs[dateStr]) {
+        state.nutritionLogs[dateStr] = { items: [], water: 0 };
+      }
+      return state.nutritionLogs[dateStr];
+    }
+
+    /* =========================================================================
+       3. AUDIO BEEP (WEB AUDIO API) & TOAST NOTIFICATIONS
+       ========================================================================= */
+    function playBeep(freq = 880, duration = 0.14, count = 1) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        for (let i = 0; i < count; i++) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.22);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.22);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.22 + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.22);
+          osc.stop(ctx.currentTime + i * 0.22 + duration);
+        }
+      } catch (e) { /* Ignore blocked autoplay */ }
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const styles = {
+        success: 'bg-emerald-600 text-white border-emerald-400/40',
+        warn: 'bg-amber-500 text-slate-950 border-amber-300/60',
+        error: 'bg-rose-600 text-white border-rose-400/40',
+        info: 'bg-sky-600 text-white border-sky-400/40'
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs font-semibold flex items-center gap-2 transition-all duration-300 translate-y-0 opacity-100 ${styles[type] || styles.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    /* =========================================================================
+       4. SVG ANIMATED STICKMAN GENERATOR
+       ========================================================================= */
+    function getExerciseSVG(animType) {
+      const floor = `<line x1="20" y1="142" x2="220" y2="142" stroke="currentColor" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/>`;
+      const strokeMain = `stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+      const strokeSec = `stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+      const head = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="10" fill="#10b981"/>`;
+
+      switch (animType) {
+        case 'pushup':
+          return `<svg viewBox="0 0 240 160" class="w-full h-44">${floor}
+            <g class="k-pushup">
+              ${head(56, 86)}
+              <line x1="68" y1="92" x2="176" y2="132" ${strokeMain}/>
+              <polyline points="82,97 72,118 78,139" ${strokeSec}/>
+            </g>
+          </svg>`;
+
+        case 'incline_pushup':
+          return `<svg viewBox="0 0 240 160" class="w-full h-44">${floor}
+            <rect x="28" y="88" width="44" height="54" rx="6" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-opacity="0.3" stroke-width="2"/>
+            <g class="k-incline">
+              ${head(82, 54)}
+              <line x1="92" y1="64" x2="172" y2="138" ${strokeMain}/>
+              <polyline points="104,76 74,84 68,88" ${strokeSec}/>
+            </g>
+          </svg>`;
+
+        case 'squat':
+          return `<svg viewBox="0 0 240 160" class="w-full h-44">${floor}
+            <g class="k-squat">
+              ${head(118, 34)}
+              <line x1="118" y1="46" x2="112" y2="86" ${strokeMain}/>
+              <line x1="116" y1="54" x2="154" y2="62" ${strokeSec}/>
+              <polyline points="112,86 138,108 118,138" ${strokeMain}/>
+            </g>
+          </svg>`;
+
+        case 'plank':
+          return `<svg viewBox="0 0 240 160" class="w-full h-44">${floor}
+            <g class="k-plank">
+              ${head(56, 102)}
+              <line x1="68" y1="108" x2="184" y2="134" ${strokeMain}/>
+              <polyline points="82,112 78,136 58,136" ${strokeSec}/>
+            </g>
+          </svg>`;
+
+        case 'bridge':
+          return `<svg viewBox="0 0 240 160" class="w-full h-44">${floor}
+            ${head(54, 128)}
+            <g class="k-bridge">
+              <polyline points="66,132 126,96 158,106" ${strokeMain}/>
+            </g>
+            <line x1="158" y1="106" x2="168" y2="139" ${strokeSec}/>
+          </svg>`;
+
+        case 'deadbug':
+          return `<svg viewBox="0 0 240 160" class="w-full h-44">${floor}
+            ${head(62, 128)}
+            <line x1="74" y1="132" x2="140" y2="132" ${strokeMain}/>
+            <g class="k-deadbug-a">
+              <line x1="94" y1="130" x2="94" y2="86" ${strokeSec}/>
+            </g>
+            <g class="k-deadbug-b">
+              <polyline points="138,130 144,96 176,96" ${strokeMain}/>
+            </g>
+          </svg>`;
+
+        case 'lunge':
+          return `<svg viewBox="0 0 240 160" class="w-full h-44">${floor}
+            <g class="k-lunge">
+              ${head(120, 34)}
+              <line x1="120" y1="46" x2="120" y2="88" ${strokeMain}/>
+              <polyline points="120,88 154,98 154,136" ${strokeMain}/>
+              <polyline points="120,88 94,116 74,136" ${strokeSec}/>
+              <line x1="120" y1="56" x2="136" y2="78" ${strokeSec}/>
+            </g>
+          </svg>`;
+
+        case 'legraise':
+          return `<svg viewBox="0 0 240 160" class="w-full h-44">${floor}
+            ${head(58, 128)}
+            <line x1="70" y1="132" x2="122" y2="132" ${strokeMain}/>
+            <line x1="88" y1="132" x2="122" y2="136" ${strokeSec}/>
+            <g class="k-legraise">
+              <line x1="122" y1="132" x2="188" y2="124" ${strokeMain}/>
+            </g>
+          </svg>`;
+
+        case 'climber':
+          return `<svg viewBox="0 0 240 160" class="w-full h-44">${floor}
+            ${head(58, 86)}
+            <line x1="68" y1="94" x2="136" y2="112" ${strokeMain}/>
+            <line x1="78" y1="98" x2="72" y2="139" ${strokeSec}/>
+            <g class="k-climber-a">
+              <polyline points="136,112 162,126 184,139" ${strokeMain}/>
+            </g>
+            <g class="k-climber-b">
+              <polyline points="136,112 152,128 172,139" ${strokeSec}/>
+            </g>
+          </svg>`;
+
+        case 'superman':
+          return `<svg viewBox="0 0 240 160" class="w-full h-44">${floor}
+            <line x1="102" y1="134" x2="142" y2="134" ${strokeMain}/>
+            <g class="k-superman-arm">
+              ${head(88, 122)}
+              <line x1="104" y1="132" x2="48" y2="116" ${strokeSec}/>
+            </g>
+            <g class="k-superman-leg">
+              <line x1="142" y1="132" x2="196" y2="120" ${strokeMain}/>
+            </g>
+          </svg>`;
+
+        case 'burpee':
+          return `<svg viewBox="0 0 240 160" class="w-full h-44">${floor}
+            <g class="k-burpee">
+              ${head(120, 44)}
+              <line x1="120" y1="56" x2="120" y2="96" ${strokeMain}/>
+              <polyline points="104,34 120,62 136,34" ${strokeSec}/>
+              <polyline points="108,132 120,96 132,132" ${strokeMain}/>
+            </g>
+          </svg>`;
+
+        case 'pike':
+          return `<svg viewBox="0 0 240 160" class="w-full h-44">${floor}
+            <g class="k-pike">
+              ${head(82, 108)}
+              <polyline points="72,138 92,102 126,64 166,138" ${strokeMain}/>
+              <line x1="92" y1="102" x2="72" y2="138" ${strokeSec}/>
+            </g>
+          </svg>`;
+
+        case 'lsit':
+          return `<svg viewBox="0 0 240 160" class="w-full h-44">${floor}
+            <g class="k-lsit">
+              ${head(96, 54)}
+              <polyline points="96,66 96,112 162,112" ${strokeMain}/>
+              <line x1="96" y1="78" x2="108" y2="138" ${strokeSec}/>
+            </g>
+          </svg>`;
+
+        case 'handstand':
+          return `<svg viewBox="0 0 240 160" class="w-full h-44">${floor}
+            <line x1="158" y1="18" x2="158" y2="142" stroke="currentColor" stroke-opacity="0.28" stroke-width="5"/>
+            <g class="k-handstand">
+              ${head(124, 118)}
+              <line x1="126" y1="106" x2="138" y2="26" ${strokeMain}/>
+              <line x1="126" y1="106" x2="120" y2="140" ${strokeSec}/>
+            </g>
+          </svg>`;
+
+        default:
+          return `<svg viewBox="0 0 240 160" class="w-full h-44">${floor}
+            <g class="k-stretch">
+              ${head(120, 40)}
+              <line x1="120" y1="52" x2="120" y2="96" ${strokeMain}/>
+              <line x1="84" y1="68" x2="156" y2="68" ${strokeSec}/>
+              <polyline points="104,138 120,96 136,138" ${strokeMain}/>
+            </g>
+          </svg>`;
+      }
+    }
+
+    /* =========================================================================
+       5. TAB 1: WORKOUT RENDERER & TIMER LOGIC
+       ========================================================================= */
+    function formatMMSS(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function renderWorkoutTab() {
+      const today = getLocalDateStr();
+      const lvl = LEVELS[state.level];
+      const split = getSplitForDate(today);
+      const stats = getStats();
+      const prog = ensureDailyProgress(today);
+      const todayRec = state.history[today];
+      const isTodayDone = todayRec && ['completed', 'completed_debt'].includes(todayRec.status);
+      const penaltyItems = isTodayDone ? [] : getTodayPenaltyItems();
+
+      const xpProgressPct = Math.min(100, Math.round((state.daysCompletedAtLevel / lvl.minDays) * 100));
+
+      const mainDoneCount = prog.main.length;
+      const mainTotalCount = split.items.length;
+      const penDoneCount = penaltyItems.filter(p => prog.penalty.includes(p.key)).length;
+      const penTotalCount = penaltyItems.length;
+      const canFinishToday = (mainDoneCount >= mainTotalCount) && (penDoneCount >= penTotalCount);
+
+      const container = document.getElementById('tab-workout');
+      container.innerHTML = `
+        <!-- Hero Stats -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="glass glass-card rounded-2xl p-4">
+            <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Program Berjalan</p>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span class="font-mono text-2xl sm:text-3xl font-extrabold text-emerald-500 tabular-nums">Day ${stats.dayNumber}</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">${formatIndoDate(today)}</p>
+          </div>
+
+          <div class="glass glass-card rounded-2xl p-4">
+            <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Current Streak</p>
+            <div class="flex items-baseline gap-1.5 mt-1">
+              <span class="font-mono text-2xl sm:text-3xl font-extrabold text-amber-500 tabular-nums">${stats.currentStreak}</span>
+              <span class="text-xs font-semibold text-slate-500">hari 🔥</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Best Streak: <strong class="text-slate-700 dark:text-slate-200">${stats.bestStreak} hari</strong></p>
+          </div>
+
+          <div class="glass glass-card rounded-2xl p-4">
+            <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Level Saat Ini</p>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-emerald-500/20 text-emerald-500">${lvl.badge}</span>
+              <span class="font-bold text-sm truncate">${lvl.name.split(' ')[0]}</span>
+            </div>
+            <div class="mt-2">
+              <div class="flex justify-between text-[10px] font-semibold text-slate-500 mb-1">
+                <span>${state.daysCompletedAtLevel}/${lvl.minDays} hari</span>
+                <span class="font-mono">${state.xp} XP</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full" style="width:${xpProgressPct}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass glass-card rounded-2xl p-4">
+            <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Status Hari Ini</p>
+            <div class="mt-1.5">
+              ${isTodayDone
+                ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold ${todayRec.status === 'completed_debt' ? 'bg-amber-500/20 text-amber-400' : 'bg-emerald-500/20 text-emerald-400'}">✅ ${todayRec.status === 'completed_debt' ? '100% Lunas + Hutang' : 'Latihan Selesai'}</span>`
+                : split.isRest
+                  ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-500/20 text-sky-400">🧊 Rest Day</span>`
+                  : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500/15 text-rose-400">⏳ Belum Absen</span>`
+              }
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5 truncate">${split.title}</p>
+          </div>
+        </div>
+
+        <!-- Panel Hutang Konsekuensi (Muncul otomatis jika bolos) -->
+        ${penaltyItems.length > 0 ? `
+          <div class="rounded-2xl border-2 border-amber-500/70 bg-amber-500/10 p-4 sm:p-5 space-y-3 shadow-lg shadow-amber-500/10">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider">Peringatan Konsekuensi</span>
+                  <span class="text-xs font-bold text-amber-500">${state.debt.activeUnits >= 2 ? 'Bolos ≥ 2 Hari (Safety Cap Aktif)' : 'Bolos 1 Hari'}</span>
+                </div>
+                <h3 class="font-extrabold text-base mt-1">Hutang Latihan Harus Dilunasi Hari Ini</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                  Absen hari ini baru dianggap <strong>100% Lunas (Kuning/Oranye di kalender)</strong> setelah latihan utama DAN seluruh hutang di bawah ini dicentang.
+                </p>
+              </div>
+              ${state.debt.activeUnits >= 2 ? `
+                <button onclick="toggleInstallmentMode()" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${state.debt.installmentMode ? 'bg-emerald-500 text-white border-emerald-400' : 'border-amber-500/60 text-amber-500 hover:bg-amber-500/20'}">
+                  ${state.debt.installmentMode ? '✓ Mode Cicil 2 Hari Aktif (50% Hari Ini)' : '🛡️ Cicil 2 Hari (Anti Overtraining)'}
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="space-y-2">
+              ${penaltyItems.map(p => {
+                const checked = prog.penalty.includes(p.key);
+                return `
+                  <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/60 dark:bg-slate-900/70 border border-amber-500/30">
+                    <label class="flex items-center gap-3 cursor-pointer flex-1">
+                      <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('penalty', '${p.key}')" class="w-5 h-5 rounded accent-amber-500 cursor-pointer" />
+                      <div>
+                        <p class="text-sm font-bold ${checked ? 'line-through opacity-60' : ''}">${p.label}</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">${p.note}</p>
+                      </div>
+                    </label>
+                    <button onclick="openExerciseModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-500/20 text-amber-600 dark:text-amber-400 hover:bg-amber-500/30 transition shrink-0">
+                      Panduan →
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Workout Timer & Rest Timer Panel -->
+        <div class="glass glass-card rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="font-extrabold text-base flex items-center gap-2">⏱️ Workout & Rest Timer</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Catat durasi sesi & hitung mundur istirahat antar set dengan alarm beep.</p>
+            </div>
+            <button onclick="playBeep(880,0.12,1); showToast('Tes suara beep berhasil!','info')" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-300/50 dark:border-slate-700 hover:bg-slate-200/40 dark:hover:bg-slate-800 transition">
+              🔊 Tes Beep
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Session Stopwatch -->
+            <div class="p-4 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Durasi Sesi Latihan</span>
+                <span id="wt-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full ${workoutRunning ? 'bg-emerald-500/20 text-emerald-500' : 'bg-slate-300/50 dark:bg-slate-800 text-slate-500'}">${workoutRunning ? 'Berjalan' : 'Siap'}</span>
+              </div>
+              <div id="wt-display" class="font-mono text-4xl font-extrabold tracking-tight my-3 tabular-nums text-emerald-500">${formatMMSS(workoutSec)}</div>
+              <div class="flex gap-2">
+                <button onclick="toggleWorkoutTimer()" id="wt-btn" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow">
+                  ${workoutRunning ? '⏸ Jeda Latihan' : (workoutSec > 0 ? '▶ Lanjutkan' : '▶ Mulai Latihan')}
+                </button>
+                <button onclick="resetWorkoutTimer()" class="py-2 px-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-slate-200/60 dark:hover:bg-slate-800 transition">Reset</button>
+              </div>
+            </div>
+
+            <!-- Rest Countdown Timer -->
+            <div id="rt-card" class="p-4 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Rest Timer Antar Set</span>
+                <div class="flex gap-1">
+                  ${[30, 45, 60, 90].map(sec => `
+                    <button onclick="setRestPreset(${sec})" class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold transition ${restTotal === sec ? 'bg-sky-500 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-sky-500/20'}">${sec}s</button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="my-3">
+                <div id="rt-display" class="font-mono text-4xl font-extrabold tracking-tight tabular-nums text-sky-500">${formatMMSS(restSec)}</div>
+                <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 mt-2 overflow-hidden">
+                  <div id="rt-bar" class="h-full bg-sky-500 transition-all duration-300" style="width:${Math.round((restSec / Math.max(1, restTotal)) * 100)}%"></div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="toggleRestTimer()" id="rt-btn" class="flex-1 py-2 px-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition shadow">
+                  ${restRunning ? '⏸ Jeda Istirahat' : '▶ Mulai Istirahat'}
+                </button>
+                <button onclick="resetRestTimer()" class="py-2 px-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-slate-200/60 dark:hover:bg-slate-800 transition">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Program Menu Hari Ini -->
+        <div class="glass glass-card rounded-2xl p-4 sm:p-5 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 dark:border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider ${split.isRest ? 'text-sky-500' : 'text-emerald-500'}">Jadwal Hari Ini • ${lvl.name}</span>
+              <h2 class="text-lg font-extrabold">${split.title}</h2>
+            </div>
+            <span class="text-xs text-slate-500 dark:text-slate-400">💡 Klik nama gerakan untuk animasi & panduan</span>
+          </div>
+
+          <!-- Pemanasan 5 Menit -->
+          ${!split.isRest ? `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-500">1. Pemanasan Dinamis (5 Menit)</h3>
+                <span class="text-[11px] font-mono font-bold text-slate-500">${prog.warmups.length}/${WARMUP_PLAN.length}</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${WARMUP_PLAN.map((w, idx) => {
+                  const ex = EXERCISES[w.id];
+                  const key = `w_${idx}`;
+                  const checked = prog.warmups.includes(key);
+                  return `
+                    <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-100/60 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('warmups', '${key}')" class="w-4 h-4 rounded accent-amber-500 cursor-pointer shrink-0" />
+                        <button onclick="openExerciseModal('${w.id}')" class="text-left min-w-0 group">
+                          <p class="text-xs font-bold truncate group-hover:text-emerald-500 transition ${checked ? 'line-through opacity-55' : ''}">${ex.name}</p>
+                          <p class="text-[11px] text-slate-500">${w.target}</p>
+                        </button>
+                      </div>
+                      <button onclick="openExerciseModal('${w.id}')" class="text-[10px] font-bold text-slate-400 hover:text-emerald-500 shrink-0 px-1.5">Info</button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Latihan Utama / Active Recovery -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider ${split.isRest ? 'text-sky-500' : 'text-emerald-500'}">
+                ${split.isRest ? 'Menu Pemulihan & Stretching (Rest Day)' : '2. Latihan Utama Bodyweight (Wajib)'}
+              </h3>
+              <span class="text-[11px] font-mono font-bold text-slate-500">${mainDoneCount}/${mainTotalCount}</span>
+            </div>
+            <div class="space-y-2.5">
+              ${split.items.map((item, idx) => {
+                const ex = EXERCISES[item.id];
+                const key = `m_${idx}`;
+                const checked = prog.main.includes(key);
+                return `
+                  <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border transition ${checked ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-slate-100/70 dark:bg-slate-900/60 border-slate-200/70 dark:border-slate-800 hover:border-emerald-500/40'}">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('main', '${key}')" class="w-5 h-5 rounded accent-emerald-500 cursor-pointer shrink-0" />
+                      <button onclick="openExerciseModal('${item.id}')" class="text-left min-w-0 group">
+                        <p class="text-sm font-extrabold group-hover:text-emerald-500 transition ${checked ? 'line-through opacity-60' : ''}">${ex.name}</p>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                          <span class="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">${item.target}</span>
+                          <span class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${ex.muscles.slice(0,2).join(' • ')}</span>
+                        </div>
+                      </button>
+                    </div>
+                    <button onclick="openExerciseModal('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200/70 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white transition shrink-0">
+                      Visual 👁️
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Pendinginan 5 Menit -->
+          ${!split.isRest ? `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-500">3. Pendinginan & Stretching (5 Menit)</h3>
+                <span class="text-[11px] font-mono font-bold text-slate-500">${prog.cooldowns.length}/${COOLDOWN_PLAN.length}</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                ${COOLDOWN_PLAN.map((c, idx) => {
+                  const ex = EXERCISES[c.id];
+                  const key = `c_${idx}`;
+                  const checked = prog.cooldowns.includes(key);
+                  return `
+                    <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-100/60 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('cooldowns', '${key}')" class="w-4 h-4 rounded accent-sky-500 cursor-pointer shrink-0" />
+                        <button onclick="openExerciseModal('${c.id}')" class="text-left min-w-0 group">
+                          <p class="text-xs font-bold truncate group-hover:text-sky-500 transition ${checked ? 'line-through opacity-55' : ''}">${ex.name}</p>
+                          <p class="text-[11px] text-slate-500">${c.target}</p>
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Tombol Selesaikan Absen -->
+          <div class="pt-2">
+            ${isTodayDone ? `
+              <div class="p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p class="font-extrabold text-sm text-emerald-600 dark:text-emerald-400">🎉 Absen Hari Ini Sudah Tercatat!</p>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                    Durasi sesi: <strong class="font-mono">${formatMMSS(todayRec.durationSec || 0)}</strong> • Jangan lupa cek tab Nutrisi & Tidur untuk recovery otot.
+                  </p>
+                </div>
+                <button onclick="undoTodayCheckin()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-400/40 hover:bg-slate-200/50 dark:hover:bg-slate-800 transition">Batalkan Absen</button>
+              </div>
+            ` : `
+              <button onclick="completeTodayWorkout()" ${!canFinishToday ? 'disabled' : ''} class="w-full py-3.5 px-5 rounded-xl font-extrabold text-sm transition shadow-lg ${canFinishToday ? 'bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white shadow-emerald-500/25 cursor-pointer' : 'bg-slate-300 dark:bg-slate-800 text-slate-500 cursor-not-allowed'}">
+                ${canFinishToday
+                  ? (penTotalCount > 0 ? '✅ Selesaikan Latihan + Lunasi Hutang Konsekuensi (100%)' : (split.isRest ? '🧊 Catat Absen Rest Day / Pemulihan' : '✅ Selesaikan & Kunci Absen Hari Ini (+' + lvl.xpPerDay + ' XP)'))
+                  : `Centang Semua Latihan Utama (${mainDoneCount}/${mainTotalCount})${penTotalCount > 0 ? ` & Hutang (${penDoneCount}/${penTotalCount})` : ''} Dahulu`
+                }
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleCheck(group, key) {
+      const today = getLocalDateStr();
+      const prog = ensureDailyProgress(today);
+      const arr = prog[group];
+      const idx = arr.indexOf(key);
+      if (idx > -1) arr.splice(idx, 1);
+      else arr.push(key);
+      saveState();
+      renderWorkoutTab();
+    }
+
+    function toggleInstallmentMode() {
+      state.debt.installmentMode = !state.debt.installmentMode;
+      // Clear checked penalties when switching mode to prevent mismatched state
+      const today = getLocalDateStr();
+      ensureDailyProgress(today).penalty = [];
+      saveState();
+      renderWorkoutTab();
+      showToast(state.debt.installmentMode ? 'Mode cicil 2 hari aktif: 50% hari ini, 50% besok.' : 'Mode pelunasan penuh hari ini aktif.', 'info');
+    }
+
+    function completeTodayWorkout() {
+      const today = getLocalDateStr();
+      const lvl = LEVELS[state.level];
+      const split = getSplitForDate(today);
+      const hadDebt = state.debt.activeUnits > 0;
+      const wasInstallment = state.debt.installmentMode;
+
+      if (workoutRunning) toggleWorkoutTimer();
+
+      let status = split.isRest ? 'rest' : 'completed';
+      if (hadDebt) {
+        status = 'completed_debt';
+        if (wasInstallment && state.debt.activeUnits >= 2) {
+          state.debt.activeUnits = 0;
+          state.debt.carryoverTomorrow = 1;
+          state.debt.installmentMode = false;
+        } else {
+          state.debt.activeUnits = 0;
+          state.debt.installmentMode = false;
+        }
+      }
+
+      state.history[today] = {
+        status,
+        level: state.level,
+        splitTitle: split.title,
+        durationSec: workoutSec,
+        debtCleared: hadDebt
+      };
+
+      if (!split.isRest || hadDebt) {
+        state.xp += lvl.xpPerDay + (hadDebt ? 50 : 0);
+        state.daysCompletedAtLevel += 1;
+      } else {
+        state.xp += 40;
+      }
+
+      playBeep(1046, 0.15, 2);
+      saveState();
+      renderAll();
+      showToast(hadDebt ? 'Mantap! Latihan selesai & hutang konsekuensi lunas!' : 'Absen hari ini tersimpan! Konsistensi terjaga.', 'success');
+    }
+
+    function undoTodayCheckin() {
+      const today = getLocalDateStr();
+      const rec = state.history[today];
+      if (!rec) return;
+      const lvl = LEVELS[rec.level || state.level];
+      if (rec.status === 'completed' || rec.status === 'completed_debt') {
+        state.xp = Math.max(0, state.xp - lvl.xpPerDay - (rec.debtCleared ? 50 : 0));
+        state.daysCompletedAtLevel = Math.max(0, state.daysCompletedAtLevel - 1);
+        if (rec.debtCleared) state.debt.activeUnits = Math.max(1, state.debt.activeUnits);
+      } else if (rec.status === 'rest') {
+        state.xp = Math.max(0, state.xp - 40);
+      }
+      delete state.history[today];
+      saveState();
+      renderAll();
+      showToast('Absen hari ini dibatalkan.', 'info');
+    }
+
+    // Timer Functions
+    function toggleWorkoutTimer() {
+      if (workoutRunning) {
+        clearInterval(workoutInterval);
+        workoutRunning = false;
+      } else {
+        workoutRunning = true;
+        workoutInterval = setInterval(() => {
+          workoutSec++;
+          const el = document.getElementById('wt-display');
+          if (el) el.textContent = formatMMSS(workoutSec);
+        }, 1000);
+      }
+      renderWorkoutTab();
+    }
+
+    function resetWorkoutTimer() {
+      clearInterval(workoutInterval);
+      workoutRunning = false;
+      workoutSec = 0;
+      renderWorkoutTab();
+    }
+
+    function setRestPreset(sec) {
+      clearInterval(restInterval);
+      restRunning = false;
+      restTotal = sec;
+      restSec = sec;
+      renderWorkoutTab();
+    }
+
+    function toggleRestTimer() {
+      if (restRunning) {
+        clearInterval(restInterval);
+        restRunning = false;
+        renderWorkoutTab();
+      } else {
+        if (restSec <= 0) restSec = restTotal;
+        restRunning = true;
+        renderWorkoutTab();
+        restInterval = setInterval(() => {
+          restSec--;
+          const disp = document.getElementById('rt-display');
+          const bar = document.getElementById('rt-bar');
+          if (disp) disp.textContent = formatMMSS(Math.max(0, restSec));
+          if (bar) bar.style.width = `${Math.round((Math.max(0, restSec) / Math.max(1, restTotal)) * 100)}%`;
+
+          if (restSec <= 0) {
+            clearInterval(restInterval);
+            restRunning = false;
+            playBeep(960, 0.14, 3);
+            showToast('⏰ Istirahat selesai! Lanjut set berikutnya!', 'warn');
+            const card = document.getElementById('rt-card');
+            if (card) {
+              card.classList.add('timer-alert', 'border-amber-500');
+              setTimeout(() => card.classList.remove('timer-alert', 'border-amber-500'), 3000);
+            }
+            const btn = document.getElementById('rt-btn');
+            if (btn) btn.textContent = '▶ Ulangi Istirahat';
+          }
+        }, 1000);
+      }
+    }
+
+    function resetRestTimer() {
+      clearInterval(restInterval);
+      restRunning = false;
+      restSec = restTotal;
+      renderWorkoutTab();
+    }
+
+    /* =========================================================================
+       6. TAB 2: KALENDER REAL-TIME & SISTEM UPGRADE LEVEL
+       ========================================================================= */
+    function renderCalendarTab() {
+      const today = getLocalDateStr();
+      const stats = getStats();
+      const lvl = LEVELS[state.level];
+      const nextLvl = LEVELS[state.level + 1];
+
+      const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      const firstDay = new Date(calViewYear, calViewMonth, 1);
+      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+      // Monday-first index (0=Sen, 6=Min)
+      const startOffset = (firstDay.getDay() + 6) % 7;
+
+      let cellsHtml = '';
+      for (let i = 0; i < startOffset; i++) {
+        cellsHtml += `<div class="h-11 sm:h-14 rounded-xl"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dStr = `${calViewYear}-${String(calViewMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const rec = state.history[dStr];
+        const isToday = dStr === today;
+        const isFuture = daysBetween(today, dStr) > 0;
+        const isBeforeStart = daysBetween(state.startDate, dStr) < 0;
+        const projectedSplit = !isBeforeStart ? getSplitForDate(dStr) : null;
+
+        let bgClass = 'bg-slate-100/60 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 border-transparent';
+        let dotHtml = '';
+
+        if (rec) {
+          if (rec.status === 'completed') {
+            bgClass = 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border-emerald-500/50 font-extrabold';
+            dotHtml = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>`;
+          } else if (rec.status === 'completed_debt') {
+            bgClass = 'bg-amber-500/25 text-amber-700 dark:text-amber-300 border-amber-500/60 font-extrabold';
+            dotHtml = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>`;
+          } else if (rec.status === 'missed') {
+            bgClass = 'bg-rose-500/20 text-rose-600 dark:text-rose-300 border-rose-500/50 font-extrabold';
+            dotHtml = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>`;
+          } else if (rec.status === 'rest') {
+            bgClass = 'bg-sky-500/20 text-sky-600 dark:text-sky-300 border-sky-500/50 font-bold';
+            dotHtml = `<span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>`;
+          }
+        } else if (!isBeforeStart && projectedSplit && projectedSplit.isRest) {
+          bgClass = 'bg-sky-500/10 text-sky-600/80 dark:text-sky-400/80 border-sky-500/25';
+        }
+
+        const ring = isToday ? 'ring-2 ring-emerald-500 ring-offset-2 ring-offset-white dark:ring-offset-slate-950' : '';
+        cellsHtml += `
+          <button onclick="openDayModal('${dStr}')" class="h-11 sm:h-14 rounded-xl border flex flex-col items-center justify-center gap-0.5 transition hover:scale-[1.04] ${bgClass} ${ring} ${isFuture ? 'opacity-65' : ''}">
+            <span class="font-mono text-xs sm:text-sm">${d}</span>
+            ${dotHtml}
+          </button>
+        `;
+      }
+
+      // Level upgrade checks
+      const checkedCount = lvl.testCriteria.filter((_, i) => state.levelTestChecks[`L${state.level}_${i}`]).length;
+      const meetsDays = state.daysCompletedAtLevel >= lvl.minDays;
+      const meetsTest = checkedCount >= lvl.testCriteria.length;
+      const canAutoUpgrade = nextLvl && meetsDays && meetsTest;
+
+      document.getElementById('tab-calendar').innerHTML = `
+        <!-- Kalender Absensi -->
+        <div class="glass glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold">📅 Kalender Absensi Real-Time</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Day ${stats.dayNumber} • Total Latihan Selesai: <strong>${stats.totalDone} hari</strong></p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="changeCalMonth(-1)" class="w-8 h-8 rounded-lg border border-slate-300 dark:border-slate-700 flex items-center justify-center hover:bg-slate-200/60 dark:hover:bg-slate-800">‹</button>
+              <span class="font-bold text-sm min-w-[130px] text-center">${monthNames[calViewMonth]} ${calViewYear}</span>
+              <button onclick="changeCalMonth(1)" class="w-8 h-8 rounded-lg border border-slate-300 dark:border-slate-700 flex items-center justify-center hover:bg-slate-200/60 dark:hover:bg-slate-800">›</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold text-slate-500 uppercase">
+            <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+          </div>
+          <div class="grid grid-cols-7 gap-1.5">${cellsHtml}</div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap gap-3 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-[11px] font-semibold">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Selesai</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-500"></span> Selesai + Lunas Hutang</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span> Bolos / Lupa</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-500"></span> Rest Day</span>
+          </div>
+        </div>
+
+        <!-- Peta Level & Kenaikan Level -->
+        <div class="glass glass-card rounded-2xl p-4 sm:p-5 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-extrabold">🏆 Progres Level & Tes Kenaikan</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Naik bertahap dari Beginner hingga Master/Hebat secara terukur.</p>
+            </div>
+            <span class="font-mono text-sm font-extrabold px-3 py-1 rounded-xl bg-emerald-500/15 text-emerald-500">${state.xp} Total XP</span>
+          </div>
+
+          <!-- 4 Level Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            ${Object.values(LEVELS).map(item => {
+              const active = item.id === state.level;
+              const unlocked = item.id <= state.level;
+              return `
+                <div class="p-3.5 rounded-xl border transition ${active ? 'border-emerald-500 bg-emerald-500/10' : 'border-slate-200/70 dark:border-slate-800 bg-slate-100/50 dark:bg-slate-900/40'}">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded ${active ? 'bg-emerald-500 text-white' : 'bg-slate-300/60 dark:bg-slate-800 text-slate-500'}">${item.badge}</span>
+                    <span class="text-xs">${active ? '⭐ Aktif' : (unlocked ? '✅ Lulus' : '🔒 Terkunci')}</span>
+                  </div>
+                  <p class="font-extrabold text-sm">${item.name}</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${item.tagline}</p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Syarat Kenaikan Level -->
+          ${nextLvl ? `
+            <div class="p-4 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-extrabold text-sm">Syarat Naik ke Level ${nextLvl.id}: ${nextLvl.name}</h3>
+                  <p class="text-xs text-slate-500">Selesaikan minimal ${lvl.minDays} hari di level saat ini & lolos tes mandiri.</p>
+                </div>
+                <span class="font-mono text-xs font-bold ${meetsDays ? 'text-emerald-500' : 'text-amber-500'}">Hari Latihan: ${state.daysCompletedAtLevel}/${lvl.minDays}</span>
+              </div>
+
+              <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-emerald-500 to-sky-500 rounded-full" style="width:${Math.min(100, Math.round((state.daysCompletedAtLevel / lvl.minDays) * 100))}%"></div>
+              </div>
+
+              <div class="space-y-2">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Tes Kenaikan Level (Centang Mandiri):</p>
+                ${lvl.testCriteria.map((crit, i) => {
+                  const key = `L${state.level}_${i}`;
+                  const checked = !!state.levelTestChecks[key];
+                  return `
+                    <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-white/60 dark:bg-slate-950/50 border border-slate-200/70 dark:border-slate-800 cursor-pointer">
+                      <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleLevelTest('${key}')" class="mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
+                      <span class="text-xs ${checked ? 'line-through opacity-60' : ''}">${crit}</span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button onclick="upgradeLevel(false)" ${!canAutoUpgrade ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl text-xs font-extrabold transition ${canAutoUpgrade ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow' : 'bg-slate-300 dark:bg-slate-800 text-slate-500 cursor-not-allowed'}">
+                  🚀 Naik ke Level ${nextLvl.id} (Syarat Terpenuhi)
+                </button>
+                <button onclick="upgradeLevel(true)" class="px-4 py-2.5 rounded-xl text-xs font-bold border border-sky-500/60 text-sky-600 dark:text-sky-400 hover:bg-sky-500/15 transition">
+                  ⚡ Upgrade Manual (Menu Terlalu Ringan)
+                </button>
+              </div>
+            </div>
+          ` : `
+            <div class="p-4 rounded-xl bg-amber-500/15 border border-amber-500/40 text-center space-y-1">
+              <p class="font-extrabold text-amber-500">👑 Kamu Sudah di Level Tertinggi: Master / Hebat!</p>
+              <p class="text-xs text-slate-600 dark:text-slate-300">Terus pertahankan streak, tambahkan tempo lambat (time under tension), dan sempurnakan Handstand & L-Sit.</p>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function changeCalMonth(delta) {
+      calViewMonth += delta;
+      if (calViewMonth < 0) { calViewMonth = 11; calViewYear--; }
+      if (calViewMonth > 11) { calViewMonth = 0; calViewYear++; }
+      renderCalendarTab();
+    }
+
+    function toggleLevelTest(key) {
+      state.levelTestChecks[key] = !state.levelTestChecks[key];
+      saveState();
+      renderCalendarTab();
+    }
+
+    function upgradeLevel(isManual) {
+      if (state.level >= 4) return;
+      if (isManual && !confirm(`Yakin ingin Upgrade Manual ke Level ${state.level + 1} (${LEVELS[state.level + 1].name})? Pastikan sendi dan teknik sudah siap.`)) return;
+      state.level += 1;
+      state.daysCompletedAtLevel = 0;
+      const today = getLocalDateStr();
+      // Reset unchecked main workout progress for today so new level exercises map cleanly
+      if (!state.history[today]) {
+        state.dailyProgress[today] = { warmups: [], main: [], cooldowns: [], penalty: [] };
+      }
+      playBeep(1174, 0.16, 2);
+      saveState();
+      renderAll();
+      showToast(`Selamat! Naik ke Level ${state.level}: ${LEVELS[state.level].name}!`, 'success');
+    }
+
+    function openDayModal(dateStr) {
+      const rec = state.history[dateStr];
+      const split = daysBetween(state.startDate, dateStr) >= 0 ? getSplitForDate(dateStr, rec ? rec.level : state.level) : null;
+      const statusMap = {
+        completed: { label: 'Latihan Selesai', cls: 'bg-emerald-500/20 text-emerald-500' },
+        completed_debt: { label: 'Selesai + Lunas Hutang', cls: 'bg-amber-500/20 text-amber-500' },
+        missed: { label: 'Bolos / Lupa Absen', cls: 'bg-rose-500/20 text-rose-500' },
+        rest: { label: 'Rest Day (Istirahat)', cls: 'bg-sky-500/20 text-sky-500' }
+      };
+      const st = rec ? statusMap[rec.status] : { label: split ? (split.isRest ? 'Jadwal Rest Day' : 'Belum Tercatat') : 'Sebelum Mulai Program', cls: 'bg-slate-500/20 text-slate-400' };
+
+      document.getElementById('day-modal-body').innerHTML = `
+        <div class="space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold ${st.cls}">${st.label}</span>
+          <h3 class="text-lg font-extrabold">${formatIndoDate(dateStr)}</h3>
+          ${split ? `
+            <div class="p-3.5 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 space-y-1.5 text-xs">
+              <p><span class="text-slate-500">Program:</span> <strong>${rec?.splitTitle || split.title}</strong></p>
+              <p><span class="text-slate-500">Level:</span> <strong>${LEVELS[rec?.level || state.level].name}</strong></p>
+              ${rec?.durationSec ? `<p><span class="text-slate-500">Durasi Sesi:</span> <strong class="font-mono">${formatMMSS(rec.durationSec)}</strong></p>` : ''}
+            </div>
+          ` : `<p class="text-xs text-slate-500">Tanggal ini sebelum tanggal mulai program (${formatIndoDate(state.startDate)}).</p>`}
+        </div>
+      `;
+      const modal = document.getElementById('day-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDayModal() {
+      const modal = document.getElementById('day-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* =========================================================================
+       7. TAB 3: NUTRISI & BUDGET ANAK KOS
+       ========================================================================= */
+    function calcMacroTargets() {
+      const { gender, age, weight, height, goal } = state.profile;
+      const bmr = gender === 'male'
+        ? (10 * weight + 6.25 * height - 5 * age + 5)
+        : (10 * weight + 6.25 * height - 5 * age - 161);
+      const tdee = bmr * 1.45;
+      let targetCal = tdee;
+      let proPerKg = 1.6;
+      if (goal === 'cut') { targetCal = Math.max(1300, tdee - 400); proPerKg = 2.0; }
+      if (goal === 'bulk') { targetCal = tdee + 300; proPerKg = 1.8; }
+
+      const protein = Math.round(weight * proPerKg);
+      const fat = Math.round((targetCal * 0.25) / 9);
+      const carbs = Math.max(50, Math.round((targetCal - (protein * 4 + fat * 9)) / 4));
+      return { cal: Math.round(targetCal), pro: protein, carb: carbs, fat };
+    }
+
+    function renderNutritionTab() {
+      const today = getLocalDateStr();
+      const targets = calcMacroTargets();
+      const log = ensureNutritionLog(today);
+
+      const consumed = log.items.filter(i => i.done).reduce((acc, i) => {
+        acc.cal += i.cal; acc.pro += i.pro; acc.carb += i.carb; acc.fat += i.fat; acc.price += i.price;
+        return acc;
+      }, { cal: 0, pro: 0, carb: 0, fat: 0, price: 0 });
+
+      const plannedTotalPrice = log.items.reduce((s, i) => s + i.price, 0);
+      const calPct = Math.min(100, Math.round((consumed.cal / Math.max(1, targets.cal)) * 100));
+      const proPct = Math.min(100, Math.round((consumed.pro / Math.max(1, targets.pro)) * 100));
+
+      const filteredFoods = FOOD_DB.filter(f => {
+        const matchCat = foodCatFilter === 'Semua' || f.cat === foodCatFilter;
+        const q = foodSearch.trim().toLowerCase();
+        const matchSearch = !q || f.name.toLowerCase().includes(q) || f.place.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const activePlan = MEAL_PLANS[activePlanKey];
+      const planStats = activePlan.meals.reduce((acc, m) => {
+        m.foodIds.forEach(fid => {
+          const f = FOOD_DB.find(x => x.id === fid);
+          if (f) { acc.price += f.price; acc.cal += f.cal; acc.pro += f.pro; }
+        });
+        return acc;
+      }, { price: 0, cal: 0, pro: 0 });
+
+      document.getElementById('tab-nutrition').innerHTML = `
+        <!-- Kalkulator Kalori & Protein -->
+        <div class="glass glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div>
+            <h2 class="text-lg font-extrabold">🍱 Kalkulator Kalori & Protein Anak Kos</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Hitung target harian otomatis sesuai berat badan & tujuan latihanmu.</p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
+            <label class="space-y-1">
+              <span class="font-semibold text-slate-500">Gender</span>
+              <select onchange="updateProfileField('gender', this.value)" class="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300/60 dark:border-slate-700 font-semibold">
+                <option value="male" ${state.profile.gender === 'male' ? 'selected' : ''}>Pria</option>
+                <option value="female" ${state.profile.gender === 'female' ? 'selected' : ''}>Wanita</option>
+              </select>
+            </label>
+            <label class="space-y-1">
+              <span class="font-semibold text-slate-500">Usia (th)</span>
+              <input type="number" min="14" max="80" value="${state.profile.age}" onchange="updateProfileField('age', Number(this.value))" class="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300/60 dark:border-slate-700 font-mono font-bold" />
+            </label>
+            <label class="space-y-1">
+              <span class="font-semibold text-slate-500">Berat (kg)</span>
+              <input type="number" min="35" max="180" value="${state.profile.weight}" onchange="updateProfileField('weight', Number(this.value))" class="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300/60 dark:border-slate-700 font-mono font-bold" />
+            </label>
+            <label class="space-y-1">
+              <span class="font-semibold text-slate-500">Tinggi (cm)</span>
+              <input type="number" min="130" max="220" value="${state.profile.height}" onchange="updateProfileField('height', Number(this.value))" class="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300/60 dark:border-slate-700 font-mono font-bold" />
+            </label>
+            <label class="space-y-1 col-span-2 sm:col-span-1">
+              <span class="font-semibold text-slate-500">Target</span>
+              <select onchange="updateProfileField('goal', this.value)" class="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300/60 dark:border-slate-700 font-semibold">
+                <option value="cut" ${state.profile.goal === 'cut' ? 'selected' : ''}>Turun BB (Cut)</option>
+                <option value="maintain" ${state.profile.goal === 'maintain' ? 'selected' : ''}>Pertahankan</option>
+                <option value="bulk" ${state.profile.goal === 'bulk' ? 'selected' : ''}>Bentuk Otot (Bulk)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+              <p class="text-[11px] font-semibold text-slate-500">Target Kalori</p>
+              <p class="font-mono text-xl font-extrabold text-emerald-500">${targets.cal} <span class="text-xs font-sans">kkal</span></p>
+            </div>
+            <div class="p-3 rounded-xl bg-sky-500/10 border border-sky-500/25">
+              <p class="text-[11px] font-semibold text-slate-500">Target Protein</p>
+              <p class="font-mono text-xl font-extrabold text-sky-500">${targets.pro} <span class="text-xs font-sans">gram</span></p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25">
+              <p class="text-[11px] font-semibold text-slate-500">Karbohidrat</p>
+              <p class="font-mono text-xl font-extrabold text-amber-500">${targets.carb} <span class="text-xs font-sans">gram</span></p>
+            </div>
+            <div class="p-3 rounded-xl bg-violet-500/10 border border-violet-500/25">
+              <p class="text-[11px] font-semibold text-slate-500">Lemak Sehat</p>
+              <p class="font-mono text-xl font-extrabold text-violet-500">${targets.fat} <span class="text-xs font-sans">gram</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checklist Asupan Hari Ini & Tracker Air Minum -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 glass glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-extrabold text-base">✅ Checklist Asupan Hari Ini</h3>
+                <p class="text-xs text-slate-500">Tercerna: <strong class="font-mono text-emerald-500">${Math.round(consumed.cal)}/${targets.cal} kkal</strong> • Protein: <strong class="font-mono text-sky-500">${Math.round(consumed.pro)}/${targets.pro}g</strong></p>
+              </div>
+              <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400">Est. ${formatRupiah(plannedTotalPrice)}</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <div class="flex justify-between text-[10px] font-bold mb-1"><span>Kalori</span><span>${calPct}%</span></div>
+                <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-emerald-500" style="width:${calPct}%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[10px] font-bold mb-1"><span>Protein</span><span>${proPct}%</span></div>
+                <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-sky-500" style="width:${proPct}%"></div></div>
+              </div>
+            </div>
+
+            ${log.items.length === 0 ? `
+              <div class="p-5 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-500">
+                Belum ada makanan dicatat hari ini. Klik <strong>"Terapkan Paket"</strong> di bawah atau tambah dari Database Makanan Kos.
+              </div>
+            ` : `
+              <div class="space-y-2 max-h-64 overflow-y-auto pr-1">
+                ${log.items.map(item => `
+                  <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
+                    <label class="flex items-center gap-2.5 cursor-pointer min-w-0 flex-1">
+                      <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleFoodLogItem('${item.uid}')" class="w-4 h-4 rounded accent-emerald-500 shrink-0" />
+                      <div class="min-w-0">
+                        <p class="text-xs font-bold truncate ${item.done ? 'line-through opacity-55' : ''}">${item.slot ? `[${item.slot}] ` : ''}${item.name}</p>
+                        <p class="text-[11px] text-slate-500 font-mono">${item.cal} kkal • P:${item.pro}g • ${formatRupiah(item.price)}</p>
+                      </div>
+                    </label>
+                    <button onclick="removeFoodLogItem('${item.uid}')" class="text-xs text-rose-500 hover:bg-rose-500/15 w-7 h-7 rounded-lg shrink-0">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="flex justify-end">
+                <button onclick="clearTodayFoodLog()" class="text-[11px] font-semibold text-rose-500 hover:underline">Hapus Semua Daftar Hari Ini</button>
+              </div>
+            `}
+          </div>
+
+          <!-- Water Tracker -->
+          <div class="glass glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-extrabold text-base">💧 Tracker Air Minum</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Target minimal 8 gelas (~2.4–3 Liter/hari) agar otot tidak kram.</p>
+            </div>
+            <div class="text-center py-2">
+              <span class="font-mono text-4xl font-extrabold text-sky-500">${log.water}</span>
+              <span class="text-sm font-bold text-slate-500"> / 8 Gelas</span>
+              <p class="text-xs font-mono text-slate-500 mt-1">≈ ${(log.water * 0.3).toFixed(1)} Liter</p>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              ${Array.from({ length: 8 }, (_, idx) => {
+                const filled = idx < log.water;
+                return `
+                  <button onclick="setWaterCount(${idx + 1 === log.water ? idx : idx + 1})" class="h-10 rounded-xl border font-bold text-base transition ${filled ? 'bg-sky-500/25 border-sky-500 text-sky-400 scale-100' : 'bg-slate-100/60 dark:bg-slate-900/50 border-slate-300/50 dark:border-slate-800 opacity-50 hover:opacity-100'}">
+                    💧
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="flex gap-2">
+              <button onclick="setWaterCount(Math.max(0, ${log.water} - 1))" class="flex-1 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold">-1</button>
+              <button onclick="setWaterCount(Math.min(12, ${log.water} + 1))" class="flex-1 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">+1 Gelas</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rekomendasi Paket Menu Harian -->
+        <div class="glass glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-base">🍽️ Rekomendasi Paket Menu Harian Anak Kos</h3>
+              <p class="text-xs text-slate-500">Pilih sesuai budget harianmu, lalu terapkan langsung ke checklist.</p>
+            </div>
+            <div class="flex gap-1.5 bg-slate-200/70 dark:bg-slate-900 p-1 rounded-xl">
+              <button onclick="switchMealPlan('hemat')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${activePlanKey === 'hemat' ? 'bg-emerald-600 text-white shadow' : 'text-slate-600 dark:text-slate-400'}">Hemat (25–35rb)</button>
+              <button onclick="switchMealPlan('optimal')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${activePlanKey === 'optimal' ? 'bg-emerald-600 text-white shadow' : 'text-slate-600 dark:text-slate-400'}">Optimal (45–60rb)</button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="font-extrabold text-sm">${activePlan.title} <span class="text-emerald-500 font-mono">(${activePlan.budgetRange})</span></p>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">${activePlan.desc}</p>
+              <p class="text-xs font-mono font-bold mt-1.5 text-slate-700 dark:text-slate-200">
+                Total: ${formatRupiah(planStats.price)} • ${Math.round(planStats.cal)} kkal • ${Math.round(planStats.pro)}g Protein
+              </p>
+            </div>
+            <button onclick="applyMealPlan('${activePlanKey}')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow transition">
+              + Terapkan ke Checklist Hari Ini
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            ${activePlan.meals.map(m => {
+              const foods = m.foodIds.map(id => FOOD_DB.find(x => x.id === id)).filter(Boolean);
+              const subPrice = foods.reduce((s, f) => s + f.price, 0);
+              const subPro = foods.reduce((s, f) => s + f.pro, 0);
+              return `
+                <div class="p-3.5 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 flex flex-col justify-between space-y-2">
+                  <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-500">${m.slot}</span>
+                    <ul class="mt-1.5 space-y-1 text-xs">
+                      ${foods.map(f => `<li class="flex justify-between gap-1"><span>• ${f.name}</span></li>`).join('')}
+                    </ul>
+                  </div>
+                  <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 flex justify-between text-[11px] font-mono font-bold text-slate-500">
+                    <span>${formatRupiah(subPrice)}</span>
+                    <span class="text-sky-500">${Math.round(subPro)}g Prot</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- Database Makanan Sehat Praktis Indonesia -->
+        <div class="glass glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-base">🛒 Database Makanan Sehat Anak Kos</h3>
+              <p class="text-xs text-slate-500">Harga estimasi, tempat beli, kalori, dan makro lengkap.</p>
+            </div>
+            <input type="text" value="${foodSearch}" oninput="foodSearch = this.value; renderNutritionTab()" placeholder="Cari makanan / warteg / indomaret..." class="w-full sm:w-64 px-3 py-2 rounded-xl text-xs bg-slate-100 dark:bg-slate-900 border border-slate-300/60 dark:border-slate-700" />
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            ${['Semua', 'Protein', 'Karbo', 'Sayur', 'Buah/Camilan'].map(cat => `
+              <button onclick="foodCatFilter='${cat}'; renderNutritionTab()" class="px-3 py-1 rounded-lg text-xs font-bold transition ${foodCatFilter === cat ? 'bg-emerald-600 text-white' : 'bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${cat}</button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${filteredFoods.map(f => `
+              <div class="p-3.5 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 flex flex-col justify-between gap-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <p class="font-extrabold text-sm">${f.name}</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">📍 ${f.place}</p>
+                  </div>
+                  <span class="font-mono text-xs font-extrabold text-amber-600 dark:text-amber-400 bg-amber-500/15 px-2 py-1 rounded-lg shrink-0">${formatRupiah(f.price)}</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/60 dark:border-slate-800">
+                  <div class="flex flex-wrap gap-1.5 text-[11px] font-mono font-bold">
+                    <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">${f.cal} kkal</span>
+                    <span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-600 dark:text-sky-400">P ${f.pro}g</span>
+                    <span class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">K ${f.carb}g</span>
+                    <span class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">L ${f.fat}g</span>
+                  </div>
+                  <button onclick="addFoodToToday('${f.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shrink-0 transition">+ Catat</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateProfileField(field, val) {
+      if (['age', 'weight', 'height'].includes(field) && (isNaN(val) || val <= 0)) return;
+      state.profile[field] = val;
+      saveState();
+      renderNutritionTab();
+      if (currentTab === 'settings') renderSettingsTab();
+    }
+
+    function addFoodToToday(foodId, slot = '') {
+      const f = FOOD_DB.find(x => x.id === foodId);
+      if (!f) return;
+      const today = getLocalDateStr();
+      const log = ensureNutritionLog(today);
+      log.items.push({
+        uid: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name: f.name,
+        price: f.price,
+        cal: f.cal,
+        pro: f.pro,
+        carb: f.carb,
+        fat: f.fat,
+        slot,
+        done: false
+      });
+      saveState();
+      renderNutritionTab();
+      showToast(`${f.name} ditambahkan ke checklist hari ini.`, 'success');
+    }
+
+    function toggleFoodLogItem(uid) {
+      const log = ensureNutritionLog(getLocalDateStr());
+      const item = log.items.find(i => i.uid === uid);
+      if (item) item.done = !item.done;
+      saveState();
+      renderNutritionTab();
+    }
+
+    function removeFoodLogItem(uid) {
+      const log = ensureNutritionLog(getLocalDateStr());
+      log.items = log.items.filter(i => i.uid !== uid);
+      saveState();
+      renderNutritionTab();
+    }
+
+    function clearTodayFoodLog() {
+      const log = ensureNutritionLog(getLocalDateStr());
+      log.items = [];
+      saveState();
+      renderNutritionTab();
+    }
+
+    function setWaterCount(count) {
+      const log = ensureNutritionLog(getLocalDateStr());
+      log.water = Math.max(0, Math.min(12, count));
+      saveState();
+      renderNutritionTab();
+      if (log.water === 8) showToast('💧 Target 8 gelas air minum tercapai!', 'success');
+    }
+
+    function switchMealPlan(key) {
+      activePlanKey = key;
+      renderNutritionTab();
+    }
+
+    function applyMealPlan(key) {
+      const plan = MEAL_PLANS[key];
+      if (!plan) return;
+      const today = getLocalDateStr();
+      const log = ensureNutritionLog(today);
+      if (log.items.length > 0 && !confirm('Tambahkan menu paket ini ke checklist asupan hari ini?')) return;
+      plan.meals.forEach(m => {
+        m.foodIds.forEach(fid => {
+          const f = FOOD_DB.find(x => x.id === fid);
+          if (f) {
+            log.items.push({
+              uid: Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+              name: f.name, price: f.price, cal: f.cal, pro: f.pro, carb: f.carb, fat: f.fat,
+              slot: m.slot, done: false
+            });
+          }
+        });
+      });
+      saveState();
+      renderNutritionTab();
+      showToast(`${plan.title} diterapkan ke checklist hari ini!`, 'success');
+    }
+
+    /* =========================================================================
+       8. TAB 4: TIDUR & RECOVERY (90-MIN CYCLES + LOG MINGGUAN)
+       ========================================================================= */
+    function minsToHHMM(totalMins) {
+      const m = ((totalMins % 1440) + 1440) % 1440;
+      return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    }
+
+    function hhmmToMins(str) {
+      const [h, m] = (str || '05:30').split(':').map(Number);
+      return (h * 60) + m;
+    }
+
+    function renderSleepTab() {
+      const wakeStr = state.sleepPrefs.wakeTime || '05:30';
+      const wakeMins = hhmmToMins(wakeStr);
+      const latency = 15; // 15 menit rata-rata untuk tertidur
+
+      const options = [
+        { cycles: 6, hrs: '9 jam', label: 'Recovery Maksimal', badge: 'bg-violet-500/20 text-violet-400', mins: wakeMins - (6 * 90 + latency) },
+        { cycles: 5, hrs: '7.5 jam', label: 'Ideal (Rekomendasi)', badge: 'bg-emerald-500/20 text-emerald-500', mins: wakeMins - (5 * 90 + latency), best: true },
+        { cycles: 4, hrs: '6 jam', label: 'Minimal Harian', badge: 'bg-amber-500/20 text-amber-500', mins: wakeMins - (4 * 90 + latency) },
+        { cycles: 3, hrs: '4.5 jam', label: 'Darurat / Kurang Ideal', badge: 'bg-rose-500/20 text-rose-400', mins: wakeMins - (3 * 90 + latency) }
+      ];
+
+      const idealBedMins = options[1].mins; // 5 siklus (7.5 jam)
+      const windDown = [
+        { time: minsToHHMM(idealBedMins - 480), title: 'Batas Terakhir Kafein', desc: 'Stop kopi, teh pekat, atau minuman berenergi agar adenosin tidak terhambat.', icon: '☕' },
+        { time: minsToHHMM(idealBedMins - 180), title: 'Batas Makan Berat & Latihan Intens', desc: 'Hindari makan besar atau latihan HIIT agar detak jantung & pencernaan sempat tenang.', icon: '🍽️' },
+        { time: minsToHHMM(idealBedMins - 60), title: 'Stop Layar HP / Blue Light', desc: 'Aktifkan mode malam / simpan HP, redupkan lampu kamar kos, siapkan baju besok.', icon: '📵' },
+        { time: minsToHHMM(idealBedMins), title: 'Naik ke Kasur & Relaksasi 4-7-8', desc: 'Tarik napas 4 detik, tahan 7 detik, hembuskan 8 detik dalam kondisi kamar gelap.', icon: '🛌' }
+      ];
+
+      // Weekly stats (last 7 logs)
+      const recentLogs = [...state.sleepLogs].sort((a, b) => a.date.localeCompare(b.date)).slice(-7);
+      const avgHrs = recentLogs.length ? (recentLogs.reduce((s, l) => s + l.durationHrs, 0) / recentLogs.length).toFixed(1) : '0.0';
+      const avgQual = recentLogs.length ? (recentLogs.reduce((s, l) => s + l.quality, 0) / recentLogs.length).toFixed(1) : '0.0';
+
+      document.getElementById('tab-sleep').innerHTML = `
+        <!-- Penjelasan Recovery -->
+        <div class="glass glass-card rounded-2xl p-4 sm:p-5 border-l-4 border-l-indigo-500 space-y-1.5">
+          <h2 class="text-lg font-extrabold">🌙 Kenapa Tidur Menentukan Hasil Otot?</h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Latihan calisthenics merangsang serat otot, tetapi <strong>otot tumbuh dan pulih saat kamu tidur lelap</strong> (pelepasan <em>Human Growth Hormone</em>). Targetkan <strong>7–8 jam per malam</strong> dengan waktu mulai tidur optimal pukul <strong>21.30 – 23.00 WIB</strong>.
+          </p>
+        </div>
+
+        <!-- Kalkulator Siklus Tidur 90 Menit -->
+        <div class="glass glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-base">⏰ Kalkulator Jam Tidur (Siklus 90 Menit)</h3>
+              <p class="text-xs text-slate-500">Bangun di akhir siklus tidur agar tidak pusing (termasuk estimasi 15 menit untuk tertidur).</p>
+            </div>
+            <label class="flex items-center gap-2 bg-slate-100 dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-300/60 dark:border-slate-700">
+              <span class="text-xs font-bold text-slate-500">Jam Bangun (WIB):</span>
+              <input type="time" value="${wakeStr}" onchange="updateWakeTime(this.value)" class="bg-transparent font-mono font-extrabold text-sm text-emerald-500 focus:outline-none" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            ${options.map(o => `
+              <div class="p-3.5 rounded-xl border transition ${o.best ? 'bg-emerald-500/12 border-emerald-500 shadow-md shadow-emerald-500/10' : 'bg-slate-100/70 dark:bg-slate-900/60 border-slate-200/70 dark:border-slate-800'}">
+                <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-md ${o.badge}">${o.label}</span>
+                <p class="font-mono text-2xl font-extrabold mt-2 tabular-nums">${minsToHHMM(o.mins)} <span class="text-xs font-sans font-semibold text-slate-500">WIB</span></p>
+                <p class="text-[11px] text-slate-500 mt-1">${o.cycles} Siklus • <strong>${o.hrs}</strong> tidur</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Timeline Wind-Down & Tips Kamar Kos -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="glass glass-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <h3 class="font-extrabold text-base">📉 Timeline Persiapan Tidur (Wind-Down)</h3>
+            <p class="text-xs text-slate-500">Disesuaikan otomatis untuk jam tidur ideal <strong>${minsToHHMM(idealBedMins)} WIB</strong>:</p>
+            <div class="space-y-3">
+              ${windDown.map(w => `
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
+                  <div class="px-2.5 py-1.5 rounded-lg bg-indigo-500/15 text-indigo-500 font-mono text-xs font-extrabold shrink-0">${w.time}</div>
+                  <div>
+                    <p class="text-xs font-extrabold">${w.icon} ${w.title}</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${w.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="glass glass-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <h3 class="font-extrabold text-base">🏠 Tips Tidur Berkualitas di Kamar Kos</h3>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
+                <p class="font-bold text-emerald-500">❄️ Suhu Ruangan Sejuk (22–25°C)</p>
+                <p class="text-slate-600 dark:text-slate-300 mt-0.5">Jika pakai kipas angin, arahkan memantul ke dinding (bukan langsung ke wajah) atau buka ventilasi sore hari agar kamar tidak pengap.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
+                <p class="font-bold text-sky-500">🌑 Pencahayaan Gelap Total</p>
+                <p class="text-slate-600 dark:text-slate-300 mt-0.5">Matikan lampu utama dan tutup lampu LED charger/router. Jika cahaya luar menembus jendela kos, gunakan masker mata (sleep mask).</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
+                <p class="font-bold text-amber-500">🦴 Posisi Tidur Ramah Punggung</p>
+                <p class="text-slate-600 dark:text-slate-300 mt-0.5">Tidur telentang dengan guling tipis di bawah lutut, atau miring dengan guling di antara lutut untuk menjaga tulang belakang netral pasca-latihan.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
+                <p class="font-bold text-violet-500">🔇 Redam Kebisingan Kos</p>
+                <p class="text-slate-600 dark:text-slate-300 mt-0.5">Gunakan suara hujan/white noise pelan atau earplug busa jika lingkungan kos masih ramai di malam hari.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Log Tidur Harian & Statistik Mingguan -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="glass glass-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <h3 class="font-extrabold text-base">📝 Catat Log Tidur Semalam</h3>
+            <form onsubmit="saveSleepLog(event)" class="space-y-3 text-xs">
+              <div class="grid grid-cols-3 gap-2">
+                <label class="space-y-1">
+                  <span class="font-semibold text-slate-500">Tanggal</span>
+                  <input id="sl-date" type="date" value="${getLocalDateStr()}" required class="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300/60 dark:border-slate-700 font-mono" />
+                </label>
+                <label class="space-y-1">
+                  <span class="font-semibold text-slate-500">Jam Tidur</span>
+                  <input id="sl-bed" type="time" value="${minsToHHMM(idealBedMins)}" required class="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300/60 dark:border-slate-700 font-mono" />
+                </label>
+                <label class="space-y-1">
+                  <span class="font-semibold text-slate-500">Jam Bangun</span>
+                  <input id="sl-wake" type="time" value="${wakeStr}" required class="w-full px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300/60 dark:border-slate-700 font-mono" />
+                </label>
+              </div>
+              <label class="block space-y-1">
+                <span class="font-semibold text-slate-500">Kualitas Bangun Tidur</span>
+                <select id="sl-qual" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300/60 dark:border-slate-700 font-semibold">
+                  <option value="5">⭐⭐⭐⭐⭐ Sangat Segar & Bertenaga</option>
+                  <option value="4" selected>⭐⭐⭐⭐ Segar & Cukup Pulih</option>
+                  <option value="3">⭐⭐⭐ Biasa Saja</option>
+                  <option value="2">⭐⭐ Masih Mengantuk</option>
+                  <option value="1">⭐ Lelah / Kurang Tidur</option>
+                </select>
+              </label>
+              <label class="block space-y-1">
+                <span class="font-semibold text-slate-500">Catatan Singkat (Opsional)</span>
+                <input id="sl-note" type="text" placeholder="Contoh: Bangun sebelum alarm, punggung terasa rileks" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300/60 dark:border-slate-700" />
+              </label>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold transition shadow">Simpan Log Tidur</button>
+            </form>
+          </div>
+
+          <div class="glass glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-base">📊 Statistik Tidur (7 Log Terakhir)</h3>
+              <div class="text-right text-[11px]">
+                <span class="font-mono font-extrabold text-indigo-400">${avgHrs} jam</span> avg •
+                <span class="font-mono font-extrabold text-amber-400">★ ${avgQual}</span>
+              </div>
+            </div>
+
+            ${recentLogs.length === 0 ? `
+              <div class="h-40 flex items-center justify-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500">
+                Belum ada catatan tidur. Simpan log tidur pertamamu di samping.
+              </div>
+            ` : `
+              <!-- Bar Chart -->
+              <div class="h-36 flex items-end justify-around gap-2 px-2 pt-4 pb-1 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
+                ${recentLogs.map(l => {
+                  const pct = Math.min(100, Math.round((l.durationHrs / 10) * 100));
+                  const barColor = l.durationHrs >= 7 ? 'bg-emerald-500' : (l.durationHrs >= 6 ? 'bg-amber-500' : 'bg-rose-500');
+                  return `
+                    <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                      <span class="text-[10px] font-mono font-bold">${l.durationHrs}j</span>
+                      <div class="w-full max-w-[32px] rounded-t-lg ${barColor} transition-all" style="height:${Math.max(12, pct)}%"></div>
+                      <span class="text-[10px] text-slate-500 font-mono">${l.date.slice(5)}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="space-y-1.5 max-h-36 overflow-y-auto">
+                ${[...recentLogs].reverse().map(l => `
+                  <div class="flex items-center justify-between text-xs p-2 rounded-lg bg-slate-100/60 dark:bg-slate-900/50">
+                    <div>
+                      <span class="font-mono font-bold">${l.date}</span>
+                      <span class="text-slate-500 ml-1.5">${l.bedTime}–${l.wakeTime} (${l.durationHrs}j)</span>
+                      ${l.note ? `<p class="text-[10px] text-slate-400">${l.note}</p>` : ''}
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-amber-400 text-[11px]">${'★'.repeat(l.quality)}</span>
+                      <button onclick="deleteSleepLog('${l.date}')" class="text-rose-500 hover:underline text-[11px]">✕</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateWakeTime(val) {
+      if (!val) return;
+      state.sleepPrefs.wakeTime = val;
+      saveState();
+      renderSleepTab();
+    }
+
+    function saveSleepLog(e) {
+      e.preventDefault();
+      const date = document.getElementById('sl-date').value;
+      const bedTime = document.getElementById('sl-bed').value;
+      const wakeTime = document.getElementById('sl-wake').value;
+      const quality = Number(document.getElementById('sl-qual').value);
+      const note = document.getElementById('sl-note').value.trim();
+
+      let diffMins = hhmmToMins(wakeTime) - hhmmToMins(bedTime);
+      if (diffMins <= 0) diffMins += 1440;
+      const durationHrs = Number((diffMins / 60).toFixed(1));
+
+      state.sleepLogs = state.sleepLogs.filter(l => l.date !== date);
+      state.sleepLogs.push({ date, bedTime, wakeTime, durationHrs, quality, note });
+      saveState();
+      renderSleepTab();
+      showToast(`Log tidur ${durationHrs} jam tersimpan!`, 'success');
+    }
+
+    function deleteSleepLog(date) {
+      state.sleepLogs = state.sleepLogs.filter(l => l.date !== date);
+      saveState();
+      renderSleepTab();
+    }
+
+    /* =========================================================================
+       9. TAB 5: PENGATURAN, EXPORT/IMPORT JSON & DEMO SIMULASI
+       ========================================================================= */
+    function renderSettingsTab() {
+      document.getElementById('tab-settings').innerHTML = `
+        <div class="glass glass-card rounded-2xl p-4 sm:p-5 space-y-5">
+          <div>
+            <h2 class="text-lg font-extrabold">⚙️ Pengaturan, Profil & Backup Data</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Semua progres tersimpan otomatis di browser (localStorage). Export JSON secara berkala agar aman.</p>
+          </div>
+
+          <!-- Atur Level & Tanggal Mulai -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 space-y-2.5">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-500">Pilih Level Manual</p>
+              <select onchange="setManualLevel(Number(this.value))" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-bold">
+                ${Object.values(LEVELS).map(l => `<option value="${l.id}" ${state.level === l.id ? 'selected' : ''}>Level ${l.id} — ${l.name}</option>`).join('')}
+              </select>
+              <p class="text-[11px] text-slate-500">Ubah level kapan saja jika ingin menyesuaikan tingkat kesulitan latihan.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 space-y-2.5">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-sky-500">Tanggal Mulai Program (Day 1)</p>
+              <input type="date" value="${state.startDate}" max="${getLocalDateStr()}" onchange="updateStartDate(this.value)" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold" />
+              <p class="text-[11px] text-slate-500">Menentukan hitungan Day Counter dan jadwal split mingguan.</p>
+            </div>
+          </div>
+
+          <!-- Export & Import JSON -->
+          <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-3">
+            <div>
+              <h3 class="font-extrabold text-sm">💾 Backup & Restore Data (JSON)</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Pindahkan progres latihan, absensi kalender, catatan makan, dan log tidur antar HP/laptop.</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="exportDataJSON()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow transition">
+                ⬇️ Export Data (.json)
+              </button>
+              <label class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold shadow transition cursor-pointer">
+                ⬆️ Import Data (.json)
+                <input type="file" accept="application/json,.json" onchange="importDataJSON(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Simulasi Konsekuensi (Untuk Pengujian Instan) -->
+          <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2.5">
+            <h3 class="font-extrabold text-sm text-amber-600 dark:text-amber-400">🧪 Uji Fitur Hutang Konsekuensi</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Ingin langsung melihat cara kerja deteksi bolos, panel hutang latihan, dan mode cicil 2 hari tanpa menunggu besok?</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="simulateMissedDay(1)" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">Simulasikan Bolos 1 Hari</button>
+              <button onclick="simulateMissedDay(2)" class="px-3 py-2 rounded-xl border border-amber-500 text-amber-600 dark:text-amber-400 hover:bg-amber-500/15 text-xs font-bold transition">Simulasikan Bolos 2 Hari (Safety Cap)</button>
+            </div>
+          </div>
+
+          <!-- Danger Zone -->
+          <div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-sm text-rose-500">🗑️ Reset Seluruh Data</h3>
+              <p class="text-xs text-slate-500">Hapus semua riwayat absensi, XP, nutrisi, dan tidur kembali ke Day 1.</p>
+            </div>
+            <button onclick="resetAllData()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition">Reset Aplikasi</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function setManualLevel(newLvl) {
+      if (!LEVELS[newLvl]) return;
+      state.level = newLvl;
+      state.daysCompletedAtLevel = 0;
+      const today = getLocalDateStr();
+      if (!state.history[today]) {
+        state.dailyProgress[today] = { warmups: [], main: [], cooldowns: [], penalty: [] };
+      }
+      saveState();
+      renderAll();
+      showToast(`Level diubah ke Level ${newLvl}: ${LEVELS[newLvl].name}`, 'info');
+    }
+
+    function updateStartDate(newDate) {
+      if (!newDate) return;
+      state.startDate = newDate;
+      saveState();
+      evaluateMissedDays();
+      renderAll();
+      showToast('Tanggal mulai program diperbarui.', 'info');
+    }
+
+    function simulateMissedDay(daysCount) {
+      const today = getLocalDateStr();
+      const targetStart = addDays(today, -daysCount);
+      if (daysBetween(state.startDate, targetStart) < 0) {
+        state.startDate = targetStart;
+      }
+      for (let i = 1; i <= daysCount; i++) {
+        const dStr = addDays(today, -i);
+        state.history[dStr] = { status: 'missed', level: state.level, splitTitle: 'Latihan Terlewat' };
+        if (!state.debt.processedMissedDates.includes(dStr)) {
+          state.debt.processedMissedDates.push(dStr);
+        }
+      }
+      state.debt.activeUnits = Math.min(2, daysCount);
+      state.debt.installmentMode = false;
+      delete state.history[today];
+      ensureDailyProgress(today).penalty = [];
+      saveState();
+      switchTab('workout');
+      renderAll();
+      showToast(`Simulasi bolos ${daysCount} hari aktif! Cek panel Hutang Konsekuensi.`, 'warn');
+    }
+
+    function exportDataJSON() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `home-kos-calisthenics-backup-${getLocalDateStr()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('File backup JSON berhasil diunduh!', 'success');
+    }
+
+    function importDataJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const parsed = JSON.parse(evt.target.result);
+          if (!parsed || typeof parsed !== 'object' || !parsed.startDate || !parsed.profile) {
+            throw new Error('Format tidak valid');
+          }
+          const def = createDefaultState();
+          state = {
+            ...def,
+            ...parsed,
+            debt: { ...def.debt, ...(parsed.debt || {}) },
+            profile: { ...def.profile, ...(parsed.profile || {}) },
+            sleepPrefs: { ...def.sleepPrefs, ...(parsed.sleepPrefs || {}) }
+          };
+          saveState();
+          applyTheme();
+          evaluateMissedDays();
+          renderAll();
+          showToast('Data berhasil di-import & dipulihkan!', 'success');
+        } catch (err) {
+          showToast('File JSON tidak valid atau rusak.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function resetAllData() {
+      if (!confirm('Yakin hapus SEMUA data progres, kalender, nutrisi, dan tidur? Tindakan ini tidak bisa dibatalkan.')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = createDefaultState();
+      workoutSec = 0;
+      clearInterval(workoutInterval);
+      workoutRunning = false;
+      saveState();
+      applyTheme();
+      renderAll();
+      showToast('Semua data telah direset ke awal.', 'info');
+    }
+
+    /* =========================================================================
+       10. EXERCISE GUIDE MODAL (ANIMASI STICKMAN + YOUTUBE + FORM)
+       ========================================================================= */
+    function openExerciseModal(exId) {
+      const ex = EXERCISES[exId];
+      if (!ex) return;
+      const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.ytQuery || ex.name + ' proper form')}`;
+
+      document.getElementById('exercise-modal-body').innerHTML = `
+        <div class="space-y-4">
+          <div class="pr-8">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-500">
+              ${ex.level === 0 ? 'Pemanasan / Pendinginan' : 'Level ' + ex.level}
+            </span>
+            <h3 class="text-xl font-extrabold mt-1">${ex.name}</h3>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              ${ex.muscles.map(m => `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">🎯 ${m}</span>`).join('')}
+            </div>
+          </div>
+
+          <!-- Visual Animasi Gerakan -->
+          <div class="rounded-2xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-3">
+            <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 mb-1">
+              <span>Simulasi Posisi Awal ↔ Akhir</span>
+              <button onclick="toggleAnimPause(this)" class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">⏸ Jeda Animasi</button>
+            </div>
+            <div id="modal-anim-stage" class="anim-stage flex items-center justify-center">
+              ${getExerciseSVG(ex.animType)}
+            </div>
+          </div>
+
+          <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shadow transition">
+            ▶ Lihat Video Tutorial (YouTube) ↗
+          </a>
+
+          <!-- Langkah Eksekusi -->
+          <div class="space-y-2">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-500">Langkah-Langkah Eksekusi</h4>
+            <ol class="space-y-1.5 text-xs text-slate-700 dark:text-slate-200 list-decimal list-inside leading-relaxed">
+              ${ex.steps.map(s => `<li>${s}</li>`).join('')}
+            </ol>
+          </div>
+
+          <!-- Tips Napas & Kesalahan Umum -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-sky-500/10 border border-sky-500/25">
+              <p class="font-extrabold text-sky-500 mb-1">🌬️ Tips Pernapasan</p>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">${ex.breathing}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25">
+              <p class="font-extrabold text-rose-500 mb-1">⚠️ Hindari Kesalahan Ini</p>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">${ex.mistakes}</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('exercise-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function toggleAnimPause(btn) {
+      const stage = document.getElementById('modal-anim-stage');
+      if (!stage) return;
+      const paused = stage.classList.toggle('anim-paused');
+      btn.textContent = paused ? '▶ Lanjut Animasi' : '⏸ Jeda Animasi';
+    }
+
+    function closeExerciseModal() {
+      const modal = document.getElementById('exercise-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* =========================================================================
+       11. NAVIGASI, TEMA DARK/LIGHT & INITIALIZATION
+       ========================================================================= */
+    function applyTheme() {
+      const html = document.documentElement;
+      const isDark = state.theme === 'dark';
+      html.classList.toggle('dark', isDark);
+      document.querySelectorAll('.theme-icon').forEach(el => el.textContent = isDark ? '☀️' : '🌙');
+      document.querySelectorAll('.theme-label').forEach(el => el.textContent = isDark ? 'Mode Terang' : 'Mode Gelap');
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const activePanel = document.getElementById(`tab-${tab}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isAct = btn.dataset.tab === tab;
+        btn.className = `nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${isAct ? 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/60'}`;
+      });
+
+      document.querySelectorAll('.nav-btn-m').forEach(btn => {
+        const isAct = btn.dataset.tab === tab;
+        btn.className = `nav-btn-m flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold transition ${isAct ? 'text-emerald-500 bg-emerald-500/12' : 'text-slate-500 dark:text-slate-400'}`;
+      });
+
+      renderCurrentTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateShellHeaders() {
+      const stats = getStats();
+      const lvl = LEVELS[state.level];
+      const mobSub = document.getElementById('mobile-header-sub');
+      if (mobSub) mobSub.textContent = `Day ${stats.dayNumber} • ${lvl.name.split(' ')[0]} • 🔥 ${stats.currentStreak}`;
+      const sideStats = document.getElementById('sidebar-mini-stats');
+      if (sideStats) {
+        sideStats.innerHTML = `
+          <div class="flex justify-between font-bold"><span>Day ${stats.dayNumber}</span><span class="text-amber-500">🔥 ${stats.currentStreak}</span></div>
+          <div class="text-slate-500 dark:text-slate-400">${lvl.name}</div>
+          <div class="font-mono text-emerald-500 font-bold">${state.xp} XP</div>
+        `;
+      }
+    }
+
+    function renderCurrentTab() {
+      updateShellHeaders();
+      if (currentTab === 'workout') renderWorkoutTab();
+      else if (currentTab === 'calendar') renderCalendarTab();
+      else if (currentTab === 'nutrition') renderNutritionTab();
+      else if (currentTab === 'sleep') renderSleepTab();
+      else if (currentTab === 'settings') renderSettingsTab();
+    }
+
+    function renderAll() {
+      updateShellHeaders();
+      renderWorkoutTab();
+      renderCalendarTab();
+      renderNutritionTab();
+      renderSleepTab();
+      renderSettingsTab();
+    }
+
+    // Event bindings & Boot
+    document.querySelectorAll('.nav-btn, .nav-btn-m').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('exercise-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'exercise-modal') closeExerciseModal();
+    });
+    document.getElementById('day-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'day-modal') closeDayModal();
+    });
+
+    applyTheme();
+    evaluateMissedDays();
+    switchTab('workout');
+  </script>
+</body>
+</html>
